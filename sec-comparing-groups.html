@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: default-modern                 *-->
+<!--*  Palette:                              *-->
+<!--******************************************-->
+<head xmlns:og="http://ogp.me/ns#" xmlns:book="https://ogp.me/ns/book#">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Comparing the distribution of a numerical variable across groups</title>
+<link rel="canonical" href="https://runestone.academy/ns/books/published//sec-comparing-groups.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+<link href="_static/pretext/css/theme.css" rel="stylesheet" type="text/css">
+<link href="_static/pretext/css/ol-markers.css" rel="stylesheet" type="text/css">
+<script>
+var runestoneMathReady = new Promise((resolve) => window.rsMathReady = resolve);
+window.MathJax = {
+  "tex": {
+    "inlineMath": [
+      [
+        "\\(",
+        "\\)"
+      ]
+    ],
+    "tags": "none",
+    "tagSide": "right",
+    "tagIndent": ".8em",
+    "packages": {
+      "[+]": [
+        "base",
+        "extpfeil",
+        "ams",
+        "amscd",
+        "color",
+        "newcommand",
+        "knowl"
+      ]
+    }
+  },
+  "options": {
+    "ignoreHtmlClass": "tex2jax_ignore|ignore-math",
+    "processHtmlClass": "process-math"
+  },
+  "chtml": {
+    "scale": 0.98,
+    "mtextInheritFont": true
+  },
+  "loader": {
+    "load": [
+      "input/asciimath",
+      "[tex]/extpfeil",
+      "[tex]/amscd",
+      "[tex]/color",
+      "[tex]/newcommand",
+      "[pretext]/mathjaxknowl3.js"
+    ],
+    "paths": {
+      "pretext": "_static/pretext/js"
+    }
+  },
+  "startup": {
+    pageReady() {
+      return MathJax.startup.defaultPageReady().then(function () {
+      console.log("in ready function");
+      rsMathReady();
+      }
+    )}
+  }
+};
+</script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><meta name="Keywords" content="Authored in PreTeXt">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:type" content="book">
+<meta property="book:title" content="General Mathematics VCE Units 1 &amp; 2">
+<meta property="book:author" content="Peter Jones, Kay Lipson, David Main, Barbara Tulloch, Rose Humberstone, Peter Karakoussis and Kyle Staggard">
+<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/pretext.js"></script><script src="_static/pretext/js/pretext_add_on.js?x=1"></script><script type="text/javascript">
+eBookConfig = {};
+eBookConfig.useRunestoneServices = true;
+eBookConfig.host = '';
+eBookConfig.app = eBookConfig.host + '/runestone';
+eBookConfig.course = '~._ course_name _.~';
+eBookConfig.basecourse = '~._ base_course _.~';
+eBookConfig.isLoggedIn = ~._ is_logged_in _.~;
+eBookConfig.email = '~._ user_email _.~';
+eBookConfig.isInstructor = ~._ is_instructor _.~;
+eBookConfig.logLevel = 10;
+eBookConfig.ajaxURL = eBookConfig.app + "/ajax/";
+eBookConfig.username = '~._ user_id _.~';
+eBookConfig.readings = ~._ readings|safe _.~;
+eBookConfig.activities = ~._ activity_info|safe _.~;
+eBookConfig.downloadsEnabled = ~._ downloads_enabled _.~;
+eBookConfig.allow_pairs = ~._ allow_pairs _.~;
+eBookConfig.enableScratchAC = true;
+eBookConfig.acDefaultLanguage = 'python';
+eBookConfig.new_server_prefix = "/ns";
+eBookConfig.runestone_version = '8.1.14';
+</script>
+<script src="https://media.ethicalads.io/media/client/ethicalads.min.js"></script><!--*** Runestone Services ***-->
+<script src="_static/prefix-runtime.cb5af2e851de3574.bundle.js"></script><script src="_static/prefix-926.5c7038c8ef173faf.bundle.js"></script><script src="_static/prefix-runestone.f51cd4153b45055d.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-926.229729d09512acc9.css">
+<link rel="stylesheet" type="text/css" href="_static/prefix-runestone.66fa8a682a32c0ac.css">
+<script src="_static/pretext/js/pretext-stack/stackjsvle.js" type="text/javascript"></script><script src="_static/pretext/js/pretext-stack/stackapicalls.js" type="text/javascript"></script><script type="text/javascript">
+            const stack_api_url = "https://stack-api.maths.ed.ac.uk";
+        </script><script type="text/javascript">
+            function docHasLoaded() {
+                stackSetup();
+            }
+        </script><script src="_static/pretext/js/lti_iframe_resizer.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="_static/lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/pretext_search.js"></script><script src="_static/pretext/js/knowl.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
+</script>
+</head>
+<body onload="docHasLoaded()" class="pretext book ignore-math">
+<a class="assistive" href="#ptx-content">Skip to main content</a><header id="ptx-masthead" class="ptx-masthead"><div class="ptx-banner"><div class="title-container">
+<h1 class="heading"><a href="gm12-interactive.html"><span class="title">General Mathematics VCE Units 1 &amp; 2</span> <span class="subtitle">Interactive conversion — Chapters 1 and 2</span></a></h1>
+<p class="byline">Peter Jones, Kay Lipson, David Main, Barbara Tulloch, Rose Humberstone, Peter Karakoussis and Kyle Staggard</p>
+</div></div></header><nav id="ptx-navbar" class="ptx-navbar navbar"><div class="ptx-navbar-contents">
+<button class="toc-toggle button" title="Contents"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5d2;</span><span class="name">Contents</span></button><div class="searchbox">
+<div class="searchwidget"><button id="searchbutton" class="searchbutton button" type="button" title="Search book"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe8b6;</span><span class="name">Search Book</span></button></div>
+<div id="searchresultsplaceholder" class="searchresultsplaceholder" style="display: none">
+<div class="search-results-controls">
+<input aria-label="Search term" id="ptxsearch" class="ptxsearch" type="text" name="terms" placeholder="Search term"><button title="Close search" id="closesearchresults" class="closesearchresults"><span class="material-symbols-outlined">close</span></button>
+</div>
+<h2 class="search-results-heading">Search Results: </h2>
+<div id="searchempty" class="searchempty"><span>No results.</span></div>
+<ol id="searchresults" class="searchresults"></ol>
+</div>
+</div>
+<span class="nav-other-controls"><button id="light-dark-button" class="light-dark-button button" title="Dark Mode"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe51c;</span><span class="name">Dark Mode</span></button></span><span class="treebuttons"><a class="previous-button button" href="sec-boxplots.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="up-button button" href="ch-data-distributions.html" title="Up"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Up</span></a><a class="next-button button" href="sec-ch2-review.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a></span><span class="nav-runestone-controls"><button onclick="runestoneComponents.popupScratchAC()" class="activecode-toggle button" title="Open Scratch ActiveCode"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf097;</span><span class="name">Scratch ActiveCode</span></button><button class="runestone-profile dropdown button" title="Profile"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf0d3;</span><span class="name">Profile</span><div class="dropdown-content">
+{% if settings.academy_mode: %}
+<a href="/ns/course/index">Course Home</a><a href="/runestone/assignments/chooseAssignment">Assignments</a><a href="/runestone/assignments/practice">Practice</a><hr>
+<a id="inst_peer_link" href="/runestone/peer/instructor.html">Peer Instruction (Instructor)</a><a href="/runestone/peer/student.html">Peer Instruction (Student)</a><hr>
+<a href="/runestone/default/courses">Change Course</a><hr>
+<a id="ip_dropdown_link" href="/admin/instructor/menu">Instructor Dashboard</a><hr>
+{% endif %}
+<a href="/runestone/dashboard/studentreport">Progress Page</a><hr>
+{% if is_logged_in %}
+<a href="/runestone/default/user/profile">Edit Profile</a><a href="/runestone/default/user/change_password">Change Password</a><a href="/runestone/default/user/logout">Log Out</a>
+{% else %}
+<a href="/runestone/default/user/register">Register</a><a href="/runestone/default/user/login">Login</a>
+{% endif %}
+</div></button></span>
+</div></nav><div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(\newcommand{\pcchange}{\text{Percentage change}}
+\newcommand{\lt}{&lt;}
+\newcommand{\gt}{&gt;}
+\newcommand{\amp}{&amp;}
+\definecolor{fillinmathshade}{gray}{0.9}
+\newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
+\)</span></div>
+<div class="ptx-page">
+<div id="ptx-sidebar" class="ptx-sidebar"><nav id="ptx-toc" class="ptx-toc depth2 focused" data-preexpanded-levels="0" data-max-levels="2"><ul class="structural toc-item-list contains-active">
+<li class="toc-item toc-frontmatter"><div class="toc-title-box"><a href="frontmatter.html" class="internal"><span class="title">Front Matter</span></a></div></li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="ch-percentages-ratios.html" class="internal"><span class="codenumber">1</span> <span class="title">Review of percentages and ratios</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-percentages.html" class="internal"><span class="codenumber">1.1</span> <span class="title">Percentages</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-percentages.html#subsec-converting-forms" class="internal"><span class="codenumber">1.1.1</span> <span class="title">Converting between fractions, decimals and percentages</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-percentages.html#subsec-percentage-of-quantity" class="internal"><span class="codenumber">1.1.2</span> <span class="title">Finding a percentage of a quantity</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-percentages.html#subsec-comparing-quantities" class="internal"><span class="codenumber">1.1.3</span> <span class="title">Comparing two quantities</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-percentages.html#exercises-1a" class="internal"><span class="codenumber">1.1.4</span> <span class="title">Exercise 1A</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-percentage-increase-decrease.html" class="internal"><span class="codenumber">1.2</span> <span class="title">Percentage increase and decrease</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-percentage-increase-decrease.html#subsec-increase-decrease" class="internal"><span class="codenumber">1.2.1</span> <span class="title">Increasing and decreasing a quantity by a percentage</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-percentage-increase-decrease.html#subsec-percentage-change" class="internal"><span class="codenumber">1.2.2</span> <span class="title">Finding a percentage change</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-percentage-increase-decrease.html#exercises-1b" class="internal"><span class="codenumber">1.2.3</span> <span class="title">Exercise 1B</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-gst.html" class="internal"><span class="codenumber">1.3</span> <span class="title">Goods and Services Tax (GST)</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-gst.html#exercises-1c" class="internal"><span class="codenumber">1.3</span> <span class="title">Exercise 1C</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-ratio-proportion.html" class="internal"><span class="codenumber">1.4</span> <span class="title">Ratio and proportion</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-ratio-proportion.html#subsec-expressing-ratios" class="internal"><span class="codenumber">1.4.1</span> <span class="title">Expressing quantities as a ratio</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-ratio-proportion.html#subsec-simplest-form" class="internal"><span class="codenumber">1.4.2</span> <span class="title">Expressing ratios in their simplest form</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-ratio-proportion.html#exercises-1d" class="internal"><span class="codenumber">1.4.3</span> <span class="title">Exercise 1D</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-dividing-in-ratios.html" class="internal"><span class="codenumber">1.5</span> <span class="title">Dividing quantities in given ratios</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-dividing-in-ratios.html#exercises-1e" class="internal"><span class="codenumber">1.5</span> <span class="title">Exercise 1E</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-unitary-method.html" class="internal"><span class="codenumber">1.6</span> <span class="title">Unitary method</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-unitary-method.html#exercises-1f" class="internal"><span class="codenumber">1.6</span> <span class="title">Exercise 1F</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-ch1-review.html" class="internal"><span class="codenumber">1.7</span> <span class="title">Review of Chapter 1</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-ch1-review.html#subsec-key-ideas" class="internal"><span class="codenumber">1.7.1</span> <span class="title">Key ideas and chapter summary</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-ch1-review.html#subsec-skills-checklist" class="internal"><span class="codenumber">1.7.2</span> <span class="title">Skills checklist</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-ch1-review.html#exercises-review-mc" class="internal"><span class="codenumber">1.7.3</span> <span class="title">Multiple-choice questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-ch1-review.html#exercises-review-sa" class="internal"><span class="codenumber">1.7.4</span> <span class="title">Short-answer questions</span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-chapter contains-active">
+<div class="toc-title-box"><a href="ch-data-distributions.html" class="internal"><span class="codenumber">2</span> <span class="title">Investigating and comparing data distributions</span></a></div>
+<ul class="structural toc-item-list contains-active">
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-classifying-categorical.html" class="internal"><span class="codenumber">2.1</span> <span class="title">Classifying and displaying categorical data</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-classifying-categorical.html#subsec-types-of-data" class="internal"><span class="codenumber">2.1.1</span> <span class="title">Categorical and numerical data</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-classifying-categorical.html#subsec-frequency-table" class="internal"><span class="codenumber">2.1.2</span> <span class="title">The frequency table</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-classifying-categorical.html#subsec-bar-charts" class="internal"><span class="codenumber">2.1.3</span> <span class="title">Bar charts</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-classifying-categorical.html#subsec-mode" class="internal"><span class="codenumber">2.1.4</span> <span class="title">The mode or modal category</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-classifying-categorical.html#exercises-2a" class="internal"><span class="codenumber">2.1.5</span> <span class="title">Exercise 2A</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-interpreting-bar-charts.html" class="internal"><span class="codenumber">2.2</span> <span class="title">Interpreting and describing frequency tables and bar charts</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-interpreting-bar-charts.html#exercises-2b" class="internal"><span class="codenumber">2.2</span> <span class="title">Exercise 2B</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-displaying-numerical.html" class="internal"><span class="codenumber">2.3</span> <span class="title">Displaying and describing numerical data</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-displaying-numerical.html#subsec-discrete-data" class="internal"><span class="codenumber">2.3.1</span> <span class="title">Discrete data</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-displaying-numerical.html#subsec-grouping-data" class="internal"><span class="codenumber">2.3.2</span> <span class="title">Grouping data</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-displaying-numerical.html#subsec-histograms" class="internal"><span class="codenumber">2.3.3</span> <span class="title">Histograms</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-displaying-numerical.html#subsec-exploring-histograms" class="internal"><span class="codenumber">2.3.4</span> <span class="title">Choosing the column width and starting point</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-displaying-numerical.html#exercises-2c" class="internal"><span class="codenumber">2.3.5</span> <span class="title">Exercise 2C</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-distributions-dot-stem.html" class="internal"><span class="codenumber">2.4</span> <span class="title">Characteristics of distributions, dot plots and stem plots</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-distributions-dot-stem.html#subsec-shape-centre-spread" class="internal"><span class="codenumber">2.4.1</span> <span class="title">Shape, centre and spread</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-distributions-dot-stem.html#subsec-dot-plots" class="internal"><span class="codenumber">2.4.2</span> <span class="title">Dot plots</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-distributions-dot-stem.html#subsec-stem-plots" class="internal"><span class="codenumber">2.4.3</span> <span class="title">Stem plots</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-distributions-dot-stem.html#exercises-2d" class="internal"><span class="codenumber">2.4.4</span> <span class="title">Exercise 2D</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-measures-of-centre.html" class="internal"><span class="codenumber">2.5</span> <span class="title">Measures of centre</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-measures-of-centre.html#subsec-the-mean" class="internal"><span class="codenumber">2.5.1</span> <span class="title">The mean</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-measures-of-centre.html#subsec-the-median" class="internal"><span class="codenumber">2.5.2</span> <span class="title">The median</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-measures-of-centre.html#subsec-mean-vs-median" class="internal"><span class="codenumber">2.5.3</span> <span class="title">Comparing the mean and the median</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-measures-of-centre.html#exercises-2e" class="internal"><span class="codenumber">2.5.4</span> <span class="title">Exercise 2E</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-measures-of-spread.html" class="internal"><span class="codenumber">2.6</span> <span class="title">Measures of spread</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-measures-of-spread.html#subsec-range-iqr" class="internal"><span class="codenumber">2.6.1</span> <span class="title">The range and the interquartile range</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-measures-of-spread.html#subsec-standard-deviation" class="internal"><span class="codenumber">2.6.2</span> <span class="title">The standard deviation</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-measures-of-spread.html#exercises-2f" class="internal"><span class="codenumber">2.6.3</span> <span class="title">Exercise 2F</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-68-95-997.html" class="internal"><span class="codenumber">2.7</span> <span class="title">Percentages of data lying within multiple standard deviations of the mean</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-68-95-997.html#exercises-2g" class="internal"><span class="codenumber">2.7</span> <span class="title">Exercise 2G</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-boxplots.html" class="internal"><span class="codenumber">2.8</span> <span class="title">Boxplots</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-boxplots.html#subsec-simple-boxplot" class="internal"><span class="codenumber">2.8.1</span> <span class="title">The simple boxplot</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-boxplots.html#subsec-boxplot-outliers" class="internal"><span class="codenumber">2.8.2</span> <span class="title">Boxplots with outliers</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-boxplots.html#exercises-2h" class="internal"><span class="codenumber">2.8.3</span> <span class="title">Exercise 2H</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section contains-active">
+<div class="toc-title-box"><a href="sec-comparing-groups.html" class="internal"><span class="codenumber">2.9</span> <span class="title">Comparing the distribution of a numerical variable across groups</span></a></div>
+<ul class="structural toc-item-list active">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-comparing-groups.html#subsec-back-to-back" class="internal"><span class="codenumber">2.9.1</span> <span class="title">Back-to-back stem plots</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-comparing-groups.html#subsec-parallel-boxplots" class="internal"><span class="codenumber">2.9.2</span> <span class="title">Parallel boxplots</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-comparing-groups.html#exercises-2i" class="internal"><span class="codenumber">2.9.3</span> <span class="title">Exercise 2I</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-ch2-review.html" class="internal"><span class="codenumber">2.10</span> <span class="title">Review of Chapter 2</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-ch2-review.html#subsec-ch2-key-ideas" class="internal"><span class="codenumber">2.10.1</span> <span class="title">Key ideas and chapter summary</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-ch2-review.html#subsec-ch2-skills" class="internal"><span class="codenumber">2.10.2</span> <span class="title">Skills checklist</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-ch2-review.html#exercises-ch2-review-mc" class="internal"><span class="codenumber">2.10.3</span> <span class="title">Multiple-choice questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-ch2-review.html#exercises-ch2-review-sa" class="internal"><span class="codenumber">2.10.4</span> <span class="title">Short-answer questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-ch2-review.html#exercises-ch2-review-wr" class="internal"><span class="codenumber">2.10.5</span> <span class="title">Written-response questions</span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-backmatter"><div class="toc-title-box"><a href="backmatter.html" class="internal"><span class="title">Back Matter</span></a></div></li>
+</ul></nav></div>
+<main class="ptx-main"><div id="ptx-content" class="ptx-content"><section class="section" id="sec-comparing-groups"><h2 class="heading hide-type">
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.9</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Comparing the distribution of a numerical variable across groups</span>
+</h2>
+<article class="objectives goal-like" id="sec-comparing-groups-2"><h3 class="heading"><span class="type">Objectives</span></h3>
+<ul class="disc" id="sec-comparing-groups-2-1">
+<li id="sec-comparing-groups-2-1-1">
+<div class="para" id="sec-comparing-groups-2-1-1-1">To be able to use back-to-back stem plots to compare the distributions of two numerical variables.<div class="autopermalink" data-description="Paragraph"><a href="#sec-comparing-groups-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Objective"><a href="#sec-comparing-groups-2-1-1" title="Copy heading and permalink for Objective" aria-label="Copy heading and permalink for Objective">🔗</a></div>
+</li>
+<li id="sec-comparing-groups-2-1-2">
+<div class="para" id="sec-comparing-groups-2-1-2-1">To be able to use parallel boxplots to compare distributions across two or more groups.<div class="autopermalink" data-description="Paragraph"><a href="#sec-comparing-groups-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Objective"><a href="#sec-comparing-groups-2-1-2" title="Copy heading and permalink for Objective" aria-label="Copy heading and permalink for Objective">🔗</a></div>
+</li>
+<li id="sec-comparing-groups-2-1-3">
+<div class="para" id="sec-comparing-groups-2-1-3-1">To be able to write a report communicating these comparisons.<div class="autopermalink" data-description="Paragraph"><a href="#sec-comparing-groups-2-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Objective"><a href="#sec-comparing-groups-2-1-3" title="Copy heading and permalink for Objective" aria-label="Copy heading and permalink for Objective">🔗</a></div>
+</li>
+</ul>
+<div class="autopermalink" data-description="Objectives 2.9"><a href="#sec-comparing-groups-2" title="Copy heading and permalink for Objectives 2.9" aria-label="Copy heading and permalink for Objectives 2.9">🔗</a></div></article><section class="introduction" id="sec-comparing-groups-3"><div class="para" id="sec-comparing-groups-3-1">It often makes sense to compare distributions of the <em class="emphasis">same</em> numerical variable measured on different groups: maximum daily temperatures in two cities, or test scores with and without a revision class. Each such comparison really involves two variables — the numerical one being measured, and a categorical one naming the group (city, revision class: yes/no). The outcome of the investigation is a brief written report comparing the groups, and its starting point is a display built for comparison: the <dfn class="terminology">back-to-back stem plot</dfn> for two small groups, or <dfn class="terminology">parallel boxplots</dfn> for larger data sets or more than two groups.<div class="autopermalink" data-description="Paragraph"><a href="#sec-comparing-groups-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div></section><section class="subsection" id="subsec-back-to-back"><h3 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.9.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Back-to-back stem plots</span>
+</h3>
+<div class="para" id="subsec-back-to-back-2">A back-to-back stem plot has a single stem with two sets of leaves: one group’s leaves grow to the right, the other’s to the left (read outward from the stem). Each side gets its own key.<div class="autopermalink" data-description="Paragraph"><a href="#subsec-back-to-back-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<details id="eg2-27-b2b" class="example example-like born-hidden-knowl"><summary class="knowl__link"><h4 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.9.1</span><span class="period heading-divison-mark heading-divison-mark__period">.</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Comparing distributions using a back-to-back stem plot.</span>
+</h4></summary><article class="example example-like knowl__content"><div class="para" id="eg2-27-b2b-2-1">The back-to-back stem plot below displays male life expectancy (in years) in several countries, in 1970 and in 2010. Here <em class="emphasis">male life expectancy</em> is the numerical variable and <em class="emphasis">year</em> is the categorical one. The summary statistics are: 1970, <span class="process-math">\(M = 67\)</span> years, <span class="process-math">\(IQR = 12.5\text{;}\)</span> 2010, <span class="process-math">\(M = 76\)</span> years, <span class="process-math">\(IQR = 8\text{.}\)</span> Use the plot and statistics to compare the two distributions in terms of centre and spread, and draw a conclusion.<div class="autopermalink" data-description="Paragraph"><a href="#eg2-27-b2b-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions"><details id="eg2-27-b2b-3" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary><div class="solution solution-like knowl__content">
+<figure class="figure figure-like" id="fig-eg27-b2b"><iframe id="interactive-eg27-b2b" width="480" height="360" src="interactive-eg27-b2b-if.html"></iframe><figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.9.2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Male life expectancy, 1970 (left leaves) and 2010 (right leaves).<div class="autopermalink" data-description="Figure 2.9.2"><a href="#fig-eg27-b2b" title="Copy heading and permalink for Figure 2.9.2" aria-label="Copy heading and permalink for Figure 2.9.2">🔗</a></div></figcaption></figure><ol class="decimal" id="eg2-27-b2b-3-2">
+<li id="eg2-27-b2b-3-2-1">
+<div class="para" id="eg2-27-b2b-3-2-1-1">
+<em class="emphasis">Centre:</em> compare the medians in a sentence — the 2010 median (76 years) is higher than the 1970 median (67 years).<div class="autopermalink" data-description="Paragraph"><a href="#eg2-27-b2b-3-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 1"><a href="#eg2-27-b2b-3-2-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="eg2-27-b2b-3-2-2">
+<div class="para" id="eg2-27-b2b-3-2-2-1">
+<em class="emphasis">Spread:</em> compare the IQRs — the 2010 spread (IQR = 8) is lower than the 1970 spread (IQR = 12.5).<div class="autopermalink" data-description="Paragraph"><a href="#eg2-27-b2b-3-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 2"><a href="#eg2-27-b2b-3-2-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+<li id="eg2-27-b2b-3-2-3">
+<div class="para" id="eg2-27-b2b-3-2-3-1">
+<em class="emphasis">Conclusion:</em> across these countries, male life expectancy rose over the forty years, while the variability between countries fell.<div class="autopermalink" data-description="Paragraph"><a href="#eg2-27-b2b-3-2-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 3"><a href="#eg2-27-b2b-3-2-3" title="Copy heading and permalink for Item 3" aria-label="Copy heading and permalink for Item 3">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" data-description="Solution 2.9.1.1"><a href="#eg2-27-b2b-3" title="Copy heading and permalink for Solution 2.9.1.1" aria-label="Copy heading and permalink for Solution 2.9.1.1">🔗</a></div>
+</div></details></div>
+<div class="autopermalink" data-description="Example 2.9.1: Comparing distributions using a back-to-back stem plot"><a href="#eg2-27-b2b" title="Copy heading and permalink for Example 2.9.1: Comparing distributions using a back-to-back stem plot" aria-label="Copy heading and permalink for Example 2.9.1: Comparing distributions using a back-to-back stem plot">🔗</a></div></article></details><details id="nt2-27" class="exercise exercise-like born-hidden-knowl"><summary class="knowl__link"><h4 class="heading">
+<span class="type">Checkpoint</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.9.3</span><span class="period heading-divison-mark heading-divison-mark__period">.</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Now try this 27.</span>
+</h4></summary><article class="exercise exercise-like knowl__content"><div class="introduction" id="nt2-27-2">
+<div class="para" id="nt2-27-2-1">Comparing distributions using back-to-back stem plots (<a href="sec-comparing-groups.html#eg2-27-b2b" class="xref" data-knowl="./knowl/xref/eg2-27-b2b.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 2.9.1: Comparing distributions using a back-to-back stem plot">Example 2.9.1</a>).<div class="autopermalink" data-description="Paragraph"><a href="#nt2-27-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-nt27-b2b"><iframe id="interactive-nt27-b2b" width="480" height="360" src="interactive-nt27-b2b-if.html"></iframe><figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.9.4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Hours per week spent relaxing: males (left) and females (right).<div class="autopermalink" data-description="Figure 2.9.4"><a href="#fig-nt27-b2b" title="Copy heading and permalink for Figure 2.9.4" aria-label="Copy heading and permalink for Figure 2.9.4">🔗</a></div></figcaption></figure>
+</div>
+<div class="container-fluid que stack" data-qfile="external/stack/nt2-27-relaxing-compare.xml"></div>
+<div class="autopermalink" data-description="Checkpoint 2.9.3: Now try this 27"><a href="#nt2-27" title="Copy heading and permalink for Checkpoint 2.9.3: Now try this 27" aria-label="Copy heading and permalink for Checkpoint 2.9.3: Now try this 27">🔗</a></div></article></details><div class="autopermalink" data-description="Subsection 2.9.1: Back-to-back stem plots"><a href="#subsec-back-to-back" title="Copy heading and permalink for Subsection 2.9.1: Back-to-back stem plots" aria-label="Copy heading and permalink for Subsection 2.9.1: Back-to-back stem plots">🔗</a></div></section><section class="subsection" id="subsec-parallel-boxplots"><h3 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.9.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Parallel boxplots</span>
+</h3>
+<div class="para" id="subsec-parallel-boxplots-2">Drawing one boxplot per group on a single axis puts every group’s centre and spread on the same scale, and works for any number of groups. A report built from parallel boxplots should address centre (the medians), spread (the IQRs) and any outliers, and end with a general conclusion — always <em class="emphasis">comparing</em> (“higher than”, “more variable than”) rather than merely listing values.<div class="autopermalink" data-description="Paragraph"><a href="#subsec-parallel-boxplots-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<details id="eg2-28-parallel" class="example example-like born-hidden-knowl"><summary class="knowl__link"><h4 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.9.5</span><span class="period heading-divison-mark heading-divison-mark__period">.</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Comparing two groups using parallel boxplots.</span>
+</h4></summary><article class="example example-like knowl__content"><div class="para" id="eg2-28-parallel-2-1">The parallel boxplots below display resting pulse rates (beats/minute) for a group of female and a group of male students. Write a report comparing the distributions in terms of centre, spread and outliers.<div class="autopermalink" data-description="Paragraph"><a href="#eg2-28-parallel-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions"><details id="eg2-28-parallel-3" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary><div class="solution solution-like knowl__content">
+<figure class="figure figure-like" id="fig-eg28-parallel"><iframe id="interactive-eg28-parallel" width="540" height="270" src="interactive-eg28-parallel-if.html"></iframe><figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.9.6<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Resting pulse rates by sex.<div class="autopermalink" data-description="Figure 2.9.6"><a href="#fig-eg28-parallel" title="Copy heading and permalink for Figure 2.9.6" aria-label="Copy heading and permalink for Figure 2.9.6">🔗</a></div></figcaption></figure><ol class="decimal" id="eg2-28-parallel-3-2">
+<li id="eg2-28-parallel-3-2-1">
+<div class="para" id="eg2-28-parallel-3-2-1-1">
+<em class="emphasis">Centre:</em> the female median (72 beats/minute) is higher than the male median (65 beats/minute).<div class="autopermalink" data-description="Paragraph"><a href="#eg2-28-parallel-3-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 1"><a href="#eg2-28-parallel-3-2-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="eg2-28-parallel-3-2-2">
+<div class="para" id="eg2-28-parallel-3-2-2-1">
+<em class="emphasis">Spread:</em> the female IQR (15) is higher than the male IQR (10).<div class="autopermalink" data-description="Paragraph"><a href="#eg2-28-parallel-3-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 2"><a href="#eg2-28-parallel-3-2-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+<li id="eg2-28-parallel-3-2-3">
+<div class="para" id="eg2-28-parallel-3-2-3-1">
+<em class="emphasis">Outliers:</em> the female group has none; the males at 40 and 120 beats/minute are outliers.<div class="autopermalink" data-description="Paragraph"><a href="#eg2-28-parallel-3-2-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 3"><a href="#eg2-28-parallel-3-2-3" title="Copy heading and permalink for Item 3" aria-label="Copy heading and permalink for Item 3">🔗</a></div>
+</li>
+<li id="eg2-28-parallel-3-2-4">
+<div class="para" id="eg2-28-parallel-3-2-4-1">
+<em class="emphasis">Conclusion:</em> female pulse rates in this sample ran higher, and were more variable, than male pulse rates.<div class="autopermalink" data-description="Paragraph"><a href="#eg2-28-parallel-3-2-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 4"><a href="#eg2-28-parallel-3-2-4" title="Copy heading and permalink for Item 4" aria-label="Copy heading and permalink for Item 4">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" data-description="Solution 2.9.5.1"><a href="#eg2-28-parallel-3" title="Copy heading and permalink for Solution 2.9.5.1" aria-label="Copy heading and permalink for Solution 2.9.5.1">🔗</a></div>
+</div></details></div>
+<div class="autopermalink" data-description="Example 2.9.5: Comparing two groups using parallel boxplots"><a href="#eg2-28-parallel" title="Copy heading and permalink for Example 2.9.5: Comparing two groups using parallel boxplots" aria-label="Copy heading and permalink for Example 2.9.5: Comparing two groups using parallel boxplots">🔗</a></div></article></details><details id="nt2-28" class="exercise exercise-like born-hidden-knowl"><summary class="knowl__link"><h4 class="heading">
+<span class="type">Checkpoint</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.9.7</span><span class="period heading-divison-mark heading-divison-mark__period">.</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Now try this 28.</span>
+</h4></summary><article class="exercise exercise-like knowl__content"><div class="introduction" id="nt2-28-2">
+<div class="para" id="nt2-28-2-1">Comparing two groups using parallel boxplots (<a href="sec-comparing-groups.html#eg2-28-parallel" class="xref" data-knowl="./knowl/xref/eg2-28-parallel.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 2.9.5: Comparing two groups using parallel boxplots">Example 2.9.5</a>).<div class="autopermalink" data-description="Paragraph"><a href="#nt2-28-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-nt28-parallel"><iframe id="interactive-nt28-parallel" width="540" height="270" src="interactive-nt28-parallel-if.html"></iframe><figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.9.8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Time spent in an exam, by sex.<div class="autopermalink" data-description="Figure 2.9.8"><a href="#fig-nt28-parallel" title="Copy heading and permalink for Figure 2.9.8" aria-label="Copy heading and permalink for Figure 2.9.8">🔗</a></div></figcaption></figure>
+</div>
+<div class="container-fluid que stack" data-qfile="external/stack/nt2-28-exam-time-compare.xml"></div>
+<div class="autopermalink" data-description="Checkpoint 2.9.7: Now try this 28"><a href="#nt2-28" title="Copy heading and permalink for Checkpoint 2.9.7: Now try this 28" aria-label="Copy heading and permalink for Checkpoint 2.9.7: Now try this 28">🔗</a></div></article></details><div class="autopermalink" data-description="Subsection 2.9.2: Parallel boxplots"><a href="#subsec-parallel-boxplots" title="Copy heading and permalink for Subsection 2.9.2: Parallel boxplots" aria-label="Copy heading and permalink for Subsection 2.9.2: Parallel boxplots">🔗</a></div></section><section class="conclusion" id="sec-comparing-groups-6"><article class="assemblage assemblage-like" id="asm2-summary-2i"><h3 class="heading"><span class="title">Section summary.</span></h3>
+<div class="para logical" id="asm2-summary-2i-2">
+<ul class="disc" id="asm2-summary-2i-2-1">
+<li id="asm2-summary-2i-2-1-1">
+<div class="para" id="asm2-summary-2i-2-1-1-1">Comparing a numerical variable across groups is investigating the association between a numerical and a categorical variable.<div class="autopermalink" data-description="Paragraph"><a href="#asm2-summary-2i-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item"><a href="#asm2-summary-2i-2-1-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="asm2-summary-2i-2-1-2">
+<div class="para" id="asm2-summary-2i-2-1-2-1">Two small groups: a <dfn class="terminology">back-to-back stem plot</dfn>. Larger data sets or more than two groups: <dfn class="terminology">parallel boxplots</dfn>.<div class="autopermalink" data-description="Paragraph"><a href="#asm2-summary-2i-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item"><a href="#asm2-summary-2i-2-1-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="asm2-summary-2i-2-1-3">
+<div class="para" id="asm2-summary-2i-2-1-3-1">Reports compare <dfn class="terminology">centre</dfn> (medians) and <dfn class="terminology">spread</dfn> (IQRs), mention any <dfn class="terminology">outliers</dfn>, and end with a conclusion in context.<div class="autopermalink" data-description="Paragraph"><a href="#asm2-summary-2i-2-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item"><a href="#asm2-summary-2i-2-1-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<div class="autopermalink" data-description="Paragraph"><a href="#asm2-summary-2i-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Assemblage: Section summary"><a href="#asm2-summary-2i" title="Copy heading and permalink for Assemblage: Section summary" aria-label="Copy heading and permalink for Assemblage: Section summary">🔗</a></div></article></section><section class="exercises" id="exercises-2i"><h3 class="heading hide-type">
+<span class="type">Exercises</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.9.3</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Exercise 2I</span>
+</h3>
+<div class="exercisegroup" id="eg-2i-building">
+<h4 class="heading"><span class="title">Building understanding.</span></h4>
+<div class="exercisegroup-exercises">
+<article class="exercise exercise-like" id="ex-2i-01"><h5 class="heading"><span class="codenumber">1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="container-fluid que stack" data-qfile="external/stack/ex2i-01-two-tests.xml"></div>
+<div class="autopermalink" data-description="Exercise 2.9.3.1"><a href="#ex-2i-01" title="Copy heading and permalink for Exercise 2.9.3.1" aria-label="Copy heading and permalink for Exercise 2.9.3.1">🔗</a></div></article><article class="exercise exercise-like" id="ex-2i-02"><h5 class="heading"><span class="codenumber">2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="container-fluid que stack" data-qfile="external/stack/ex2i-02-foot-length.xml"></div>
+<div class="autopermalink" data-description="Exercise 2.9.3.2"><a href="#ex-2i-02" title="Copy heading and permalink for Exercise 2.9.3.2" aria-label="Copy heading and permalink for Exercise 2.9.3.2">🔗</a></div></article>
+</div>
+<div class="autopermalink" data-description="Exercise Group 2.9.3.1–2: Building understanding"><a href="#eg-2i-building" title="Copy heading and permalink for Exercise Group 2.9.3.1–2: Building understanding" aria-label="Copy heading and permalink for Exercise Group 2.9.3.1–2: Building understanding">🔗</a></div>
+</div>
+<div class="exercisegroup" id="eg-2i-developing">
+<h4 class="heading"><span class="title">Developing understanding.</span></h4>
+<div class="exercisegroup-exercises">
+<article class="exercise exercise-like" id="ex-2i-03"><h5 class="heading"><span class="codenumber">3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="container-fluid que stack" data-qfile="external/stack/ex2i-03-hospital-ages.xml"></div>
+<div class="autopermalink" data-description="Exercise 2.9.3.3"><a href="#ex-2i-03" title="Copy heading and permalink for Exercise 2.9.3.3" aria-label="Copy heading and permalink for Exercise 2.9.3.3">🔗</a></div></article><article class="exercise exercise-like" id="ex-2i-04"><h5 class="heading"><span class="codenumber">4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="container-fluid que stack" data-qfile="external/stack/ex2i-04-class-marks.xml"></div>
+<div class="autopermalink" data-description="Exercise 2.9.3.4"><a href="#ex-2i-04" title="Copy heading and permalink for Exercise 2.9.3.4" aria-label="Copy heading and permalink for Exercise 2.9.3.4">🔗</a></div></article><article class="exercise exercise-like" id="ex-2i-05"><h5 class="heading"><span class="codenumber">5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="container-fluid que stack" data-qfile="external/stack/ex2i-05-tourists.xml"></div>
+<div class="autopermalink" data-description="Exercise 2.9.3.5"><a href="#ex-2i-05" title="Copy heading and permalink for Exercise 2.9.3.5" aria-label="Copy heading and permalink for Exercise 2.9.3.5">🔗</a></div></article><article class="exercise exercise-like" id="ex-2i-06"><h5 class="heading"><span class="codenumber">6<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="container-fluid que stack" data-qfile="external/stack/ex2i-06-homework-parallel.xml"></div>
+<div class="autopermalink" data-description="Exercise 2.9.3.6"><a href="#ex-2i-06" title="Copy heading and permalink for Exercise 2.9.3.6" aria-label="Copy heading and permalink for Exercise 2.9.3.6">🔗</a></div></article><article class="exercise exercise-like" id="ex-2i-07"><h5 class="heading"><span class="codenumber">7<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="container-fluid que stack" data-qfile="external/stack/ex2i-07-smoking-parallel.xml"></div>
+<div class="autopermalink" data-description="Exercise 2.9.3.7"><a href="#ex-2i-07" title="Copy heading and permalink for Exercise 2.9.3.7" aria-label="Copy heading and permalink for Exercise 2.9.3.7">🔗</a></div></article><article class="exercise exercise-like" id="ex-2i-08"><h5 class="heading"><span class="codenumber">8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="container-fluid que stack" data-qfile="external/stack/ex2i-08-situps-parallel.xml"></div>
+<div class="autopermalink" data-description="Exercise 2.9.3.8"><a href="#ex-2i-08" title="Copy heading and permalink for Exercise 2.9.3.8" aria-label="Copy heading and permalink for Exercise 2.9.3.8">🔗</a></div></article><article class="exercise exercise-like" id="ex-2i-09"><h5 class="heading"><span class="codenumber">9<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="container-fluid que stack" data-qfile="external/stack/ex2i-09-alcohol.xml"></div>
+<div class="autopermalink" data-description="Exercise 2.9.3.9"><a href="#ex-2i-09" title="Copy heading and permalink for Exercise 2.9.3.9" aria-label="Copy heading and permalink for Exercise 2.9.3.9">🔗</a></div></article>
+</div>
+<div class="autopermalink" data-description="Exercise Group 2.9.3.3–9: Developing understanding"><a href="#eg-2i-developing" title="Copy heading and permalink for Exercise Group 2.9.3.3–9: Developing understanding" aria-label="Copy heading and permalink for Exercise Group 2.9.3.3–9: Developing understanding">🔗</a></div>
+</div>
+<div class="exercisegroup" id="eg-2i-testing">
+<h4 class="heading"><span class="title">Testing understanding.</span></h4>
+<div class="exercisegroup-exercises"><article class="exercise exercise-like" id="ex-2i-10"><h5 class="heading"><span class="codenumber">10<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="container-fluid que stack" data-qfile="external/stack/ex2i-10-prestige.xml"></div>
+<div class="autopermalink" data-description="Exercise 2.9.3.10"><a href="#ex-2i-10" title="Copy heading and permalink for Exercise 2.9.3.10" aria-label="Copy heading and permalink for Exercise 2.9.3.10">🔗</a></div></article></div>
+<div class="autopermalink" data-description="Exercise Group 2.9.3.10–10: Testing understanding"><a href="#eg-2i-testing" title="Copy heading and permalink for Exercise Group 2.9.3.10–10: Testing understanding" aria-label="Copy heading and permalink for Exercise Group 2.9.3.10–10: Testing understanding">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Exercises 2.9.3: Exercise 2I"><a href="#exercises-2i" title="Copy heading and permalink for Exercises 2.9.3: Exercise 2I" aria-label="Copy heading and permalink for Exercises 2.9.3: Exercise 2I">🔗</a></div></section><div id="scprogresscontainer">You have attempted <span id="scprogresstotal"></span> of <span id="scprogressposs"></span> activities on this page.<div id="subchapterprogress" aria-label="Page progress"></div>
+</div>
+<div class="autopermalink" data-description="Section 2.9: Comparing the distribution of a numerical variable across groups"><a href="#sec-comparing-groups" title="Copy heading and permalink for Section 2.9: Comparing the distribution of a numerical variable across groups" aria-label="Copy heading and permalink for Section 2.9: Comparing the distribution of a numerical variable across groups">🔗</a></div></section></div>
+<div id="ptx-content-footer" class="ptx-content-footer">
+<a class="previous-button button" href="sec-boxplots.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="top-button button" href="#" title="Top"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Top</span></a><a class="next-button button" href="sec-ch2-review.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a>
+</div></main>
+</div>
+<div id="ptx-page-footer" class="ptx-page-footer">
+<a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="338 3000 8772 6866" role="img"><title>PreTeXt logo</title><g style="stroke-width:.025in; stroke:currentColor; fill:none"><polyline points="472,3590 472,9732 " style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" src="https://runestone.academy/runestone/static/images/RAIcon_cropped.png" alt="Runstone Academy logo"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" src="https://www.mathjax.org/badge/badge-square-2.png" alt="MathJax logo"></a>
+</div>{% if show_ethical_ad %}<div style="width: 100%"><div data-ea-publisher="runestoneacademy" data-ea-type="image" style="display: flex; justify-content: center"></div></div>{% endif %}</body>
+</html>

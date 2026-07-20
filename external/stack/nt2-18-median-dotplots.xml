@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name><text>Now try this 18 - Medians from dot plots</text></name>
+    <questiontext format="html"><text><![CDATA[<p><strong>1</strong>&nbsp; A dot plot over the values 3 to 9 has stacks
+of {#f1#} dots respectively ({@a_n@} dots in all).</p>
+<p><strong>2</strong>&nbsp; A second dot plot over the values 1 to 7 has stacks of
+{#f2#} dots respectively ({@b_n@} dots in all).</p>
+<div><p>Median of the first dot plot: [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p></div>
+<div><p>Median of the second dot plot: [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</p></div>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>Count the dots first. Plot 1 has {@a_n@} values, an odd number, so the
+median is the \(({@a_n@}+1)/2\)th value in order: {@a_med@}. Plot 2 has {@b_n@}
+values, an even number, so the median is the average of the \({@b_n@}/2\)th and the
+next value: {@b_med@}.</p>]]></text></generalfeedback>
+    <defaultgrade>2</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion><text>2025010100</text></stackversion>
+    <!--
+      Two dot plots, one with an odd and one with an even count, so both median rules are exercised. Frequencies are randomised lightly; the answers are computed from the expanded lists.
+    -->
+    <questionvariables><text><![CDATA[f1 : [2, 3, 5, 4, 2, 1, 2];       /* values 3..9  */
+f2 : [3, 3, 5, 5, 4, 3, 1];       /* values 1..7  */
+mk(fr, st) := apply(append, makelist(makelist(st+i-1, j, 1, fr[i]), i, 1, length(fr)));
+a_lst : mk(f1, 3);
+a_n : length(a_lst);
+a_srt : sort(a_lst);
+a_med : (a_srt[ceiling(a_n/2)] + a_srt[floor(a_n/2)+1])/2;
+a_nlow : floor(a_n/2);
+a_lowh : rest(a_srt, -(a_n - a_nlow));
+a_upph : rest(a_srt, a_n - a_nlow);
+a_q1 : (a_lowh[ceiling(a_nlow/2)] + a_lowh[floor(a_nlow/2)+1])/2;
+a_q3 : (a_upph[ceiling(a_nlow/2)] + a_upph[floor(a_nlow/2)+1])/2;
+a_iqr : a_q3 - a_q1;
+a_rng : a_srt[a_n] - a_srt[1];
+a_mn : apply("+", a_lst)/a_n;
+a_sdev : sqrt(apply("+", map(lambda([vv], (vv - a_mn)^2), a_lst))/(a_n - 1));
+a_lof : a_q1 - 1.5*a_iqr;
+a_upf : a_q3 + 1.5*a_iqr;
+a_nout : length(sublist(a_lst, lambda([vv], vv < a_lof or vv > a_upf)));
+b_lst : mk(f2, 1);
+b_n : length(b_lst);
+b_srt : sort(b_lst);
+b_med : (b_srt[ceiling(b_n/2)] + b_srt[floor(b_n/2)+1])/2;
+b_nlow : floor(b_n/2);
+b_lowh : rest(b_srt, -(b_n - b_nlow));
+b_upph : rest(b_srt, b_n - b_nlow);
+b_q1 : (b_lowh[ceiling(b_nlow/2)] + b_lowh[floor(b_nlow/2)+1])/2;
+b_q3 : (b_upph[ceiling(b_nlow/2)] + b_upph[floor(b_nlow/2)+1])/2;
+b_iqr : b_q3 - b_q1;
+b_rng : b_srt[b_n] - b_srt[1];
+b_mn : apply("+", b_lst)/b_n;
+b_sdev : sqrt(apply("+", map(lambda([vv], (vv - b_mn)^2), b_lst))/(b_n - 1));
+b_lof : b_q1 - 1.5*b_iqr;
+b_upf : b_q3 + 1.5*b_iqr;
+b_nout : length(sublist(b_lst, lambda([vv], vv < b_lof or vv > b_upf)));]]></text></questionvariables>
+    <specificfeedback format="html"><text><![CDATA[]]></text></specificfeedback>
+    <questionnote format="moodle_auto_format"><text>med1 {@a_med@}, med2 {@b_med@}</text></questionnote>
+    <questiondescription format="moodle_auto_format"><text></text></questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html"><text>Correct answer, well done.</text></prtcorrect>
+    <prtpartiallycorrect format="html"><text>Your answer is partially correct.</text></prtpartiallycorrect>
+    <prtincorrect format="html"><text>Incorrect answer.</text></prtincorrect>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>numerical</type>
+      <tans>a_med</tans>
+      <boxsize>12</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>numerical</type>
+      <tans>b_med</tans>
+      <boxsize>12</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables><text></text></feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct value</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>a_med</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-correct</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-wrong</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[<p>Count in from the left, dot by dot, to the middle position.</p>]]></text></falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables><text></text></feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct value</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>b_med</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-correct</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-wrong</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[<p>With an even count, average the two middle values.</p>]]></text></falsefeedback>
+      </node>
+    </prt>
+    <qtest>
+      <testcase>1</testcase>
+      <description>All correct</description>
+      <testinput><name>ans1</name><value>a_med</value></testinput>
+      <testinput><name>ans2</name><value>b_med</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

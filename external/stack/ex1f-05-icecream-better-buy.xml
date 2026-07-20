@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name><text>Exercise 1F Q5 - Which ice cream is the better buy?</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Ice creams are sold in two different sizes. A \( {@g1@} \) g cone costs
+\( \${@p1@} \) and a \( {@g2@} \) g cone costs \( \${@p2@} \).</p>
+<div><p>Which is the better buy? [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p></div>
+<div><p>What is its price per gram, in dollars, to four decimal places?
+[[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</p></div>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>Reduce both to the price of <em>one gram</em>:</p>
+\[ \frac{ {@p1@} }{ {@g1@} } = {@r1@} \text{ \$/g}, \qquad
+   \frac{ {@p2@} }{ {@g2@} } = {@r2@} \text{ \$/g} \]
+<p>The better buy is the one with the <em>lower</em> price per gram: \({@tabest@}\)
+dollars per gram.</p>
+<p>Neither the cheaper cone nor the bigger cone is automatically better value &mdash;
+you have to put both on the same footing first.</p>]]></text></generalfeedback>
+    <defaultgrade>2</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion><text>2025010100</text></stackversion>
+    <!--
+      A comparison item: the student must reduce both options to a common basis (price per gram) before choosing. Sizes and prices are drawn so neither the cheaper nor the larger cone always wins.
+    -->
+    <questionvariables><text><![CDATA[g1 : 5*(5+rand(8));
+p1 : (80+rand(120))/100;
+g2 : g1 + 5*(3+rand(10));
+p2 : (150+rand(150))/100;
+r1 : float(p1/g1);
+r2 : float(p2/g2);
+r1 : if is(equal(r1,r2)) then float(r1+0.001) else r1;
+tachoice : if is(r1 < r2) then 1 else 2;
+lbl1 : sconcat("the ", string(g1), " g cone at $", string(p1));
+lbl2 : sconcat("the ", string(g2), " g cone at $", string(p2));
+opts : [[1, is(equal(tachoice,1)), lbl1], [2, is(equal(tachoice,2)), lbl2]];
+tabest : float(round(10000*min(r1,r2))/10000);]]></text></questionvariables>
+    <specificfeedback format="html"><text><![CDATA[]]></text></specificfeedback>
+    <questionnote format="moodle_auto_format"><text>\( {@r1@} \text{ vs } {@r2@} \)</text></questionnote>
+    <questiondescription format="moodle_auto_format"><text></text></questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html"><text>Correct answer, well done.</text></prtcorrect>
+    <prtpartiallycorrect format="html"><text>Your answer is partially correct.</text></prtpartiallycorrect>
+    <prtincorrect format="html"><text>Incorrect answer.</text></prtincorrect>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>radio</type>
+      <tans>opts</tans>
+      <boxsize>12</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>numerical</type>
+      <tans>tabest</tans>
+      <boxsize>12</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables><text></text></feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct value</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>tachoice</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-correct</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-wrong</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[<p>Not correct. Work out the price per gram for each cone, then choose the smaller.</p>]]></text></falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables><text></text></feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct value</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>tabest</tans>
+        <testoptions>0.00005</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-correct</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-0-F</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[]]></text></falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Diagnose: worsebuy</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>ev(float(round(10000*max(r1,r2))/10000),simp)</tans>
+        <testoptions>0.00005</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-worsebuy</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[<p>That is the price per gram of the <em>worse</em> buy. The better buy is the one costing less per gram.</p>]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-wrong</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[<p>Not correct. Divide each price by its mass, then give the smaller of the two rates.</p>]]></text></falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1001</deployedseed>
+    <deployedseed>2002</deployedseed>
+    <deployedseed>3003</deployedseed>
+    <deployedseed>4004</deployedseed>
+    <deployedseed>5005</deployedseed>
+    <deployedseed>6006</deployedseed>
+    <deployedseed>7007</deployedseed>
+    <deployedseed>8008</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Both correct</description>
+      <testinput><name>ans1</name><value>tachoice</value></testinput>
+      <testinput><name>ans2</name><value>tabest</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Chose worse buy</description>
+      <testinput><name>ans1</name><value>ev(3-tachoice,simp)</value></testinput>
+      <testinput><name>ans2</name><value>tabest</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-wrong</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Rate of worse buy</description>
+      <testinput><name>ans1</name><value>tachoice</value></testinput>
+      <testinput><name>ans2</name><value>ev(float(round(10000*max(r1,r2))/10000),simp)</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-worsebuy</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

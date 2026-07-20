@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name><text>Now try this 19 - Simplifying a ratio</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Express \( {@a@} : {@b@} \) as a ratio in simplest form.</p>
+<div><p>[[input:ans1]] : [[input:ans2]]</p></div>
+<div><p>[[validation:ans1]] [[validation:ans2]] [[feedback:prt1]]</p></div>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p><strong>Hint 1.</strong> Find the largest common factor of \({@a@}\) and
+\({@b@}\), and divide both by this factor.</p>
+\[ {@a@} : {@b@} = \frac{ {@a@} }{ {@k@} } : \frac{ {@b@} }{ {@k@} } = {@t1@} : {@t2@} \]
+<p>A ratio is in simplest form when the highest common factor of its terms is 1.</p>]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion><text>2025010100</text></stackversion>
+    <!--
+      Build the ratio as (simplest form) x (common factor) so a genuine cancellation is always required, and the simplest form is known.
+    -->
+    <questionvariables><text><![CDATA[t1 : 2+rand(8);
+t2 : 2+rand(8);
+g0 : gcd(t1,t2);
+t1 : t1/g0;  t2 : t2/g0;      /* force coprime simplest form */
+k : 2+rand(8);
+a : t1*k;  b : t2*k;]]></text></questionvariables>
+    <specificfeedback format="html"><text><![CDATA[]]></text></specificfeedback>
+    <questionnote format="moodle_auto_format"><text>\( {@a@}:{@b@} = {@t1@}:{@t2@} \)</text></questionnote>
+    <questiondescription format="moodle_auto_format"><text></text></questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html"><text>Correct answer, well done.</text></prtcorrect>
+    <prtpartiallycorrect format="html"><text>Your answer is partially correct.</text></prtpartiallycorrect>
+    <prtincorrect format="html"><text>Incorrect answer.</text></prtincorrect>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>numerical</type>
+      <tans>t1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>numerical</type>
+      <tans>t2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables><text>equiv_ok : is(equal(ans1*t2, ans2*t1));
+swapped_ok : is([ans1,ans2] = [t2,t1]);</text></feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Simplest form, correct order</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>[ans1,ans2]</sans>
+        <tans>[t1,t2]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-correct</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-0-F</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[]]></text></falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Equivalent ratio but not in simplest form</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>equiv_ok</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-notsimplest</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[<p>That ratio is <em>equivalent</em>, but it is not in simplest form. Divide both terms by their highest common factor.</p>]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[]]></text></falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Correct terms but written the wrong way round</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>swapped_ok</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-order</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[<p>You have the right two numbers but in the wrong order. \(a:b\) is not the same as \(b:a\).</p>]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-wrong</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[<p>Not correct. Divide both terms by their highest common factor, keeping the order given in the question.</p>]]></text></falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1001</deployedseed>
+    <deployedseed>2002</deployedseed>
+    <deployedseed>3003</deployedseed>
+    <deployedseed>4004</deployedseed>
+    <deployedseed>5005</deployedseed>
+    <deployedseed>6006</deployedseed>
+    <deployedseed>7007</deployedseed>
+    <deployedseed>8008</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Simplest form</description>
+      <testinput><name>ans1</name><value>t1</value></testinput>
+      <testinput><name>ans2</name><value>t2</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Unsimplified</description>
+      <testinput><name>ans1</name><value>a</value></testinput>
+      <testinput><name>ans2</name><value>b</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-notsimplest</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Reversed</description>
+      <testinput><name>ans1</name><value>t2</value></testinput>
+      <testinput><name>ans2</name><value>t1</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-order</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>Wrong</description>
+      <testinput><name>ans1</name><value>ev(t1+3,simp)</value></testinput>
+      <testinput><name>ans2</name><value>ev(t2+7,simp)</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-wrong</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

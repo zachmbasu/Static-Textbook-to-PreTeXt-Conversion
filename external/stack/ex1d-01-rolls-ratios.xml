@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name><text>Exercise 1D Q1 - Ratios of two kinds of roll</text></name>
+    <questiontext format="html"><text><![CDATA[<p>A shopper buys \( {@w@} \) wholemeal rolls and \( {@s@} \) sourdough
+rolls. Give each ratio in <strong>simplest form</strong>.</p>
+<div><p><strong>a</strong>&nbsp; wholemeal to sourdough:
+[[input:ans1]] : [[input:ans2]] [[validation:ans1]] [[validation:ans2]] [[feedback:prt1]]</p></div>
+<div><p><strong>b</strong>&nbsp; sourdough to wholemeal:
+[[input:ans3]] : [[input:ans4]] [[validation:ans3]] [[validation:ans4]] [[feedback:prt2]]</p></div>
+<div><p><strong>c</strong>&nbsp; wholemeal to the total number of rolls:
+[[input:ans5]] : [[input:ans6]] [[validation:ans5]] [[validation:ans6]] [[feedback:prt3]]</p></div>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>There are \({@w@}\) wholemeal, \({@s@}\) sourdough and
+\({@w@}+{@s@} = {@tot@}\) rolls altogether.</p>
+\[ \textbf{a}\quad {@w@} : {@s@} = {@aw@} : {@as@} \]
+\[ \textbf{b}\quad {@s@} : {@w@} = {@as@} : {@aw@} \]
+\[ \textbf{c}\quad {@w@} : {@tot@} = {@bw@} : {@bt@} \]
+<p>Parts <strong>a</strong> and <strong>b</strong> show that order matters. Part
+<strong>c</strong> is a <em>part-to-whole</em> ratio &mdash; the second term is the
+total, not the other kind of roll.</p>]]></text></generalfeedback>
+    <defaultgrade>3</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion><text>2025010100</text></stackversion>
+    <!--
+      Three parts share one shopping basket. Part c uses the total rather than the other kind, which is the step students most often miss, so it gets its own diagnostic against the part-to-part answer.
+    -->
+    <questionvariables><text><![CDATA[w : 5+rand(20);      /* wholemeal */
+s : 5+rand(20);      /* sourdough */
+tot : w+s;
+gws : gcd(w,s);   aw : w/gws;   as : s/gws;
+gwt : gcd(w,tot); bw : w/gwt;   bt : tot/gwt;]]></text></questionvariables>
+    <specificfeedback format="html"><text><![CDATA[]]></text></specificfeedback>
+    <questionnote format="moodle_auto_format"><text>\( {@w@}:{@s@},\ \text{tot }{@tot@} \)</text></questionnote>
+    <questiondescription format="moodle_auto_format"><text></text></questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html"><text>Correct answer, well done.</text></prtcorrect>
+    <prtpartiallycorrect format="html"><text>Your answer is partially correct.</text></prtpartiallycorrect>
+    <prtincorrect format="html"><text>Incorrect answer.</text></prtincorrect>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>numerical</type>
+      <tans>aw</tans>
+      <boxsize>6</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>numerical</type>
+      <tans>as</tans>
+      <boxsize>6</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>numerical</type>
+      <tans>as</tans>
+      <boxsize>6</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>numerical</type>
+      <tans>aw</tans>
+      <boxsize>6</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>numerical</type>
+      <tans>bw</tans>
+      <boxsize>6</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans6</name>
+      <type>numerical</type>
+      <tans>bt</tans>
+      <boxsize>6</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables><text>eq1 : is(equal(ans1*as, ans2*aw));</text></feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>wholemeal:sourdough simplified</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>[ans1,ans2]</sans>
+        <tans>[aw,as]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-correct</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-0-F</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[]]></text></falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>equivalent but unsimplified</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>eq1</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-notsimplest</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[<p>Equivalent, but not in simplest form &mdash; divide both terms by their highest common factor.</p>]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-wrong</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[<p>Not correct. Count the wholemeal rolls first, then the sourdough, and cancel any common factor.</p>]]></text></falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables><text>eq2 : is(equal(ans3*aw, ans4*as));</text></feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>sourdough:wholemeal simplified</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>[ans3,ans4]</sans>
+        <tans>[as,aw]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-correct</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-0-F</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[]]></text></falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>repeated part a</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>[ans3,ans4]</sans>
+        <tans>[aw,as]</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-sameasa</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[<p>That is the same ratio as part <strong>a</strong>. Here sourdough is named first, so it comes first.</p>]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[]]></text></falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>equivalent but unsimplified</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>eq2</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-notsimplest</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[<p>Equivalent, but not in simplest form.</p>]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-wrong</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[<p>Not correct. Sourdough is named first in this part.</p>]]></text></falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables><text>eq3 : is(equal(ans5*bt, ans6*bw));</text></feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>wholemeal:total simplified</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>[ans5,ans6]</sans>
+        <tans>[bw,bt]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-correct</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-0-F</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[]]></text></falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>gave part-to-part instead of part-to-whole</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>[ans5,ans6]</sans>
+        <tans>[aw,as]</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-parttopart</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[<p>That compares wholemeal with <em>sourdough</em>. This part asks for wholemeal against the <em>total</em> number of rolls, \({@w@}+{@s@} = {@tot@}\).</p>]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[]]></text></falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>equivalent but unsimplified</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>eq3</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-notsimplest</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[<p>Equivalent, but not in simplest form.</p>]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-wrong</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[<p>Not correct. Compare the wholemeal rolls with the total of \({@tot@}\) rolls.</p>]]></text></falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1001</deployedseed>
+    <deployedseed>2002</deployedseed>
+    <deployedseed>3003</deployedseed>
+    <deployedseed>4004</deployedseed>
+    <deployedseed>5005</deployedseed>
+    <deployedseed>6006</deployedseed>
+    <deployedseed>7007</deployedseed>
+    <deployedseed>8008</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>All correct</description>
+      <testinput><name>ans1</name><value>aw</value></testinput>
+      <testinput><name>ans2</name><value>as</value></testinput>
+      <testinput><name>ans3</name><value>as</value></testinput>
+      <testinput><name>ans4</name><value>aw</value></testinput>
+      <testinput><name>ans5</name><value>bw</value></testinput>
+      <testinput><name>ans6</name><value>bt</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-correct</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Part b repeats part a</description>
+      <testinput><name>ans1</name><value>aw</value></testinput>
+      <testinput><name>ans2</name><value>as</value></testinput>
+      <testinput><name>ans3</name><value>aw</value></testinput>
+      <testinput><name>ans4</name><value>as</value></testinput>
+      <testinput><name>ans5</name><value>bw</value></testinput>
+      <testinput><name>ans6</name><value>bt</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-sameasa</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-correct</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Part c part-to-part</description>
+      <testinput><name>ans1</name><value>aw</value></testinput>
+      <testinput><name>ans2</name><value>as</value></testinput>
+      <testinput><name>ans3</name><value>as</value></testinput>
+      <testinput><name>ans4</name><value>aw</value></testinput>
+      <testinput><name>ans5</name><value>aw</value></testinput>
+      <testinput><name>ans6</name><value>as</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-parttopart</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

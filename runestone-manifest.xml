@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <runestone-services version="8.1.14"/>
+  <default-language>python</default-language>
+  <library-metadata publisher="pretext">
+    <title>General Mathematics VCE Units 1 &amp; 2</title>
+    <subtitle>Interactive conversion — Chapters 1 and 2</subtitle>
+    <author>Peter Jones, Kay Lipson, David Main, Barbara Tulloch, Rose Humberstone, Peter Karakoussis and Kyle Staggard</author>
+    <document-id edition=""/>
+    <shelf/>
+    <blurb/>
+  </library-metadata>
+  <latex-macros>
+\newcommand{\pcchange}{\text{Percentage change}}
+\newcommand{\lt}{&lt;}
+\newcommand{\gt}{&gt;}
+\newcommand{\amp}{&amp;}
+</latex-macros>
+  <webwork-version major="" minor=""/>
+  <chapter>
+    <id>ch-percentages-ratios</id>
+    <title>Review of percentages and ratios</title>
+    <number>1</number>
+    <division>chapter</division>
+    <subchapter>
+      <id>sec-percentages</id>
+      <title>Percentages</title>
+      <number>1.1</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>sec-percentage-increase-decrease</id>
+      <title>Percentage increase and decrease</title>
+      <number>1.2</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>sec-gst</id>
+      <title>Goods and Services Tax (GST)</title>
+      <number>1.3</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>sec-ratio-proportion</id>
+      <title>Ratio and proportion</title>
+      <number>1.4</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>sec-dividing-in-ratios</id>
+      <title>Dividing quantities in given ratios</title>
+      <number>1.5</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>sec-unitary-method</id>
+      <title>Unitary method</title>
+      <number>1.6</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>sec-ch1-review</id>
+      <title>Review of Chapter 1</title>
+      <number>1.7</number>
+      <division>section</division>
+    </subchapter>
+  </chapter>
+  <chapter>
+    <id>ch-data-distributions</id>
+    <title>Investigating and comparing data distributions</title>
+    <number>2</number>
+    <division>chapter</division>
+    <subchapter>
+      <id>sec-classifying-categorical</id>
+      <title>Classifying and displaying categorical data</title>
+      <number>2.1</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>sec-interpreting-bar-charts</id>
+      <title>Interpreting and describing frequency tables and bar charts</title>
+      <number>2.2</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>sec-displaying-numerical</id>
+      <title>Displaying and describing numerical data</title>
+      <number>2.3</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>sec-distributions-dot-stem</id>
+      <title>Characteristics of distributions, dot plots and stem plots</title>
+      <number>2.4</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>sec-measures-of-centre</id>
+      <title>Measures of centre</title>
+      <number>2.5</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>sec-measures-of-spread</id>
+      <title>Measures of spread</title>
+      <number>2.6</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>sec-68-95-997</id>
+      <title>Percentages of data lying within multiple standard deviations of the mean</title>
+      <number>2.7</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>sec-boxplots</id>
+      <title>Boxplots</title>
+      <number>2.8</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>sec-comparing-groups</id>
+      <title>Comparing the distribution of a numerical variable across groups</title>
+      <number>2.9</number>
+      <division>section</division>
+    </subchapter>
+    <subchapter>
+      <id>sec-ch2-review</id>
+      <title>Review of Chapter 2</title>
+      <number>2.10</number>
+      <division>section</division>
+    </subchapter>
+  </chapter>
+</manifest>

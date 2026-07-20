@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSXGraph preview — jsx-ratio-divider</title>
+    <!-- JSXGraph 1.8.0 (matches the PreTeXt build) + MathJax for LaTeX labels -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsxgraph/1.8.0/jsxgraphcore.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jsxgraph/1.8.0/jsxgraph.css">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+</head>
+<body>
+    <!--
+      The board div. Its id MUST match the id passed to initBoard in the .js,
+      AND the xml:id of the PreTeXt <slate> this figure will live in.
+      Adjust the pixel size to match how it will deploy.
+    -->
+    <div id="jsx-ratio-divider" class="jxgbox" style="width: 900px; height: 600px;"></div>
+
+    <!-- The figure under test. -->
+    <script src="ratio-divider.js"></script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name><text>Exercise 1E Q7 - Dividing lottery winnings in a given ratio</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Parents divide their lottery winnings of \( \${@tot@} \) in the ratio
+\( {@p1@} : {@p2@} : {@p3@} \) amongst their daughter and two sons. How much does each
+receive?</p>
+<div><p>Shares: [[input:ans1]] , [[input:ans2]] , [[input:ans3]]</p></div>
+<div><p>[[validation:ans1]] [[validation:ans2]] [[validation:ans3]] [[feedback:prt1]]</p></div>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[\[ \text{Total parts} = {@parts@}, \qquad
+   \text{one part} = {@tot@} \div {@parts@} = {@unit@} \]
+\[ \text{daughter } \${@t1@}, \quad \text{sons } \${@t2@}\text{ and }\${@t3@} \]
+<p>Check: \({@t1@}+{@t2@}+{@t3@} = {@tot@}\). The two sons receive equal shares because
+their ratio terms are equal &mdash; but that does not make all three shares equal.</p>]]></text></generalfeedback>
+    <defaultgrade>3</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion><text>2025010100</text></stackversion>
+    <!--
+      Large money values, with two of the three ratio terms equal (as in the printed 4:3:3), so students must notice that two shares coincide without assuming all three do.
+    -->
+    <questionvariables><text><![CDATA[p1 : 3+rand(4);
+p2 : 2+rand(3);
+p3 : p2;                      /* two equal shares, as in the printed 4:3:3 */
+parts : p1+p2+p3;
+unit : 100000*(1+rand(9));
+tot : parts*unit;
+t1 : p1*unit;  t2 : p2*unit;  t3 : p3*unit;
+thirdval : float(tot/3);]]></text></questionvariables>
+    <specificfeedback format="html"><text><![CDATA[]]></text></specificfeedback>
+    <questionnote format="moodle_auto_format"><text>\( {@tot@}\div{@p1@}:{@p2@}:{@p3@} \)</text></questionnote>
+    <questiondescription format="moodle_auto_format"><text></text></questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html"><text>Correct answer, well done.</text></prtcorrect>
+    <prtpartiallycorrect format="html"><text>Your answer is partially correct.</text></prtpartiallycorrect>
+    <prtincorrect format="html"><text>Incorrect answer.</text></prtincorrect>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>numerical</type>
+      <tans>t1</tans>
+      <boxsize>9</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>numerical</type>
+      <tans>t2</tans>
+      <boxsize>9</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>numerical</type>
+      <tans>t3</tans>
+      <boxsize>9</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables><text>sum_ok : is(equal(ans1+ans2+ans3, tot));
+equal_split : is(equal(ans1,ans2) and equal(ans1,ans3));</text></feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>All shares correct and in order</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>[ans1,ans2,ans3]</sans>
+        <tans>[t1,t2,t3]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-correct</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-0-F</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[]]></text></falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Ignored the ratio and split equally</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>equal_split</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-equalsplit</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[<p>You divided the quantity into equal shares. The ratio tells you the shares are <em>not</em> equal &mdash; find the value of one part first.</p>]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[]]></text></falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Correct total, wrong allocation</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>sum_ok</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-badsplit</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[<p>Your shares do add back up to the right total, so that part is fine &mdash; but they are not in the required ratio. Divide by the <em>total number of parts</em>, then multiply by each term.</p>]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-wrong</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[<p>Not correct. Add the parts of the ratio, divide the quantity by that total to get one part, then multiply by each term. Your shares should add back up to the original amount.</p>]]></text></falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1001</deployedseed>
+    <deployedseed>2002</deployedseed>
+    <deployedseed>3003</deployedseed>
+    <deployedseed>4004</deployedseed>
+    <deployedseed>5005</deployedseed>
+    <deployedseed>6006</deployedseed>
+    <deployedseed>7007</deployedseed>
+    <deployedseed>8008</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>All shares correct</description>
+      <testinput><name>ans1</name><value>t1</value></testinput>
+      <testinput><name>ans2</name><value>t2</value></testinput>
+      <testinput><name>ans3</name><value>t3</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Equal split</description>
+      <testinput><name>ans1</name><value>thirdval</value></testinput>
+      <testinput><name>ans2</name><value>thirdval</value></testinput>
+      <testinput><name>ans3</name><value>thirdval</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-equalsplit</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Wrong total</description>
+      <testinput><name>ans1</name><value>ev(t1+1,simp)</value></testinput>
+      <testinput><name>ans2</name><value>t2</value></testinput>
+      <testinput><name>ans3</name><value>t3</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-wrong</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

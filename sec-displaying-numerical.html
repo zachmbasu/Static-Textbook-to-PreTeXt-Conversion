@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: default-modern                 *-->
+<!--*  Palette:                              *-->
+<!--******************************************-->
+<head xmlns:og="http://ogp.me/ns#" xmlns:book="https://ogp.me/ns/book#">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Displaying and describing numerical data</title>
+<link rel="canonical" href="https://runestone.academy/ns/books/published//sec-displaying-numerical.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+<link href="_static/pretext/css/theme.css" rel="stylesheet" type="text/css">
+<link href="_static/pretext/css/ol-markers.css" rel="stylesheet" type="text/css">
+<script>
+var runestoneMathReady = new Promise((resolve) => window.rsMathReady = resolve);
+window.MathJax = {
+  "tex": {
+    "inlineMath": [
+      [
+        "\\(",
+        "\\)"
+      ]
+    ],
+    "tags": "none",
+    "tagSide": "right",
+    "tagIndent": ".8em",
+    "packages": {
+      "[+]": [
+        "base",
+        "extpfeil",
+        "ams",
+        "amscd",
+        "color",
+        "newcommand",
+        "knowl"
+      ]
+    }
+  },
+  "options": {
+    "ignoreHtmlClass": "tex2jax_ignore|ignore-math",
+    "processHtmlClass": "process-math"
+  },
+  "chtml": {
+    "scale": 0.98,
+    "mtextInheritFont": true
+  },
+  "loader": {
+    "load": [
+      "input/asciimath",
+      "[tex]/extpfeil",
+      "[tex]/amscd",
+      "[tex]/color",
+      "[tex]/newcommand",
+      "[pretext]/mathjaxknowl3.js"
+    ],
+    "paths": {
+      "pretext": "_static/pretext/js"
+    }
+  },
+  "startup": {
+    pageReady() {
+      return MathJax.startup.defaultPageReady().then(function () {
+      console.log("in ready function");
+      rsMathReady();
+      }
+    )}
+  }
+};
+</script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><meta name="Keywords" content="Authored in PreTeXt">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:type" content="book">
+<meta property="book:title" content="General Mathematics VCE Units 1 &amp; 2">
+<meta property="book:author" content="Peter Jones, Kay Lipson, David Main, Barbara Tulloch, Rose Humberstone, Peter Karakoussis and Kyle Staggard">
+<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/pretext.js"></script><script src="_static/pretext/js/pretext_add_on.js?x=1"></script><script type="text/javascript">
+eBookConfig = {};
+eBookConfig.useRunestoneServices = true;
+eBookConfig.host = '';
+eBookConfig.app = eBookConfig.host + '/runestone';
+eBookConfig.course = '~._ course_name _.~';
+eBookConfig.basecourse = '~._ base_course _.~';
+eBookConfig.isLoggedIn = ~._ is_logged_in _.~;
+eBookConfig.email = '~._ user_email _.~';
+eBookConfig.isInstructor = ~._ is_instructor _.~;
+eBookConfig.logLevel = 10;
+eBookConfig.ajaxURL = eBookConfig.app + "/ajax/";
+eBookConfig.username = '~._ user_id _.~';
+eBookConfig.readings = ~._ readings|safe _.~;
+eBookConfig.activities = ~._ activity_info|safe _.~;
+eBookConfig.downloadsEnabled = ~._ downloads_enabled _.~;
+eBookConfig.allow_pairs = ~._ allow_pairs _.~;
+eBookConfig.enableScratchAC = true;
+eBookConfig.acDefaultLanguage = 'python';
+eBookConfig.new_server_prefix = "/ns";
+eBookConfig.runestone_version = '8.1.14';
+</script>
+<script src="https://media.ethicalads.io/media/client/ethicalads.min.js"></script><!--*** Runestone Services ***-->
+<script src="_static/prefix-runtime.cb5af2e851de3574.bundle.js"></script><script src="_static/prefix-926.5c7038c8ef173faf.bundle.js"></script><script src="_static/prefix-runestone.f51cd4153b45055d.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-926.229729d09512acc9.css">
+<link rel="stylesheet" type="text/css" href="_static/prefix-runestone.66fa8a682a32c0ac.css">
+<script src="_static/pretext/js/pretext-stack/stackjsvle.js" type="text/javascript"></script><script src="_static/pretext/js/pretext-stack/stackapicalls.js" type="text/javascript"></script><script type="text/javascript">
+            const stack_api_url = "https://stack-api.maths.ed.ac.uk";
+        </script><script type="text/javascript">
+            function docHasLoaded() {
+                stackSetup();
+            }
+        </script><script src="_static/pretext/js/lti_iframe_resizer.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="_static/lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/pretext_search.js"></script><script src="_static/pretext/js/knowl.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
+</script>
+</head>
+<body onload="docHasLoaded()" class="pretext book ignore-math">
+<a class="assistive" href="#ptx-content">Skip to main content</a><header id="ptx-masthead" class="ptx-masthead"><div class="ptx-banner"><div class="title-container">
+<h1 class="heading"><a href="gm12-interactive.html"><span class="title">General Mathematics VCE Units 1 &amp; 2</span> <span class="subtitle">Interactive conversion — Chapters 1 and 2</span></a></h1>
+<p class="byline">Peter Jones, Kay Lipson, David Main, Barbara Tulloch, Rose Humberstone, Peter Karakoussis and Kyle Staggard</p>
+</div></div></header><nav id="ptx-navbar" class="ptx-navbar navbar"><div class="ptx-navbar-contents">
+<button class="toc-toggle button" title="Contents"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5d2;</span><span class="name">Contents</span></button><div class="searchbox">
+<div class="searchwidget"><button id="searchbutton" class="searchbutton button" type="button" title="Search book"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe8b6;</span><span class="name">Search Book</span></button></div>
+<div id="searchresultsplaceholder" class="searchresultsplaceholder" style="display: none">
+<div class="search-results-controls">
+<input aria-label="Search term" id="ptxsearch" class="ptxsearch" type="text" name="terms" placeholder="Search term"><button title="Close search" id="closesearchresults" class="closesearchresults"><span class="material-symbols-outlined">close</span></button>
+</div>
+<h2 class="search-results-heading">Search Results: </h2>
+<div id="searchempty" class="searchempty"><span>No results.</span></div>
+<ol id="searchresults" class="searchresults"></ol>
+</div>
+</div>
+<span class="nav-other-controls"><button id="light-dark-button" class="light-dark-button button" title="Dark Mode"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe51c;</span><span class="name">Dark Mode</span></button></span><span class="treebuttons"><a class="previous-button button" href="sec-interpreting-bar-charts.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="up-button button" href="ch-data-distributions.html" title="Up"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Up</span></a><a class="next-button button" href="sec-distributions-dot-stem.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a></span><span class="nav-runestone-controls"><button onclick="runestoneComponents.popupScratchAC()" class="activecode-toggle button" title="Open Scratch ActiveCode"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf097;</span><span class="name">Scratch ActiveCode</span></button><button class="runestone-profile dropdown button" title="Profile"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf0d3;</span><span class="name">Profile</span><div class="dropdown-content">
+{% if settings.academy_mode: %}
+<a href="/ns/course/index">Course Home</a><a href="/runestone/assignments/chooseAssignment">Assignments</a><a href="/runestone/assignments/practice">Practice</a><hr>
+<a id="inst_peer_link" href="/runestone/peer/instructor.html">Peer Instruction (Instructor)</a><a href="/runestone/peer/student.html">Peer Instruction (Student)</a><hr>
+<a href="/runestone/default/courses">Change Course</a><hr>
+<a id="ip_dropdown_link" href="/admin/instructor/menu">Instructor Dashboard</a><hr>
+{% endif %}
+<a href="/runestone/dashboard/studentreport">Progress Page</a><hr>
+{% if is_logged_in %}
+<a href="/runestone/default/user/profile">Edit Profile</a><a href="/runestone/default/user/change_password">Change Password</a><a href="/runestone/default/user/logout">Log Out</a>
+{% else %}
+<a href="/runestone/default/user/register">Register</a><a href="/runestone/default/user/login">Login</a>
+{% endif %}
+</div></button></span>
+</div></nav><div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(\newcommand{\pcchange}{\text{Percentage change}}
+\newcommand{\lt}{&lt;}
+\newcommand{\gt}{&gt;}
+\newcommand{\amp}{&amp;}
+\definecolor{fillinmathshade}{gray}{0.9}
+\newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
+\)</span></div>
+<div class="ptx-page">
+<div id="ptx-sidebar" class="ptx-sidebar"><nav id="ptx-toc" class="ptx-toc depth2 focused" data-preexpanded-levels="0" data-max-levels="2"><ul class="structural toc-item-list contains-active">
+<li class="toc-item toc-frontmatter"><div class="toc-title-box"><a href="frontmatter.html" class="internal"><span class="title">Front Matter</span></a></div></li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="ch-percentages-ratios.html" class="internal"><span class="codenumber">1</span> <span class="title">Review of percentages and ratios</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-percentages.html" class="internal"><span class="codenumber">1.1</span> <span class="title">Percentages</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-percentages.html#subsec-converting-forms" class="internal"><span class="codenumber">1.1.1</span> <span class="title">Converting between fractions, decimals and percentages</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-percentages.html#subsec-percentage-of-quantity" class="internal"><span class="codenumber">1.1.2</span> <span class="title">Finding a percentage of a quantity</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-percentages.html#subsec-comparing-quantities" class="internal"><span class="codenumber">1.1.3</span> <span class="title">Comparing two quantities</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-percentages.html#exercises-1a" class="internal"><span class="codenumber">1.1.4</span> <span class="title">Exercise 1A</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-percentage-increase-decrease.html" class="internal"><span class="codenumber">1.2</span> <span class="title">Percentage increase and decrease</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-percentage-increase-decrease.html#subsec-increase-decrease" class="internal"><span class="codenumber">1.2.1</span> <span class="title">Increasing and decreasing a quantity by a percentage</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-percentage-increase-decrease.html#subsec-percentage-change" class="internal"><span class="codenumber">1.2.2</span> <span class="title">Finding a percentage change</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-percentage-increase-decrease.html#exercises-1b" class="internal"><span class="codenumber">1.2.3</span> <span class="title">Exercise 1B</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-gst.html" class="internal"><span class="codenumber">1.3</span> <span class="title">Goods and Services Tax (GST)</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-gst.html#exercises-1c" class="internal"><span class="codenumber">1.3</span> <span class="title">Exercise 1C</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-ratio-proportion.html" class="internal"><span class="codenumber">1.4</span> <span class="title">Ratio and proportion</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-ratio-proportion.html#subsec-expressing-ratios" class="internal"><span class="codenumber">1.4.1</span> <span class="title">Expressing quantities as a ratio</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-ratio-proportion.html#subsec-simplest-form" class="internal"><span class="codenumber">1.4.2</span> <span class="title">Expressing ratios in their simplest form</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-ratio-proportion.html#exercises-1d" class="internal"><span class="codenumber">1.4.3</span> <span class="title">Exercise 1D</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-dividing-in-ratios.html" class="internal"><span class="codenumber">1.5</span> <span class="title">Dividing quantities in given ratios</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-dividing-in-ratios.html#exercises-1e" class="internal"><span class="codenumber">1.5</span> <span class="title">Exercise 1E</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-unitary-method.html" class="internal"><span class="codenumber">1.6</span> <span class="title">Unitary method</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-unitary-method.html#exercises-1f" class="internal"><span class="codenumber">1.6</span> <span class="title">Exercise 1F</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-ch1-review.html" class="internal"><span class="codenumber">1.7</span> <span class="title">Review of Chapter 1</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-ch1-review.html#subsec-key-ideas" class="internal"><span class="codenumber">1.7.1</span> <span class="title">Key ideas and chapter summary</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-ch1-review.html#subsec-skills-checklist" class="internal"><span class="codenumber">1.7.2</span> <span class="title">Skills checklist</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-ch1-review.html#exercises-review-mc" class="internal"><span class="codenumber">1.7.3</span> <span class="title">Multiple-choice questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-ch1-review.html#exercises-review-sa" class="internal"><span class="codenumber">1.7.4</span> <span class="title">Short-answer questions</span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-chapter contains-active">
+<div class="toc-title-box"><a href="ch-data-distributions.html" class="internal"><span class="codenumber">2</span> <span class="title">Investigating and comparing data distributions</span></a></div>
+<ul class="structural toc-item-list contains-active">
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-classifying-categorical.html" class="internal"><span class="codenumber">2.1</span> <span class="title">Classifying and displaying categorical data</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-classifying-categorical.html#subsec-types-of-data" class="internal"><span class="codenumber">2.1.1</span> <span class="title">Categorical and numerical data</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-classifying-categorical.html#subsec-frequency-table" class="internal"><span class="codenumber">2.1.2</span> <span class="title">The frequency table</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-classifying-categorical.html#subsec-bar-charts" class="internal"><span class="codenumber">2.1.3</span> <span class="title">Bar charts</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-classifying-categorical.html#subsec-mode" class="internal"><span class="codenumber">2.1.4</span> <span class="title">The mode or modal category</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-classifying-categorical.html#exercises-2a" class="internal"><span class="codenumber">2.1.5</span> <span class="title">Exercise 2A</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-interpreting-bar-charts.html" class="internal"><span class="codenumber">2.2</span> <span class="title">Interpreting and describing frequency tables and bar charts</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-interpreting-bar-charts.html#exercises-2b" class="internal"><span class="codenumber">2.2</span> <span class="title">Exercise 2B</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section contains-active">
+<div class="toc-title-box"><a href="sec-displaying-numerical.html" class="internal"><span class="codenumber">2.3</span> <span class="title">Displaying and describing numerical data</span></a></div>
+<ul class="structural toc-item-list active">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-displaying-numerical.html#subsec-discrete-data" class="internal"><span class="codenumber">2.3.1</span> <span class="title">Discrete data</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-displaying-numerical.html#subsec-grouping-data" class="internal"><span class="codenumber">2.3.2</span> <span class="title">Grouping data</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-displaying-numerical.html#subsec-histograms" class="internal"><span class="codenumber">2.3.3</span> <span class="title">Histograms</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-displaying-numerical.html#subsec-exploring-histograms" class="internal"><span class="codenumber">2.3.4</span> <span class="title">Choosing the column width and starting point</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-displaying-numerical.html#exercises-2c" class="internal"><span class="codenumber">2.3.5</span> <span class="title">Exercise 2C</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-distributions-dot-stem.html" class="internal"><span class="codenumber">2.4</span> <span class="title">Characteristics of distributions, dot plots and stem plots</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-distributions-dot-stem.html#subsec-shape-centre-spread" class="internal"><span class="codenumber">2.4.1</span> <span class="title">Shape, centre and spread</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-distributions-dot-stem.html#subsec-dot-plots" class="internal"><span class="codenumber">2.4.2</span> <span class="title">Dot plots</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-distributions-dot-stem.html#subsec-stem-plots" class="internal"><span class="codenumber">2.4.3</span> <span class="title">Stem plots</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-distributions-dot-stem.html#exercises-2d" class="internal"><span class="codenumber">2.4.4</span> <span class="title">Exercise 2D</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-measures-of-centre.html" class="internal"><span class="codenumber">2.5</span> <span class="title">Measures of centre</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-measures-of-centre.html#subsec-the-mean" class="internal"><span class="codenumber">2.5.1</span> <span class="title">The mean</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-measures-of-centre.html#subsec-the-median" class="internal"><span class="codenumber">2.5.2</span> <span class="title">The median</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-measures-of-centre.html#subsec-mean-vs-median" class="internal"><span class="codenumber">2.5.3</span> <span class="title">Comparing the mean and the median</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-measures-of-centre.html#exercises-2e" class="internal"><span class="codenumber">2.5.4</span> <span class="title">Exercise 2E</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-measures-of-spread.html" class="internal"><span class="codenumber">2.6</span> <span class="title">Measures of spread</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-measures-of-spread.html#subsec-range-iqr" class="internal"><span class="codenumber">2.6.1</span> <span class="title">The range and the interquartile range</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-measures-of-spread.html#subsec-standard-deviation" class="internal"><span class="codenumber">2.6.2</span> <span class="title">The standard deviation</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-measures-of-spread.html#exercises-2f" class="internal"><span class="codenumber">2.6.3</span> <span class="title">Exercise 2F</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-68-95-997.html" class="internal"><span class="codenumber">2.7</span> <span class="title">Percentages of data lying within multiple standard deviations of the mean</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-68-95-997.html#exercises-2g" class="internal"><span class="codenumber">2.7</span> <span class="title">Exercise 2G</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-boxplots.html" class="internal"><span class="codenumber">2.8</span> <span class="title">Boxplots</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-boxplots.html#subsec-simple-boxplot" class="internal"><span class="codenumber">2.8.1</span> <span class="title">The simple boxplot</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-boxplots.html#subsec-boxplot-outliers" class="internal"><span class="codenumber">2.8.2</span> <span class="title">Boxplots with outliers</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-boxplots.html#exercises-2h" class="internal"><span class="codenumber">2.8.3</span> <span class="title">Exercise 2H</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-comparing-groups.html" class="internal"><span class="codenumber">2.9</span> <span class="title">Comparing the distribution of a numerical variable across groups</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-comparing-groups.html#subsec-back-to-back" class="internal"><span class="codenumber">2.9.1</span> <span class="title">Back-to-back stem plots</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-comparing-groups.html#subsec-parallel-boxplots" class="internal"><span class="codenumber">2.9.2</span> <span class="title">Parallel boxplots</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-comparing-groups.html#exercises-2i" class="internal"><span class="codenumber">2.9.3</span> <span class="title">Exercise 2I</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-ch2-review.html" class="internal"><span class="codenumber">2.10</span> <span class="title">Review of Chapter 2</span></a></div>
+<ul class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-ch2-review.html#subsec-ch2-key-ideas" class="internal"><span class="codenumber">2.10.1</span> <span class="title">Key ideas and chapter summary</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-ch2-review.html#subsec-ch2-skills" class="internal"><span class="codenumber">2.10.2</span> <span class="title">Skills checklist</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-ch2-review.html#exercises-ch2-review-mc" class="internal"><span class="codenumber">2.10.3</span> <span class="title">Multiple-choice questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-ch2-review.html#exercises-ch2-review-sa" class="internal"><span class="codenumber">2.10.4</span> <span class="title">Short-answer questions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec-ch2-review.html#exercises-ch2-review-wr" class="internal"><span class="codenumber">2.10.5</span> <span class="title">Written-response questions</span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-backmatter"><div class="toc-title-box"><a href="backmatter.html" class="internal"><span class="title">Back Matter</span></a></div></li>
+</ul></nav></div>
+<main class="ptx-main"><div id="ptx-content" class="ptx-content"><section class="section" id="sec-displaying-numerical"><h2 class="heading hide-type">
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.3</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Displaying and describing numerical data</span>
+</h2>
+<article class="objectives goal-like" id="sec-displaying-numerical-2"><h3 class="heading"><span class="type">Objectives</span></h3>
+<ul class="disc" id="sec-displaying-numerical-2-1">
+<li id="sec-displaying-numerical-2-1-1">
+<div class="para" id="sec-displaying-numerical-2-1-1-1">To be able to construct frequency tables for discrete numerical data.<div class="autopermalink" data-description="Paragraph"><a href="#sec-displaying-numerical-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Objective"><a href="#sec-displaying-numerical-2-1-1" title="Copy heading and permalink for Objective" aria-label="Copy heading and permalink for Objective">🔗</a></div>
+</li>
+<li id="sec-displaying-numerical-2-1-2">
+<div class="para" id="sec-displaying-numerical-2-1-2-1">To be able to construct frequency tables for grouped numerical data (discrete and continuous).<div class="autopermalink" data-description="Paragraph"><a href="#sec-displaying-numerical-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Objective"><a href="#sec-displaying-numerical-2-1-2" title="Copy heading and permalink for Objective" aria-label="Copy heading and permalink for Objective">🔗</a></div>
+</li>
+<li id="sec-displaying-numerical-2-1-3">
+<div class="para" id="sec-displaying-numerical-2-1-3-1">To be able to construct a histogram from frequency tables for numerical data.<div class="autopermalink" data-description="Paragraph"><a href="#sec-displaying-numerical-2-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Objective"><a href="#sec-displaying-numerical-2-1-3" title="Copy heading and permalink for Objective" aria-label="Copy heading and permalink for Objective">🔗</a></div>
+</li>
+<li id="sec-displaying-numerical-2-1-4">
+<div class="para" id="sec-displaying-numerical-2-1-4-1">To be able to construct a histogram from numerical data, and to explore how the choice of column width and starting point changes what it shows.<div class="autopermalink" data-description="Paragraph"><a href="#sec-displaying-numerical-2-1-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Objective"><a href="#sec-displaying-numerical-2-1-4" title="Copy heading and permalink for Objective" aria-label="Copy heading and permalink for Objective">🔗</a></div>
+</li>
+</ul>
+<div class="autopermalink" data-description="Objectives 2.3"><a href="#sec-displaying-numerical-2" title="Copy heading and permalink for Objectives 2.3" aria-label="Copy heading and permalink for Objectives 2.3">🔗</a></div></article><section class="subsection" id="subsec-discrete-data"><h3 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.3.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Discrete data</span>
+</h3>
+<div class="para" id="subsec-discrete-data-2">Frequency tables can also be used to organise numerical data. For a discrete variable which only takes a small number of values, the process is the same as that for categorical data.<div class="autopermalink" data-description="Paragraph"><a href="#subsec-discrete-data-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<details id="eg2-09-discrete-frequency-table" class="example example-like born-hidden-knowl"><summary class="knowl__link"><h4 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.3.1</span><span class="period heading-divison-mark heading-divison-mark__period">.</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Constructing a frequency table for discrete numerical data, taking a small number of values.</span>
+</h4></summary><article class="example example-like knowl__content"><div class="para" id="eg2-09-discrete-frequency-table-2-1">The number of brothers and sisters (siblings) reported by each of the 30 students in Year 11 are as follows:<div class="autopermalink" data-description="Paragraph"><a href="#eg2-09-discrete-frequency-table-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> <div class="para" id="eg2-09-discrete-frequency-table-2-2">2, 3, 4, 0, 3, 2, 3, 0, 4, 1, 0, 0, 1, 2, 3, 0, 2, 1, 1, 4, 5, 3, 2, 5, 6, 1, 1, 1, 0, 2<div class="autopermalink" data-description="Paragraph"><a href="#eg2-09-discrete-frequency-table-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> <div class="para" id="eg2-09-discrete-frequency-table-2-3">Construct a table for these data showing both frequency and percentage frequency.<div class="autopermalink" data-description="Paragraph"><a href="#eg2-09-discrete-frequency-table-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions"><details id="eg2-09-discrete-frequency-table-3" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary><div class="solution solution-like knowl__content">
+<ol class="decimal" id="eg2-09-discrete-frequency-table-3-1">
+<li id="eg2-09-discrete-frequency-table-3-1-1">
+<div class="para" id="eg2-09-discrete-frequency-table-3-1-1-1">Find the maximum and the minimum values in the data set. Here the minimum is 0 and the maximum is 6.<div class="autopermalink" data-description="Paragraph"><a href="#eg2-09-discrete-frequency-table-3-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 1"><a href="#eg2-09-discrete-frequency-table-3-1-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="eg2-09-discrete-frequency-table-3-1-2">
+<div class="para" id="eg2-09-discrete-frequency-table-3-1-2-1">Construct a table including all the values between the minimum and the maximum.<div class="autopermalink" data-description="Paragraph"><a href="#eg2-09-discrete-frequency-table-3-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 2"><a href="#eg2-09-discrete-frequency-table-3-1-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+<li id="eg2-09-discrete-frequency-table-3-1-3">
+<div class="para" id="eg2-09-discrete-frequency-table-3-1-3-1">Count the number of 0s, 1s, 2s, etc. in the data set. For example, there are seven 1s.<div class="autopermalink" data-description="Paragraph"><a href="#eg2-09-discrete-frequency-table-3-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 3"><a href="#eg2-09-discrete-frequency-table-3-1-3" title="Copy heading and permalink for Item 3" aria-label="Copy heading and permalink for Item 3">🔗</a></div>
+</li>
+<li id="eg2-09-discrete-frequency-table-3-1-4">
+<div class="para" id="eg2-09-discrete-frequency-table-3-1-4-1">Add the frequencies to find the total.<div class="autopermalink" data-description="Paragraph"><a href="#eg2-09-discrete-frequency-table-3-1-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 4"><a href="#eg2-09-discrete-frequency-table-3-1-4" title="Copy heading and permalink for Item 4" aria-label="Copy heading and permalink for Item 4">🔗</a></div>
+</li>
+<li id="eg2-09-discrete-frequency-table-3-1-5">
+<div class="para" id="eg2-09-discrete-frequency-table-3-1-5-1">Convert the frequencies to percentages. For example, the percentage of 1s equals <span class="process-math">\(\frac{7}{30} \times 100 = 23.3\%\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#eg2-09-discrete-frequency-table-3-1-5-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 5"><a href="#eg2-09-discrete-frequency-table-3-1-5" title="Copy heading and permalink for Item 5" aria-label="Copy heading and permalink for Item 5">🔗</a></div>
+</li>
+</ol>
+<figure class="table table-like" id="tab-siblings"><figcaption><span class="type">Table</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.3.2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Number of siblings<div class="autopermalink" data-description="Table 2.3.2: Number of siblings"><a href="#tab-siblings" title="Copy heading and permalink for Table 2.3.2: Number of siblings" aria-label="Copy heading and permalink for Table 2.3.2: Number of siblings">🔗</a></div></figcaption><div class="tabular-box natural-width"><table class="tabular">
+<tr class="header-horizontal">
+<th scope="col" class="c m b2 r0 l2 t2 lines">Number of siblings</th>
+<th scope="col" class="c m b2 r0 l0 t2 lines">Number</th>
+<th scope="col" class="c m b2 r0 l0 t2 lines">%</th>
+</tr>
+<tr>
+<td class="c m b0 r0 l2 t0 lines">0</td>
+<td class="c m b0 r0 l0 t0 lines">6</td>
+<td class="c m b0 r0 l0 t0 lines">20.0</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l2 t0 lines">1</td>
+<td class="c m b0 r0 l0 t0 lines">7</td>
+<td class="c m b0 r0 l0 t0 lines">23.3</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l2 t0 lines">2</td>
+<td class="c m b0 r0 l0 t0 lines">6</td>
+<td class="c m b0 r0 l0 t0 lines">20.0</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l2 t0 lines">3</td>
+<td class="c m b0 r0 l0 t0 lines">5</td>
+<td class="c m b0 r0 l0 t0 lines">16.7</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l2 t0 lines">4</td>
+<td class="c m b0 r0 l0 t0 lines">3</td>
+<td class="c m b0 r0 l0 t0 lines">10.0</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l2 t0 lines">5</td>
+<td class="c m b0 r0 l0 t0 lines">2</td>
+<td class="c m b0 r0 l0 t0 lines">6.7</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l2 t0 lines">6</td>
+<td class="c m b0 r0 l0 t0 lines">1</td>
+<td class="c m b0 r0 l0 t0 lines">3.3</td>
+</tr>
+<tr>
+<td class="c m b2 r0 l2 t0 lines">Total</td>
+<td class="c m b2 r0 l0 t0 lines">30</td>
+<td class="c m b2 r0 l0 t0 lines">100.0</td>
+</tr>
+</table></div></figure><div class="autopermalink" data-description="Solution 2.3.1.1"><a href="#eg2-09-discrete-frequency-table-3" title="Copy heading and permalink for Solution 2.3.1.1" aria-label="Copy heading and permalink for Solution 2.3.1.1">🔗</a></div>
+</div></details></div>
+<div class="autopermalink" data-description="Example 2.3.1: Constructing a frequency table for discrete numerical data, taking a small number of values"><a href="#eg2-09-discrete-frequency-table" title="Copy heading and permalink for Example 2.3.1: Constructing a frequency table for discrete numerical data, taking a small number of values" aria-label="Copy heading and permalink for Example 2.3.1: Constructing a frequency table for discrete numerical data, taking a small number of values">🔗</a></div></article></details><details id="nt2-09" class="exercise exercise-like born-hidden-knowl"><summary class="knowl__link"><h4 class="heading">
+<span class="type">Checkpoint</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.3.3</span><span class="period heading-divison-mark heading-divison-mark__period">.</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Now try this 9.</span>
+</h4></summary><article class="exercise exercise-like knowl__content"><div class="introduction" id="nt2-09-2"><div class="para" id="nt2-09-2-1">Constructing a frequency table for discrete numerical data (<a href="sec-displaying-numerical.html#eg2-09-discrete-frequency-table" class="xref" data-knowl="./knowl/xref/eg2-09-discrete-frequency-table.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 2.3.1: Constructing a frequency table for discrete numerical data, taking a small number of values">Example 2.3.1</a>).<div class="autopermalink" data-description="Paragraph"><a href="#nt2-09-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div></div>
+<div class="container-fluid que stack" data-qfile="external/stack/nt2-09-discrete-frequency-table.xml"></div>
+<div class="autopermalink" data-description="Checkpoint 2.3.3: Now try this 9"><a href="#nt2-09" title="Copy heading and permalink for Checkpoint 2.3.3: Now try this 9" aria-label="Copy heading and permalink for Checkpoint 2.3.3: Now try this 9">🔗</a></div></article></details><div class="autopermalink" data-description="Subsection 2.3.1: Discrete data"><a href="#subsec-discrete-data" title="Copy heading and permalink for Subsection 2.3.1: Discrete data" aria-label="Copy heading and permalink for Subsection 2.3.1: Discrete data">🔗</a></div></section><section class="subsection" id="subsec-grouping-data"><h3 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.3.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Grouping data</span>
+</h3>
+<div class="para" id="subsec-grouping-data-2">Some discrete variables can only take on a limited range of values, for example the variable <em class="emphasis">number of children in a family</em>. For these variables, it makes sense to list each of these values individually when forming a frequency distribution.<div class="autopermalink" data-description="Paragraph"><a href="#subsec-grouping-data-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="subsec-grouping-data-3">In other cases, when the variable can take on a large range of values (e.g. age from 0 to 100 years) or when the variable is continuous (e.g. response times measured in seconds to two decimal places), we <dfn class="terminology">group the data</dfn> into a small number of convenient intervals.<div class="autopermalink" data-description="Paragraph"><a href="#subsec-grouping-data-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="assemblage assemblage-like" id="asm2-grouping"><h4 class="heading"><span class="title">Choosing grouping intervals.</span></h4>
+<div class="para logical" id="asm2-grouping-2">
+<div class="para">These grouping intervals should be chosen according to the following principles:</div>
+<ul class="disc" id="asm2-grouping-2-1">
+<li id="asm2-grouping-2-1-1">
+<div class="para" id="asm2-grouping-2-1-1-1">Every data value should be in an interval.<div class="autopermalink" data-description="Paragraph"><a href="#asm2-grouping-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item"><a href="#asm2-grouping-2-1-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="asm2-grouping-2-1-2">
+<div class="para" id="asm2-grouping-2-1-2-1">The intervals should not overlap.<div class="autopermalink" data-description="Paragraph"><a href="#asm2-grouping-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item"><a href="#asm2-grouping-2-1-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="asm2-grouping-2-1-3">
+<div class="para" id="asm2-grouping-2-1-3-1">There should be no gaps between the intervals.<div class="autopermalink" data-description="Paragraph"><a href="#asm2-grouping-2-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item"><a href="#asm2-grouping-2-1-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<div class="para">The choice of intervals can vary, but there are some guidelines:</div>
+<ul class="disc" id="asm2-grouping-2-2">
+<li id="asm2-grouping-2-2-1">
+<div class="para" id="asm2-grouping-2-2-1-1">A division which results in about 5 to 15 groups is preferred.<div class="autopermalink" data-description="Paragraph"><a href="#asm2-grouping-2-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item"><a href="#asm2-grouping-2-2-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="asm2-grouping-2-2-2">
+<div class="para" id="asm2-grouping-2-2-2-1">Choose an interval width that is easy for the reader to interpret, such as 10 units, 100 units or 1000 units.<div class="autopermalink" data-description="Paragraph"><a href="#asm2-grouping-2-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item"><a href="#asm2-grouping-2-2-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="asm2-grouping-2-2-3">
+<div class="para" id="asm2-grouping-2-2-3-1">By convention, the beginning of the interval is given the appropriate exact value, rather than the end. As a result, intervals of 0–49, 50–99, 100–149 would be preferred over the intervals 1–50, 51–100, 101–150 etc.<div class="autopermalink" data-description="Paragraph"><a href="#asm2-grouping-2-2-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item"><a href="#asm2-grouping-2-2-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<div class="autopermalink" data-description="Paragraph"><a href="#asm2-grouping-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Assemblage: Choosing grouping intervals"><a href="#asm2-grouping" title="Copy heading and permalink for Assemblage: Choosing grouping intervals" aria-label="Copy heading and permalink for Assemblage: Choosing grouping intervals">🔗</a></div></article><details id="eg2-10-grouped-discrete" class="example example-like born-hidden-knowl"><summary class="knowl__link"><h4 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.3.4</span><span class="period heading-divison-mark heading-divison-mark__period">.</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Constructing a grouped frequency table for a discrete numerical variable.</span>
+</h4></summary><article class="example example-like knowl__content"><div class="para" id="eg2-10-grouped-discrete-2-1">A group of 20 people were asked to record how many cups of coffee they drank in a particular week, with the following results:<div class="autopermalink" data-description="Paragraph"><a href="#eg2-10-grouped-discrete-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> <div class="para" id="eg2-10-grouped-discrete-2-2">2, 0, 9, 10, 23, 25, 0, 0, 34, 32, 5, 0, 17, 14, 3, 6, 0, 33, 23, 0<div class="autopermalink" data-description="Paragraph"><a href="#eg2-10-grouped-discrete-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> <div class="para" id="eg2-10-grouped-discrete-2-3">Construct a grouped frequency table of these data showing both frequency (count) and percentage frequency.<div class="autopermalink" data-description="Paragraph"><a href="#eg2-10-grouped-discrete-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions"><details id="eg2-10-grouped-discrete-3" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary><div class="solution solution-like knowl__content">
+<div class="para" id="eg2-10-grouped-discrete-3-1">The minimum number of cups drunk is 0 and the maximum is 34. Intervals beginning at 0 and ending at 34 ensure that all the data are included. An interval width of 5 gives 7 intervals. Note that the endpoints are within the interval, so the interval 0–4 includes 5 values: 0, 1, 2, 3 and 4.<div class="autopermalink" data-description="Paragraph"><a href="#eg2-10-grouped-discrete-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="table table-like" id="tab-coffee"><figcaption><span class="type">Table</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.3.5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Cups of coffee<div class="autopermalink" data-description="Table 2.3.5: Cups of coffee"><a href="#tab-coffee" title="Copy heading and permalink for Table 2.3.5: Cups of coffee" aria-label="Copy heading and permalink for Table 2.3.5: Cups of coffee">🔗</a></div></figcaption><div class="tabular-box natural-width"><table class="tabular">
+<tr class="header-horizontal">
+<th scope="col" class="c m b2 r0 l2 t2 lines">Cups of coffee</th>
+<th scope="col" class="c m b2 r0 l0 t2 lines">Number</th>
+<th scope="col" class="c m b2 r0 l0 t2 lines">%</th>
+</tr>
+<tr>
+<td class="c m b0 r0 l2 t0 lines">0–4</td>
+<td class="c m b0 r0 l0 t0 lines">8</td>
+<td class="c m b0 r0 l0 t0 lines">40</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l2 t0 lines">5–9</td>
+<td class="c m b0 r0 l0 t0 lines">3</td>
+<td class="c m b0 r0 l0 t0 lines">15</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l2 t0 lines">10–14</td>
+<td class="c m b0 r0 l0 t0 lines">2</td>
+<td class="c m b0 r0 l0 t0 lines">10</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l2 t0 lines">15–19</td>
+<td class="c m b0 r0 l0 t0 lines">1</td>
+<td class="c m b0 r0 l0 t0 lines">5</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l2 t0 lines">20–24</td>
+<td class="c m b0 r0 l0 t0 lines">2</td>
+<td class="c m b0 r0 l0 t0 lines">10</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l2 t0 lines">25–29</td>
+<td class="c m b0 r0 l0 t0 lines">1</td>
+<td class="c m b0 r0 l0 t0 lines">5</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l2 t0 lines">30–34</td>
+<td class="c m b0 r0 l0 t0 lines">3</td>
+<td class="c m b0 r0 l0 t0 lines">15</td>
+</tr>
+<tr>
+<td class="c m b2 r0 l2 t0 lines">Total</td>
+<td class="c m b2 r0 l0 t0 lines">20</td>
+<td class="c m b2 r0 l0 t0 lines">100</td>
+</tr>
+</table></div></figure><div class="autopermalink" data-description="Solution 2.3.4.1"><a href="#eg2-10-grouped-discrete-3" title="Copy heading and permalink for Solution 2.3.4.1" aria-label="Copy heading and permalink for Solution 2.3.4.1">🔗</a></div>
+</div></details></div>
+<div class="autopermalink" data-description="Example 2.3.4: Constructing a grouped frequency table for a discrete numerical variable"><a href="#eg2-10-grouped-discrete" title="Copy heading and permalink for Example 2.3.4: Constructing a grouped frequency table for a discrete numerical variable" aria-label="Copy heading and permalink for Example 2.3.4: Constructing a grouped frequency table for a discrete numerical variable">🔗</a></div></article></details><details id="nt2-10" class="exercise exercise-like born-hidden-knowl"><summary class="knowl__link"><h4 class="heading">
+<span class="type">Checkpoint</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.3.6</span><span class="period heading-divison-mark heading-divison-mark__period">.</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Now try this 10.</span>
+</h4></summary><article class="exercise exercise-like knowl__content"><div class="introduction" id="nt2-10-2"><div class="para" id="nt2-10-2-1">Constructing a grouped frequency table for a discrete numerical variable (<a href="sec-displaying-numerical.html#eg2-10-grouped-discrete" class="xref" data-knowl="./knowl/xref/eg2-10-grouped-discrete.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 2.3.4: Constructing a grouped frequency table for a discrete numerical variable">Example 2.3.4</a>).<div class="autopermalink" data-description="Paragraph"><a href="#nt2-10-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div></div>
+<div class="container-fluid que stack" data-qfile="external/stack/nt2-10-grouped-frequency-table.xml"></div>
+<div class="autopermalink" data-description="Checkpoint 2.3.6: Now try this 10"><a href="#nt2-10" title="Copy heading and permalink for Checkpoint 2.3.6: Now try this 10" aria-label="Copy heading and permalink for Checkpoint 2.3.6: Now try this 10">🔗</a></div></article></details><details id="eg2-11-grouped-continuous" class="example example-like born-hidden-knowl"><summary class="knowl__link"><h4 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.3.7</span><span class="period heading-divison-mark heading-divison-mark__period">.</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Constructing a frequency table for a continuous numerical variable.</span>
+</h4></summary><article class="example example-like knowl__content"><div class="para" id="eg2-11-grouped-continuous-2-1">The heights of the 41 players in a basketball club, in centimetres, range from 170.5 cm to 203.7 cm. Construct a frequency table and a percentage frequency table for these data.<div class="autopermalink" data-description="Paragraph"><a href="#eg2-11-grouped-continuous-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions"><details id="eg2-11-grouped-continuous-3" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary><div class="solution solution-like knowl__content">
+<div class="para" id="eg2-11-grouped-continuous-3-1">A minimum value of 170 and a maximum of 204.9 ensure that all the data are included. An interval width of 5 gives 7 intervals from 170 to 204.9, which is within the guideline of 5–15 intervals. All values from 170 to 174.9 fall in the first interval, the second includes values from 175 to 179.9, and so on.<div class="autopermalink" data-description="Paragraph"><a href="#eg2-11-grouped-continuous-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="table table-like" id="tab-heights"><figcaption><span class="type">Table</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.3.8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Height (cm)<div class="autopermalink" data-description="Table 2.3.8: Height (cm)"><a href="#tab-heights" title="Copy heading and permalink for Table 2.3.8: Height (cm)" aria-label="Copy heading and permalink for Table 2.3.8: Height (cm)">🔗</a></div></figcaption><div class="tabular-box natural-width"><table class="tabular">
+<tr class="header-horizontal">
+<th scope="col" class="c m b2 r0 l2 t2 lines">Height</th>
+<th scope="col" class="c m b2 r0 l0 t2 lines">Number</th>
+<th scope="col" class="c m b2 r0 l0 t2 lines">%</th>
+</tr>
+<tr>
+<td class="c m b0 r0 l2 t0 lines">170–174.9</td>
+<td class="c m b0 r0 l0 t0 lines">4</td>
+<td class="c m b0 r0 l0 t0 lines">9.8</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l2 t0 lines">175–179.9</td>
+<td class="c m b0 r0 l0 t0 lines">5</td>
+<td class="c m b0 r0 l0 t0 lines">12.2</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l2 t0 lines">180–184.9</td>
+<td class="c m b0 r0 l0 t0 lines">13</td>
+<td class="c m b0 r0 l0 t0 lines">31.7</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l2 t0 lines">185–189.9</td>
+<td class="c m b0 r0 l0 t0 lines">9</td>
+<td class="c m b0 r0 l0 t0 lines">22.0</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l2 t0 lines">190–194.9</td>
+<td class="c m b0 r0 l0 t0 lines">7</td>
+<td class="c m b0 r0 l0 t0 lines">17.1</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l2 t0 lines">195–199.9</td>
+<td class="c m b0 r0 l0 t0 lines">1</td>
+<td class="c m b0 r0 l0 t0 lines">2.4</td>
+</tr>
+<tr>
+<td class="c m b0 r0 l2 t0 lines">200–204.9</td>
+<td class="c m b0 r0 l0 t0 lines">2</td>
+<td class="c m b0 r0 l0 t0 lines">4.9</td>
+</tr>
+<tr>
+<td class="c m b2 r0 l2 t0 lines">Total</td>
+<td class="c m b2 r0 l0 t0 lines">41</td>
+<td class="c m b2 r0 l0 t0 lines">100.1</td>
+</tr>
+</table></div></figure><div class="para" id="eg2-11-grouped-continuous-3-3">The interval that has the highest frequency is called the <dfn class="terminology">modal interval</dfn>. Here the modal interval is 180.0–184.9, as 13 players (<span class="process-math">\(31.7\%\)</span>) have heights that fall into this interval.<div class="autopermalink" data-description="Paragraph"><a href="#eg2-11-grouped-continuous-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Solution 2.3.7.1"><a href="#eg2-11-grouped-continuous-3" title="Copy heading and permalink for Solution 2.3.7.1" aria-label="Copy heading and permalink for Solution 2.3.7.1">🔗</a></div>
+</div></details></div>
+<div class="autopermalink" data-description="Example 2.3.7: Constructing a frequency table for a continuous numerical variable"><a href="#eg2-11-grouped-continuous" title="Copy heading and permalink for Example 2.3.7: Constructing a frequency table for a continuous numerical variable" aria-label="Copy heading and permalink for Example 2.3.7: Constructing a frequency table for a continuous numerical variable">🔗</a></div></article></details><div class="autopermalink" data-description="Subsection 2.3.2: Grouping data"><a href="#subsec-grouping-data" title="Copy heading and permalink for Subsection 2.3.2: Grouping data" aria-label="Copy heading and permalink for Subsection 2.3.2: Grouping data">🔗</a></div></section><section class="subsection" id="subsec-histograms"><h3 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.3.3</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Histograms</span>
+</h3>
+<div class="para" id="subsec-histograms-2">As with categorical data, we would like to construct a visual display of a frequency table for numerical data. The graphical display of a frequency table for a numerical variable is called a <dfn class="terminology">histogram</dfn>. A histogram looks similar to a bar chart, but because the data is numerical there is a natural order to the plot and the bar widths depend on the data values.<div class="autopermalink" data-description="Paragraph"><a href="#subsec-histograms-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="assemblage assemblage-like" id="asm2-histograms"><h4 class="heading"><span class="title">Histograms.</span></h4>
+<div class="para logical" id="asm2-histograms-2">
+<div class="para">In a histogram:</div>
+<ul class="disc" id="asm2-histograms-2-1">
+<li id="asm2-histograms-2-1-1">
+<div class="para" id="asm2-histograms-2-1-1-1">frequency (number or percentage) is shown on the vertical axis<div class="autopermalink" data-description="Paragraph"><a href="#asm2-histograms-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item"><a href="#asm2-histograms-2-1-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="asm2-histograms-2-1-2">
+<div class="para" id="asm2-histograms-2-1-2-1">the values of the variable being displayed are plotted on the horizontal axis<div class="autopermalink" data-description="Paragraph"><a href="#asm2-histograms-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item"><a href="#asm2-histograms-2-1-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="asm2-histograms-2-1-3">
+<div class="para" id="asm2-histograms-2-1-3-1">each column corresponds to a data value, or a data interval if the data is grouped; alternatively, for ungrouped discrete data, the actual data value is located at the middle of the column<div class="autopermalink" data-description="Paragraph"><a href="#asm2-histograms-2-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item"><a href="#asm2-histograms-2-1-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="asm2-histograms-2-1-4">
+<div class="para" id="asm2-histograms-2-1-4-1">the height of the column gives the frequency (number or percentage).<div class="autopermalink" data-description="Paragraph"><a href="#asm2-histograms-2-1-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item"><a href="#asm2-histograms-2-1-4" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<div class="autopermalink" data-description="Paragraph"><a href="#asm2-histograms-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Assemblage: Histograms"><a href="#asm2-histograms" title="Copy heading and permalink for Assemblage: Histograms" aria-label="Copy heading and permalink for Assemblage: Histograms">🔗</a></div></article><details id="eg2-12-discrete-histogram" class="example example-like born-hidden-knowl"><summary class="knowl__link"><h4 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.3.9</span><span class="period heading-divison-mark heading-divison-mark__period">.</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Constructing a histogram for ungrouped discrete data.</span>
+</h4></summary><article class="example example-like knowl__content"><div class="para" id="eg2-12-discrete-histogram-2-1">Construct a histogram for the <em class="emphasis">Number of siblings</em> data in <a href="sec-displaying-numerical.html#tab-siblings" class="xref" data-knowl="./knowl/xref/tab-siblings.html" data-reveal-label="Reveal" data-close-label="Close" title="Table 2.3.2: Number of siblings">Table 2.3.2</a>.<div class="autopermalink" data-description="Paragraph"><a href="#eg2-12-discrete-histogram-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions"><details id="eg2-12-discrete-histogram-3" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary><div class="solution solution-like knowl__content">
+<ol class="decimal" id="eg2-12-discrete-histogram-3-1">
+<li id="eg2-12-discrete-histogram-3-1-1">
+<div class="para" id="eg2-12-discrete-histogram-3-1-1-1">Label the horizontal axis with the variable name <em class="emphasis">Number of siblings</em>. Mark in the scale in units that include all possible values.<div class="autopermalink" data-description="Paragraph"><a href="#eg2-12-discrete-histogram-3-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 1"><a href="#eg2-12-discrete-histogram-3-1-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="eg2-12-discrete-histogram-3-1-2">
+<div class="para" id="eg2-12-discrete-histogram-3-1-2-1">Label the vertical axis “Frequency”, allowing for the maximum frequency of 7 — up to 8 would be appropriate.<div class="autopermalink" data-description="Paragraph"><a href="#eg2-12-discrete-histogram-3-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 2"><a href="#eg2-12-discrete-histogram-3-1-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+<li id="eg2-12-discrete-histogram-3-1-3">
+<div class="para" id="eg2-12-discrete-histogram-3-1-3-1">For each value of the variable, draw in a column. The data is discrete, so make the width of each column 1, starting and ending halfway between data values. For example, the column representing 2 siblings starts at 1.5 and ends at 2.5.<div class="autopermalink" data-description="Paragraph"><a href="#eg2-12-discrete-histogram-3-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 3"><a href="#eg2-12-discrete-histogram-3-1-3" title="Copy heading and permalink for Item 3" aria-label="Copy heading and permalink for Item 3">🔗</a></div>
+</li>
+</ol>
+<figure class="figure figure-like" id="fig-eg12-siblings"><iframe id="interactive-eg12-siblings" width="510" height="383" src="interactive-eg12-siblings-if.html"></iframe><figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.3.10<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Histogram of <em class="emphasis">Number of siblings</em>. Because the data is discrete and ungrouped, each column is centred on its data value.<div class="autopermalink" data-description="Figure 2.3.10"><a href="#fig-eg12-siblings" title="Copy heading and permalink for Figure 2.3.10" aria-label="Copy heading and permalink for Figure 2.3.10">🔗</a></div></figcaption></figure><div class="autopermalink" data-description="Solution 2.3.9.1"><a href="#eg2-12-discrete-histogram-3" title="Copy heading and permalink for Solution 2.3.9.1" aria-label="Copy heading and permalink for Solution 2.3.9.1">🔗</a></div>
+</div></details></div>
+<div class="autopermalink" data-description="Example 2.3.9: Constructing a histogram for ungrouped discrete data"><a href="#eg2-12-discrete-histogram" title="Copy heading and permalink for Example 2.3.9: Constructing a histogram for ungrouped discrete data" aria-label="Copy heading and permalink for Example 2.3.9: Constructing a histogram for ungrouped discrete data">🔗</a></div></article></details><details id="nt2-12" class="exercise exercise-like born-hidden-knowl"><summary class="knowl__link"><h4 class="heading">
+<span class="type">Checkpoint</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.3.11</span><span class="period heading-divison-mark heading-divison-mark__period">.</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Now try this 12.</span>
+</h4></summary><article class="exercise exercise-like knowl__content"><div class="introduction" id="nt2-12-2"><div class="para" id="nt2-12-2-1">Constructing a histogram for ungrouped discrete data (<a href="sec-displaying-numerical.html#eg2-12-discrete-histogram" class="xref" data-knowl="./knowl/xref/eg2-12-discrete-histogram.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 2.3.9: Constructing a histogram for ungrouped discrete data">Example 2.3.9</a>).<div class="autopermalink" data-description="Paragraph"><a href="#nt2-12-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div></div>
+<div class="container-fluid que stack" data-qfile="external/stack/nt2-12-discrete-histogram.xml"></div>
+<div class="autopermalink" data-description="Checkpoint 2.3.11: Now try this 12"><a href="#nt2-12" title="Copy heading and permalink for Checkpoint 2.3.11: Now try this 12" aria-label="Copy heading and permalink for Checkpoint 2.3.11: Now try this 12">🔗</a></div></article></details><details id="eg2-13-continuous-histogram" class="example example-like born-hidden-knowl"><summary class="knowl__link"><h4 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.3.12</span><span class="period heading-divison-mark heading-divison-mark__period">.</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Constructing a histogram for continuous data.</span>
+</h4></summary><article class="example example-like knowl__content"><div class="para" id="eg2-13-continuous-histogram-2-1">Construct a histogram for the <em class="emphasis">Height</em> data in <a href="sec-displaying-numerical.html#tab-heights" class="xref" data-knowl="./knowl/xref/tab-heights.html" data-reveal-label="Reveal" data-close-label="Close" title="Table 2.3.8: Height (cm)">Table 2.3.8</a>.<div class="autopermalink" data-description="Paragraph"><a href="#eg2-13-continuous-histogram-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions"><details id="eg2-13-continuous-histogram-3" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary><div class="solution solution-like knowl__content">
+<ol class="decimal" id="eg2-13-continuous-histogram-3-1">
+<li id="eg2-13-continuous-histogram-3-1-1">
+<div class="para" id="eg2-13-continuous-histogram-3-1-1-1">Label the horizontal axis with the variable name <em class="emphasis">Height (cm)</em>. Mark in the scale using the beginning of each interval as the scale points; that is, 170, 175, <span class="process-math">\(\ldots\)</span><div class="autopermalink" data-description="Paragraph"><a href="#eg2-13-continuous-histogram-3-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 1"><a href="#eg2-13-continuous-histogram-3-1-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="eg2-13-continuous-histogram-3-1-2">
+<div class="para" id="eg2-13-continuous-histogram-3-1-2-1">Label the vertical axis “Frequency”, allowing for the maximum frequency of 13 — up to 15 would be appropriate.<div class="autopermalink" data-description="Paragraph"><a href="#eg2-13-continuous-histogram-3-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 2"><a href="#eg2-13-continuous-histogram-3-1-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+<li id="eg2-13-continuous-histogram-3-1-3">
+<div class="para" id="eg2-13-continuous-histogram-3-1-3-1">For each interval, draw in a column. Each column starts at the beginning of the interval and finishes at the beginning of the next, so the columns touch.<div class="autopermalink" data-description="Paragraph"><a href="#eg2-13-continuous-histogram-3-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 3"><a href="#eg2-13-continuous-histogram-3-1-3" title="Copy heading and permalink for Item 3" aria-label="Copy heading and permalink for Item 3">🔗</a></div>
+</li>
+</ol>
+<figure class="figure figure-like" id="fig-eg13-heights"><iframe id="interactive-eg13-heights" width="510" height="383" src="interactive-eg13-heights-if.html"></iframe><figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.3.13<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Histogram of player <em class="emphasis">Height</em>. The data is continuous and grouped, so unlike a bar chart the columns touch — there is no gap in the underlying scale.<div class="autopermalink" data-description="Figure 2.3.13"><a href="#fig-eg13-heights" title="Copy heading and permalink for Figure 2.3.13" aria-label="Copy heading and permalink for Figure 2.3.13">🔗</a></div></figcaption></figure><div class="autopermalink" data-description="Solution 2.3.12.1"><a href="#eg2-13-continuous-histogram-3" title="Copy heading and permalink for Solution 2.3.12.1" aria-label="Copy heading and permalink for Solution 2.3.12.1">🔗</a></div>
+</div></details></div>
+<div class="autopermalink" data-description="Example 2.3.12: Constructing a histogram for continuous data"><a href="#eg2-13-continuous-histogram" title="Copy heading and permalink for Example 2.3.12: Constructing a histogram for continuous data" aria-label="Copy heading and permalink for Example 2.3.12: Constructing a histogram for continuous data">🔗</a></div></article></details><details id="nt2-13" class="exercise exercise-like born-hidden-knowl"><summary class="knowl__link"><h4 class="heading">
+<span class="type">Checkpoint</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.3.14</span><span class="period heading-divison-mark heading-divison-mark__period">.</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Now try this 13.</span>
+</h4></summary><article class="exercise exercise-like knowl__content"><div class="introduction" id="nt2-13-2"><div class="para" id="nt2-13-2-1">Constructing a histogram for continuous data (<a href="sec-displaying-numerical.html#eg2-13-continuous-histogram" class="xref" data-knowl="./knowl/xref/eg2-13-continuous-histogram.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 2.3.12: Constructing a histogram for continuous data">Example 2.3.12</a>).<div class="autopermalink" data-description="Paragraph"><a href="#nt2-13-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div></div>
+<div class="container-fluid que stack" data-qfile="external/stack/nt2-13-continuous-histogram.xml"></div>
+<div class="autopermalink" data-description="Checkpoint 2.3.14: Now try this 13"><a href="#nt2-13" title="Copy heading and permalink for Checkpoint 2.3.14: Now try this 13" aria-label="Copy heading and permalink for Checkpoint 2.3.14: Now try this 13">🔗</a></div></article></details><div class="autopermalink" data-description="Subsection 2.3.3: Histograms"><a href="#subsec-histograms" title="Copy heading and permalink for Subsection 2.3.3: Histograms" aria-label="Copy heading and permalink for Subsection 2.3.3: Histograms">🔗</a></div></section><section class="subsection" id="subsec-exploring-histograms"><h3 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.3.4</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Choosing the column width and starting point</span>
+</h3>
+<div class="para" id="subsec-exploring-histograms-2">It is relatively quick to construct a histogram from a frequency table. However, if you only have the data (as you mostly do), it is a slow process, because you have to construct the frequency table first. In the print edition this is where a CAS calculator takes over; here you can explore the same choices directly.<div class="autopermalink" data-description="Paragraph"><a href="#subsec-exploring-histograms-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="subsec-exploring-histograms-3">The two choices that matter are the <dfn class="terminology">column width</dfn> and the <dfn class="terminology">starting point</dfn>. They are not properties of the data — they are decisions you make, and different decisions produce different pictures of the same 27 marks. Drag both sliders below and watch what happens.<div class="autopermalink" data-description="Paragraph"><a href="#subsec-exploring-histograms-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-explore-marks"><iframe id="interactive-explore-marks" width="570" height="380" src="interactive-explore-marks-if.html"></iframe><figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.3.15<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><dfn class="terminology">The same data, many histograms.</dfn> Drag <em class="emphasis">column width</em> and <em class="emphasis">starting point</em> for these 27 marks. Narrow columns show detail but look ragged; wide columns look smooth but hide structure. Notice that the modal interval can change when you move the starting point without changing the width at all — the mode of a grouped display is partly an artefact of where you chose to put the boundaries.<div class="autopermalink" data-description="Figure 2.3.15"><a href="#fig-explore-marks" title="Copy heading and permalink for Figure 2.3.15" aria-label="Copy heading and permalink for Figure 2.3.15">🔗</a></div></figcaption></figure><div class="para" id="subsec-exploring-histograms-5">Two guidelines follow from playing with this. Aim for something in the range of 5 to 15 columns: fewer than 5 and the shape is lost, more than 15 and the picture becomes noise. And choose round numbers for the width and the starting point, so that a reader can tell at a glance which values fall in which column.<div class="autopermalink" data-description="Paragraph"><a href="#subsec-exploring-histograms-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Subsection 2.3.4: Choosing the column width and starting point"><a href="#subsec-exploring-histograms" title="Copy heading and permalink for Subsection 2.3.4: Choosing the column width and starting point" aria-label="Copy heading and permalink for Subsection 2.3.4: Choosing the column width and starting point">🔗</a></div></section><section class="conclusion" id="sec-displaying-numerical-7"><article class="assemblage assemblage-like" id="asm2-summary-2c"><h3 class="heading"><span class="title">Section summary.</span></h3>
+<div class="para logical" id="asm2-summary-2c-2">
+<ul class="disc" id="asm2-summary-2c-2-1">
+<li id="asm2-summary-2c-2-1-1">
+<div class="para" id="asm2-summary-2c-2-1-1-1">Numerical data (both discrete and continuous) can be summarised in frequency tables (counts or percentages).<div class="autopermalink" data-description="Paragraph"><a href="#asm2-summary-2c-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item"><a href="#asm2-summary-2c-2-1-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="asm2-summary-2c-2-1-2">
+<div class="para" id="asm2-summary-2c-2-1-2-1">When the data is <dfn class="terminology">discrete, but can take many values</dfn>, the data should be <dfn class="terminology">grouped</dfn> to form the frequency table.<div class="autopermalink" data-description="Paragraph"><a href="#asm2-summary-2c-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item"><a href="#asm2-summary-2c-2-1-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="asm2-summary-2c-2-1-3">
+<div class="para" id="asm2-summary-2c-2-1-3-1">When the data is <dfn class="terminology">continuous</dfn>, the data should be <dfn class="terminology">grouped</dfn> to form the frequency table.<div class="autopermalink" data-description="Paragraph"><a href="#asm2-summary-2c-2-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item"><a href="#asm2-summary-2c-2-1-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="asm2-summary-2c-2-1-4">
+<div class="para" id="asm2-summary-2c-2-1-4-1">A <dfn class="terminology">histogram</dfn> is a display of a frequency table of numerical data.<div class="autopermalink" data-description="Paragraph"><a href="#asm2-summary-2c-2-1-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item"><a href="#asm2-summary-2c-2-1-4" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="asm2-summary-2c-2-1-5">
+<div class="para" id="asm2-summary-2c-2-1-5-1">The <dfn class="terminology">column width</dfn> and <dfn class="terminology">starting point</dfn> are choices, not properties of the data. Different choices give different histograms of the same data, so they should be stated whenever a histogram is reported.<div class="autopermalink" data-description="Paragraph"><a href="#asm2-summary-2c-2-1-5-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item"><a href="#asm2-summary-2c-2-1-5" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<div class="autopermalink" data-description="Paragraph"><a href="#asm2-summary-2c-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Assemblage: Section summary"><a href="#asm2-summary-2c" title="Copy heading and permalink for Assemblage: Section summary" aria-label="Copy heading and permalink for Assemblage: Section summary">🔗</a></div></article></section><section class="exercises" id="exercises-2c"><h3 class="heading hide-type">
+<span class="type">Exercises</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.3.5</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Exercise 2C</span>
+</h3>
+<div class="exercisegroup" id="eg-2c-building">
+<h4 class="heading"><span class="title">Building understanding.</span></h4>
+<div class="exercisegroup-exercises">
+<article class="exercise exercise-like" id="ex-2c-01"><h5 class="heading"><span class="codenumber">1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="container-fluid que stack" data-qfile="external/stack/ex2c-01-homework-days-table.xml"></div>
+<div class="autopermalink" data-description="Exercise 2.3.5.1"><a href="#ex-2c-01" title="Copy heading and permalink for Exercise 2.3.5.1" aria-label="Copy heading and permalink for Exercise 2.3.5.1">🔗</a></div></article><article class="exercise exercise-like" id="ex-2c-02"><h5 class="heading"><span class="codenumber">2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="container-fluid que stack" data-qfile="external/stack/ex2c-02-womens-heights-grouped.xml"></div>
+<div class="autopermalink" data-description="Exercise 2.3.5.2"><a href="#ex-2c-02" title="Copy heading and permalink for Exercise 2.3.5.2" aria-label="Copy heading and permalink for Exercise 2.3.5.2">🔗</a></div></article>
+</div>
+<div class="autopermalink" data-description="Exercise Group 2.3.5.1–2: Building understanding"><a href="#eg-2c-building" title="Copy heading and permalink for Exercise Group 2.3.5.1–2: Building understanding" aria-label="Copy heading and permalink for Exercise Group 2.3.5.1–2: Building understanding">🔗</a></div>
+</div>
+<div class="exercisegroup" id="eg-2c-developing">
+<h4 class="heading"><span class="title">Developing understanding.</span></h4>
+<div class="exercisegroup-exercises">
+<article class="exercise exercise-like" id="ex-2c-03"><h5 class="heading"><span class="codenumber">3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="container-fluid que stack" data-qfile="external/stack/ex2c-03-magazines-table.xml"></div>
+<div class="autopermalink" data-description="Exercise 2.3.5.3"><a href="#ex-2c-03" title="Copy heading and permalink for Exercise 2.3.5.3" aria-label="Copy heading and permalink for Exercise 2.3.5.3">🔗</a></div></article><article class="exercise exercise-like" id="ex-2c-04"><h5 class="heading"><span class="codenumber">4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="container-fluid que stack" data-qfile="external/stack/ex2c-04-money-carried-grouped.xml"></div>
+<div class="autopermalink" data-description="Exercise 2.3.5.4"><a href="#ex-2c-04" title="Copy heading and permalink for Exercise 2.3.5.4" aria-label="Copy heading and permalink for Exercise 2.3.5.4">🔗</a></div></article><article class="exercise exercise-like" id="ex-2c-05"><h5 class="heading"><span class="codenumber">5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="container-fluid que stack" data-qfile="external/stack/ex2c-05-line-length-table.xml"></div>
+<div class="autopermalink" data-description="Exercise 2.3.5.5"><a href="#ex-2c-05" title="Copy heading and permalink for Exercise 2.3.5.5" aria-label="Copy heading and permalink for Exercise 2.3.5.5">🔗</a></div></article><article class="exercise exercise-like" id="ex-2c-06"><h5 class="heading"><span class="codenumber">6<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="container-fluid que stack" data-qfile="external/stack/ex2c-06-children-in-family-histogram.xml"></div>
+<div class="autopermalink" data-description="Exercise 2.3.5.6"><a href="#ex-2c-06" title="Copy heading and permalink for Exercise 2.3.5.6" aria-label="Copy heading and permalink for Exercise 2.3.5.6">🔗</a></div></article><article class="exercise exercise-like" id="ex-2c-07"><h5 class="heading"><span class="codenumber">7<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="container-fluid que stack" data-qfile="external/stack/ex2c-07-quiz-marks-histogram.xml"></div>
+<div class="autopermalink" data-description="Exercise 2.3.5.7"><a href="#ex-2c-07" title="Copy heading and permalink for Exercise 2.3.5.7" aria-label="Copy heading and permalink for Exercise 2.3.5.7">🔗</a></div></article><article class="exercise exercise-like" id="ex-2c-08"><h5 class="heading">
+<span class="codenumber">8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Textbook prices.</span>
+</h5>
+<div class="introduction" id="ex-2c-08-2">
+<div class="para" id="ex-2c-08-2-1">A student purchased 21 new textbooks from a schoolbook supplier. The explorer below starts at a column width of 10 and a starting point of 10, as the printed question specifies. Use it to answer the questions, then vary the settings to see how the answers depend on them.<div class="autopermalink" data-description="Paragraph"><a href="#ex-2c-08-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-ex2c-08"><iframe id="interactive-ex2c-08" width="570" height="380" src="interactive-ex2c-08-if.html"></iframe><figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.3.16<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Textbook prices. Drag <em class="emphasis">column width</em> and <em class="emphasis">starting point</em>.<div class="autopermalink" data-description="Figure 2.3.16"><a href="#fig-ex2c-08" title="Copy heading and permalink for Figure 2.3.16" aria-label="Copy heading and permalink for Figure 2.3.16">🔗</a></div></figcaption></figure>
+</div>
+<div class="container-fluid que stack" data-qfile="external/stack/ex2c-08-textbook-prices.xml"></div>
+<div class="autopermalink" data-description="Exercise 2.3.5.8: Textbook prices"><a href="#ex-2c-08" title="Copy heading and permalink for Exercise 2.3.5.8: Textbook prices" aria-label="Copy heading and permalink for Exercise 2.3.5.8: Textbook prices">🔗</a></div></article><article class="exercise exercise-like" id="ex-2c-09"><h5 class="heading">
+<span class="codenumber">9<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Maximum temperatures.</span>
+</h5>
+<div class="introduction" id="ex-2c-09-2">
+<div class="para" id="ex-2c-09-2-1">The maximum temperatures for several capital cities around the world on a particular day. The printed question asks for a column width of 2 starting at 0, and then for the histogram to be redrawn with a column width of 5. Drag between those two settings.<div class="autopermalink" data-description="Paragraph"><a href="#ex-2c-09-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-ex2c-09"><iframe id="interactive-ex2c-09" width="570" height="380" src="interactive-ex2c-09-if.html"></iframe><figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.3.17<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Maximum temperatures. Compare the picture at width 2 with the picture at width 5.<div class="autopermalink" data-description="Figure 2.3.17"><a href="#fig-ex2c-09" title="Copy heading and permalink for Figure 2.3.17" aria-label="Copy heading and permalink for Figure 2.3.17">🔗</a></div></figcaption></figure>
+</div>
+<div class="container-fluid que stack" data-qfile="external/stack/ex2c-09-max-temperatures.xml"></div>
+<div class="autopermalink" data-description="Exercise 2.3.5.9: Maximum temperatures"><a href="#ex-2c-09" title="Copy heading and permalink for Exercise 2.3.5.9: Maximum temperatures" aria-label="Copy heading and permalink for Exercise 2.3.5.9: Maximum temperatures">🔗</a></div></article>
+</div>
+<div class="autopermalink" data-description="Exercise Group 2.3.5.3–9: Developing understanding"><a href="#eg-2c-developing" title="Copy heading and permalink for Exercise Group 2.3.5.3–9: Developing understanding" aria-label="Copy heading and permalink for Exercise Group 2.3.5.3–9: Developing understanding">🔗</a></div>
+</div>
+<div class="exercisegroup" id="eg-2c-testing">
+<h4 class="heading"><span class="title">Testing understanding.</span></h4>
+<div class="exercisegroup-exercises">
+<article class="exercise exercise-like" id="ex-2c-10"><h5 class="heading"><span class="codenumber">10<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="container-fluid que stack" data-qfile="external/stack/ex2c-10-mistakes-table.xml"></div>
+<div class="autopermalink" data-description="Exercise 2.3.5.10"><a href="#ex-2c-10" title="Copy heading and permalink for Exercise 2.3.5.10" aria-label="Copy heading and permalink for Exercise 2.3.5.10">🔗</a></div></article><article class="exercise exercise-like" id="ex-2c-11"><h5 class="heading"><span class="codenumber">11<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="container-fluid que stack" data-qfile="external/stack/ex2c-11-waiting-times.xml"></div>
+<div class="autopermalink" data-description="Exercise 2.3.5.11"><a href="#ex-2c-11" title="Copy heading and permalink for Exercise 2.3.5.11" aria-label="Copy heading and permalink for Exercise 2.3.5.11">🔗</a></div></article>
+</div>
+<div class="autopermalink" data-description="Exercise Group 2.3.5.10–11: Testing understanding"><a href="#eg-2c-testing" title="Copy heading and permalink for Exercise Group 2.3.5.10–11: Testing understanding" aria-label="Copy heading and permalink for Exercise Group 2.3.5.10–11: Testing understanding">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Exercises 2.3.5: Exercise 2C"><a href="#exercises-2c" title="Copy heading and permalink for Exercises 2.3.5: Exercise 2C" aria-label="Copy heading and permalink for Exercises 2.3.5: Exercise 2C">🔗</a></div></section><div id="scprogresscontainer">You have attempted <span id="scprogresstotal"></span> of <span id="scprogressposs"></span> activities on this page.<div id="subchapterprogress" aria-label="Page progress"></div>
+</div>
+<div class="autopermalink" data-description="Section 2.3: Displaying and describing numerical data"><a href="#sec-displaying-numerical" title="Copy heading and permalink for Section 2.3: Displaying and describing numerical data" aria-label="Copy heading and permalink for Section 2.3: Displaying and describing numerical data">🔗</a></div></section></div>
+<div id="ptx-content-footer" class="ptx-content-footer">
+<a class="previous-button button" href="sec-interpreting-bar-charts.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="top-button button" href="#" title="Top"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Top</span></a><a class="next-button button" href="sec-distributions-dot-stem.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a>
+</div></main>
+</div>
+<div id="ptx-page-footer" class="ptx-page-footer">
+<a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="338 3000 8772 6866" role="img"><title>PreTeXt logo</title><g style="stroke-width:.025in; stroke:currentColor; fill:none"><polyline points="472,3590 472,9732 " style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" src="https://runestone.academy/runestone/static/images/RAIcon_cropped.png" alt="Runstone Academy logo"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" src="https://www.mathjax.org/badge/badge-square-2.png" alt="MathJax logo"></a>
+</div>{% if show_ethical_ad %}<div style="width: 100%"><div data-ea-publisher="runestoneacademy" data-ea-type="image" style="display: flex; justify-content: center"></div></div>{% endif %}</body>
+</html>
