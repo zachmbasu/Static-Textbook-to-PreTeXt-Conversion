@@ -54,6 +54,8 @@ ehthumbs_vista.db
 .Trash-*
 .nfs*
 
+
+
 # Don't include VSCode generated files
 .vscode
 *.code-workspace
