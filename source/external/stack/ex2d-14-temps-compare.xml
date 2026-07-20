@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name><text>Exercise 2D Q14 - Comparing minimum and maximum temperature distributions</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Over the same two weeks, a town's minimum daily temperatures ranged
+from 1&deg;C to 7&deg;C, mostly sitting around 2&ndash;4&deg;C, while its maximum
+daily temperatures ranged from 12&deg;C to 17&deg;C, mostly sitting around
+13&ndash;15&deg;C. Dot plots of the two data sets on the same scale would show
+that:</p>
+<div><p>[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p></div>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>Both distributions span about 5&ndash;6 degrees, so their spreads are
+similar; but the maxima sit roughly 11 degrees higher on the scale than the minima,
+so the centres are very different. Comparing distributions always means commenting
+on <em>both</em> centre and spread.</p>]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion><text>2025010100</text></stackversion>
+    <questionvariables><text><![CDATA[ta1 : 1;
+opts : [[1, true, "the centres differ but the spreads are similar"],
+        [2, false, "the spreads differ but the centres are similar"],
+        [3, false, "both centre and spread are very different"],
+        [4, false, "neither centre nor spread differs"]];]]></text></questionvariables>
+    <specificfeedback format="html"><text><![CDATA[]]></text></specificfeedback>
+    <questionnote format="moodle_auto_format"><text>centres differ</text></questionnote>
+    <questiondescription format="moodle_auto_format"><text></text></questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html"><text>Correct answer, well done.</text></prtcorrect>
+    <prtpartiallycorrect format="html"><text>Your answer is partially correct.</text></prtpartiallycorrect>
+    <prtincorrect format="html"><text>Incorrect answer.</text></prtincorrect>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>radio</type>
+      <tans>opts</tans>
+      <boxsize>12</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables><text></text></feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct option</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>mc-correct</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>mc-wrong</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[<p>Not correct &mdash; see the worked solution.</p>]]></text></falsefeedback>
+      </node>
+    </prt>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Correct option</description>
+      <testinput><name>ans1</name><value>ta1</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>mc-correct</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

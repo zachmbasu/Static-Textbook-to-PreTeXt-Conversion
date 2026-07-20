@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name><text>Exercise 2C Q6 - Reading a histogram of children in the family</text></name>
+    <questiontext format="html"><text><![CDATA[<p>The number of children in the family for each student in a class is
+shown in a histogram with column heights: 1 &rarr; {@f1@}, 2 &rarr; {@f2@},
+3 &rarr; {@f3@}, 4 &rarr; {@f4@}, 6 &rarr; {@f6@}, 7 &rarr; {@f7@},
+9 &rarr; {@f9@} (the columns for 5 and 8 have height 0).</p>
+<div><p>How many students are the only child in a family? [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p></div>
+<div><p>What is the most common number of children in a family? [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</p></div>
+<div><p>How many students come from families with 6 or more children? [[input:ans3]] [[validation:ans3]] [[feedback:prt3]]</p></div>
+<div><p>How many students are there in the class? [[input:ans4]] [[validation:ans4]] [[feedback:prt4]]</p></div>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>Only children come from families of 1 child, so that column, {@f1@}.
+The most common number of children is 2, with {@f2@} students &mdash; that is the
+mode.</p>
+\[ \text{6 or more: } {@f6@}+{@f7@}+{@f9@} = {@sixplus@} \]
+\[ \text{class size} = {@tot@} \]
+<p>Reading a total off a histogram means adding every column height, including the
+ones that are zero.</p>]]></text></generalfeedback>
+    <defaultgrade>4</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion><text>2025010100</text></stackversion>
+    <!--
+      Reads counts straight off a histogram, including an 'or more' question that requires adding the tail — and the total, which requires adding every column.
+    -->
+    <questionvariables><text><![CDATA[f1 : 4; f2 : 10; f3 : 5; f4 : 4; f6 : 2; f7 : 1; f9 : 2;
+tot : f1+f2+f3+f4+f6+f7+f9;
+sixplus : f6+f7+f9;]]></text></questionvariables>
+    <specificfeedback format="html"><text><![CDATA[]]></text></specificfeedback>
+    <questionnote format="moodle_auto_format"><text>tot={@tot@}, mode=2</text></questionnote>
+    <questiondescription format="moodle_auto_format"><text></text></questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html"><text>Correct answer, well done.</text></prtcorrect>
+    <prtpartiallycorrect format="html"><text>Your answer is partially correct.</text></prtpartiallycorrect>
+    <prtincorrect format="html"><text>Incorrect answer.</text></prtincorrect>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>numerical</type>
+      <tans>f1</tans>
+      <boxsize>12</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>numerical</type>
+      <tans>2</tans>
+      <boxsize>12</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>numerical</type>
+      <tans>sixplus</tans>
+      <boxsize>12</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>numerical</type>
+      <tans>tot</tans>
+      <boxsize>12</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables><text></text></feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct value</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>f1</tans>
+        <testoptions>0.5</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-correct</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-wrong</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[<p>Read the height of the column at 1.</p>]]></text></falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables><text></text></feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct value</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>2</tans>
+        <testoptions>0.5</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-correct</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-wrong</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[<p>The mode is the value with the tallest column.</p>]]></text></falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables><text></text></feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct value</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans3</sans>
+        <tans>sixplus</tans>
+        <testoptions>0.5</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-correct</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-wrong</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[<p>Add the heights of the columns at 6 and above.</p>]]></text></falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables><text></text></feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct value</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans4</sans>
+        <tans>tot</tans>
+        <testoptions>0.5</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-correct</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-wrong</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[<p>Add every column height.</p>]]></text></falsefeedback>
+      </node>
+    </prt>
+    <qtest>
+      <testcase>1</testcase>
+      <description>All correct</description>
+      <testinput><name>ans1</name><value>f1</value></testinput>
+      <testinput><name>ans2</name><value>2</value></testinput>
+      <testinput><name>ans3</name><value>sixplus</value></testinput>
+      <testinput><name>ans4</name><value>tot</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-correct</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

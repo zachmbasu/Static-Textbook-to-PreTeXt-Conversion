@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name><text>Exercise 2D Q6 - Dot plot of a football team's ages</text></name>
+    <questiontext format="html"><text><![CDATA[<p>The ages of the members of a football team are: 22, 20, 20, 21, 21,
+22, 24, 25, 25, 24, 26, 22, 19, 28, 24, 25, 30, 21, 27, 24, 25, 26. Construct a dot
+plot of the ages.</p>
+<div><p>How many players are in the team? [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p></div>
+<div><p>How many players are younger than 25? [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</p></div>
+<div><p>What percentage of players are younger than 25? (one decimal place) [[input:ans3]] % [[validation:ans3]] [[feedback:prt3]]</p></div>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>Counting the stacks below 25: there are {@under25@} players younger
+than 25 out of {@n@}, which is</p>
+\[ \frac{ {@under25@} }{ {@n@} } \times 100 = {@punder@}\% \]]]></text></generalfeedback>
+    <defaultgrade>3</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion><text>2025010100</text></stackversion>
+    <questionvariables><text><![CDATA[lst : [22,20,20,21,21,22,24,25,25,24,26,22,19,28,24,25,30,21,27,24,25,26];
+n : length(lst);
+srt : sort(lst);
+med : (srt[ceiling(n/2)] + srt[floor(n/2)+1])/2;
+nlow : floor(n/2);
+lowh : rest(srt, -(n - nlow));
+upph : rest(srt, n - nlow);
+q1 : (lowh[ceiling(nlow/2)] + lowh[floor(nlow/2)+1])/2;
+q3 : (upph[ceiling(nlow/2)] + upph[floor(nlow/2)+1])/2;
+iqr : q3 - q1;
+rng : srt[n] - srt[1];
+mn : apply("+", lst)/n;
+sdev : sqrt(apply("+", map(lambda([vv], (vv - mn)^2), lst))/(n - 1));
+lof : q1 - 1.5*iqr;
+upf : q3 + 1.5*iqr;
+nout : length(sublist(lst, lambda([vv], vv < lof or vv > upf)));
+under25 : length(sublist(lst, lambda([v], v < 25)));
+punder : float(round(1000*under25/n)/10);]]></text></questionvariables>
+    <specificfeedback format="html"><text><![CDATA[]]></text></specificfeedback>
+    <questionnote format="moodle_auto_format"><text>under25 {@under25@}</text></questionnote>
+    <questiondescription format="moodle_auto_format"><text></text></questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html"><text>Correct answer, well done.</text></prtcorrect>
+    <prtpartiallycorrect format="html"><text>Your answer is partially correct.</text></prtpartiallycorrect>
+    <prtincorrect format="html"><text>Incorrect answer.</text></prtincorrect>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>numerical</type>
+      <tans>n</tans>
+      <boxsize>12</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>numerical</type>
+      <tans>under25</tans>
+      <boxsize>12</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>numerical</type>
+      <tans>punder</tans>
+      <boxsize>12</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables><text></text></feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct value</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>n</tans>
+        <testoptions>0.5</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-correct</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-wrong</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[<p>Count every dot.</p>]]></text></falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables><text></text></feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct value</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>under25</tans>
+        <testoptions>0.5</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-correct</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-wrong</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[<p>Add the stacks at 19 up to 24.</p>]]></text></falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables><text></text></feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct value</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans3</sans>
+        <tans>punder</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-correct</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-wrong</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[<p>Divide by the team size and multiply by 100.</p>]]></text></falsefeedback>
+      </node>
+    </prt>
+    <qtest>
+      <testcase>1</testcase>
+      <description>All correct</description>
+      <testinput><name>ans1</name><value>n</value></testinput>
+      <testinput><name>ans2</name><value>under25</value></testinput>
+      <testinput><name>ans3</name><value>punder</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-correct</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

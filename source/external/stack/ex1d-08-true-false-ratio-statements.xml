@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name><text>Exercise 1D Q8 - True or false statements about ratios</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Is the following statement <strong>true</strong> or <strong>false</strong>?</p>
+<blockquote><p>{@claim@}</p></blockquote>
+<div><p>[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p></div>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>{@why@}</p>
+<p>When you are asked to judge a ratio statement, test it by scaling: two ratios are
+equivalent exactly when one can be obtained from the other by multiplying
+<em>both</em> terms by the same number &mdash; and the order of the terms must
+match.</p>]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion><text>2025010100</text></stackversion>
+    <!--
+      A criticise-the-statement item rather than a calculation: the student judges a claim, which targets the misconception directly. One statement is drawn at random from the printed list, each with its own explanation.
+    -->
+    <questionvariables><text><![CDATA[stmts : [
+ ["The ratio \(4:3\) is the same as \(3:4\).", false,
+  "Order matters in a ratio. \(4:3\) means four of the first for every three of the second, which is not the same claim as \(3:4\)."],
+ ["The ratio \(3:4\) is equivalent to \(20:15\).", false,
+  "Scaling \(3:4\) by 5 gives \(15:20\), not \(20:15\). The terms have been swapped."],
+ ["\(9:45\) is equivalent to \(1:5\).", true,
+  "Dividing both terms of \(9:45\) by 9 gives \(1:5\), so the two ratios are equivalent."],
+ ["The ratio \(60\) to \(12\) is equivalent to \(15\) to \(3\), which is the same as \(4\) to \(1\).", true,
+  "Dividing \(60:12\) by 4 gives \(15:3\), and dividing again by 3 gives \(5:1\)... but \(15:3\) simplifies to \(5:1\), not \(4:1\). Check the final step carefully."],
+ ["If the ratio of a father's age to his daughter's age is \(7:1\), then the girl is 7 years old when her father is 56.", false,
+  "If the father is 56 and the ratio is \(7:1\), the daughter is \(56 \div 7 = 8\) years old, not 7."]
+];
+i : rand(length(stmts))+1;
+claim : stmts[i][1];
+ta1 : stmts[i][2];
+why : stmts[i][3];
+opts : [[true, ta1, "True"], [false, not ta1, "False"]];]]></text></questionvariables>
+    <specificfeedback format="html"><text><![CDATA[]]></text></specificfeedback>
+    <questionnote format="moodle_auto_format"><text>stmt {@i@}: {@ta1@}</text></questionnote>
+    <questiondescription format="moodle_auto_format"><text></text></questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html"><text>Correct answer, well done.</text></prtcorrect>
+    <prtpartiallycorrect format="html"><text>Your answer is partially correct.</text></prtpartiallycorrect>
+    <prtincorrect format="html"><text>Incorrect answer.</text></prtincorrect>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>radio</type>
+      <tans>opts</tans>
+      <boxsize>12</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables><text></text></feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct judgement</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-correct</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-wrong</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[<p>Not quite. Try scaling both terms of each ratio by the same number and check whether the two statements really match &mdash; and watch the <em>order</em> of the terms.</p>]]></text></falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1001</deployedseed>
+    <deployedseed>2002</deployedseed>
+    <deployedseed>3003</deployedseed>
+    <deployedseed>4004</deployedseed>
+    <deployedseed>5005</deployedseed>
+    <deployedseed>6006</deployedseed>
+    <deployedseed>7007</deployedseed>
+    <deployedseed>8008</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Correct judgement</description>
+      <testinput><name>ans1</name><value>ta1</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Wrong judgement</description>
+      <testinput><name>ans1</name><value>not ta1</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-wrong</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

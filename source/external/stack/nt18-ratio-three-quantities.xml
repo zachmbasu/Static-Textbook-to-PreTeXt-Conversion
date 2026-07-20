@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name><text>Now try this 18 - Expressing more than two quantities as a ratio</text></name>
+    <questiontext format="html"><text><![CDATA[<p>It was found that, out of a group of students, English was the favourite
+subject of \( {@a@} \) students, Mathematics was the favourite subject of \( {@b@} \)
+students and Computer Science was the favourite subject of \( {@c@} \) students.</p>
+<p>Express as a ratio the number of students whose favourite subject was English, to
+the number whose favourite subject was Mathematics, to the number whose favourite
+subject was Computer Science.</p>
+<div><p>[[input:ans1]] : [[input:ans2]] : [[input:ans3]]</p></div>
+<div><p>[[validation:ans1]] [[validation:ans2]] [[validation:ans3]] [[feedback:prt1]]</p></div>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p><strong>Hint 1.</strong> Express the numbers as a ratio, ensuring that the
+order is correct.</p>
+<p>The order of the numbers in a ratio is important. English was favoured by
+\({@a@}\) students, Mathematics by \({@b@}\) and Computer Science by \({@c@}\), so the
+ratio is \( {@a@} : {@b@} : {@c@} \).</p>]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion><text>2025010100</text></stackversion>
+    <!--
+      The assessed idea is that order matters, so the only diagnostic worth having is 'right numbers, wrong order' — detected by comparing sorted lists in the feedback variables.
+    -->
+    <questionvariables><text><![CDATA[tot : 20+rand(16);
+a : 4+rand(9);          /* English */
+b : 4+rand(9);          /* Mathematics */
+c : 1+rand(3);          /* Computer Science */
+t1 : a; t2 : b; t3 : c;]]></text></questionvariables>
+    <specificfeedback format="html"><text><![CDATA[]]></text></specificfeedback>
+    <questionnote format="moodle_auto_format"><text>\( {@a@}:{@b@}:{@c@} \)</text></questionnote>
+    <questiondescription format="moodle_auto_format"><text></text></questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html"><text>Correct answer, well done.</text></prtcorrect>
+    <prtpartiallycorrect format="html"><text>Your answer is partially correct.</text></prtpartiallycorrect>
+    <prtincorrect format="html"><text>Incorrect answer.</text></prtincorrect>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>numerical</type>
+      <tans>t1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>numerical</type>
+      <tans>t2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>numerical</type>
+      <tans>t3</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables><text>sorted_ok : is(sort([ans1,ans2,ans3]) = sort([t1,t2,t3]));</text></feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Exact ratio, correct order</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>[ans1,ans2,ans3]</sans>
+        <tans>[t1,t2,t3]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-correct</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-0-F</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[]]></text></falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Right numbers, wrong order</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>sorted_ok</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-order</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[<p>Those are the right three numbers, but a ratio must list them in the order named in the question. Re-read which subject comes first.</p>]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-wrong</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[<p>Not correct. Write the three counts in the order they are named, separated as a ratio.</p>]]></text></falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1001</deployedseed>
+    <deployedseed>2002</deployedseed>
+    <deployedseed>3003</deployedseed>
+    <deployedseed>4004</deployedseed>
+    <deployedseed>5005</deployedseed>
+    <deployedseed>6006</deployedseed>
+    <deployedseed>7007</deployedseed>
+    <deployedseed>8008</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Correct order</description>
+      <testinput><name>ans1</name><value>t1</value></testinput>
+      <testinput><name>ans2</name><value>t2</value></testinput>
+      <testinput><name>ans3</name><value>t3</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Reversed order</description>
+      <testinput><name>ans1</name><value>t3</value></testinput>
+      <testinput><name>ans2</name><value>t2</value></testinput>
+      <testinput><name>ans3</name><value>t1</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-order</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Wrong numbers</description>
+      <testinput><name>ans1</name><value>ev(t1+1,simp)</value></testinput>
+      <testinput><name>ans2</name><value>t2</value></testinput>
+      <testinput><name>ans3</name><value>ev(t3+5,simp)</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-wrong</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<pretext xmlns:xi="http://www.w3.org/2001/XInclude">
+  <docinfo>
+    <macros>
+      \newcommand{\pcchange}{\text{Percentage change}}
+    </macros>
+    <latex-image-preamble>
+      \usepackage{amsmath}
+    </latex-image-preamble>
+  </docinfo>
+
+  <book xml:id="gm12-interactive">
+    <title>General Mathematics VCE Units 1 &amp; 2</title>
+    <subtitle>Interactive conversion — Chapters 1 and 2</subtitle>
+
+    <frontmatter xml:id="frontmatter">
+      <bibinfo>
+        <author>
+          <personname>Peter Jones, Kay Lipson, David Main, Barbara Tulloch, Rose Humberstone, Peter Karakoussis and Kyle Staggard</personname>
+        </author>
+      </bibinfo>
+
+      <titlepage>
+        <titlepage-items/>
+      </titlepage>
+
+      <colophon>
+        <p>
+          This is an experimental PreTeXt conversion of Chapter 1 of
+          <title>General Mathematics VCE Units 1 &amp; 2</title>, Cambridge Senior
+          Mathematics VCE, Second Edition (Cambridge University Press &amp;
+          Assessment, 2023; ISBN 978-1-009-11034-1). The original text is in
+          copyright; this conversion is a private experiment in interactive
+          textbook authoring and is not for distribution.
+        </p>
+        <p>
+          In this conversion the worked examples use PreTeXt's
+          <c>example</c> environment; every <q>Now try this</q> task and every
+          numbered exercise is a randomised, self-marking STACK question; and four
+          interactive JSXGraph figures have been added to visualise concepts the
+          print edition states only in words.
+        </p>
+      </colophon>
+    </frontmatter>
+
+    <xi:include href="./ch-percentages-ratios.ptx"/>
+    <xi:include href="./ch-data-distributions.ptx"/>
+
+    <backmatter xml:id="backmatter">
+      <colophon>
+        <p>Built with PreTeXt.</p>
+      </colophon>
+    </backmatter>
+  </book>
+</pretext>

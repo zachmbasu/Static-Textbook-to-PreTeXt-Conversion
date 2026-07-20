@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name><text>Exercise 2I Q9 - Task times with and without blood alcohol</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Twenty participants were timed completing a task with 0% blood
+alcohol and again with 0.05% blood alcohol; both lists of times (seconds) are
+recorded in this question. Draw boxplots for the two sets of scores on the same
+scale, and find the medians and IQRs as the basis of your comparison
+report.</p>
+<div><p>Median time with 0% blood alcohol (seconds): [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p></div>
+<div><p>IQR with 0%: [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</p></div>
+<div><p>Median time with 0.05% blood alcohol: [[input:ans3]] [[validation:ans3]] [[feedback:prt3]]</p></div>
+<div><p>IQR with 0.05%: [[input:ans4]] [[validation:ans4]] [[feedback:prt4]]</p></div>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>0%: \(M = {@z_med@}\), \(IQR = {@z_iqr@}\). 0.05%:
+\(M = {@a_med@}\), \(IQR = {@a_iqr@}\). Times with 0.05% blood alcohol were
+typically longer &mdash; and the value 64 shows up as an outlier on that
+plot.</p>]]></text></generalfeedback>
+    <defaultgrade>4</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion><text>2025010100</text></stackversion>
+    <questionvariables><text><![CDATA[z_lst : [38,36,35,35,43,46,42,47,40,48,35,34,40,44,30,25,39,31,29,44];
+z_n : length(z_lst);
+z_srt : sort(z_lst);
+z_med : (z_srt[ceiling(z_n/2)] + z_srt[floor(z_n/2)+1])/2;
+z_nlow : floor(z_n/2);
+z_lowh : rest(z_srt, -(z_n - z_nlow));
+z_upph : rest(z_srt, z_n - z_nlow);
+z_q1 : (z_lowh[ceiling(z_nlow/2)] + z_lowh[floor(z_nlow/2)+1])/2;
+z_q3 : (z_upph[ceiling(z_nlow/2)] + z_upph[floor(z_nlow/2)+1])/2;
+z_iqr : z_q3 - z_q1;
+z_rng : z_srt[z_n] - z_srt[1];
+z_mn : apply("+", z_lst)/z_n;
+z_sdev : sqrt(apply("+", map(lambda([vv], (vv - z_mn)^2), z_lst))/(z_n - 1));
+z_lof : z_q1 - 1.5*z_iqr;
+z_upf : z_q3 + 1.5*z_iqr;
+z_nout : length(sublist(z_lst, lambda([vv], vv < z_lof or vv > z_upf)));
+a_lst : [39,32,35,39,36,34,41,64,44,38,43,42,46,46,50,32,32,41,40,50];
+a_n : length(a_lst);
+a_srt : sort(a_lst);
+a_med : (a_srt[ceiling(a_n/2)] + a_srt[floor(a_n/2)+1])/2;
+a_nlow : floor(a_n/2);
+a_lowh : rest(a_srt, -(a_n - a_nlow));
+a_upph : rest(a_srt, a_n - a_nlow);
+a_q1 : (a_lowh[ceiling(a_nlow/2)] + a_lowh[floor(a_nlow/2)+1])/2;
+a_q3 : (a_upph[ceiling(a_nlow/2)] + a_upph[floor(a_nlow/2)+1])/2;
+a_iqr : a_q3 - a_q1;
+a_rng : a_srt[a_n] - a_srt[1];
+a_mn : apply("+", a_lst)/a_n;
+a_sdev : sqrt(apply("+", map(lambda([vv], (vv - a_mn)^2), a_lst))/(a_n - 1));
+a_lof : a_q1 - 1.5*a_iqr;
+a_upf : a_q3 + 1.5*a_iqr;
+a_nout : length(sublist(a_lst, lambda([vv], vv < a_lof or vv > a_upf)));]]></text></questionvariables>
+    <specificfeedback format="html"><text><![CDATA[]]></text></specificfeedback>
+    <questionnote format="moodle_auto_format"><text>alcohol compare</text></questionnote>
+    <questiondescription format="moodle_auto_format"><text></text></questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html"><text>Correct answer, well done.</text></prtcorrect>
+    <prtpartiallycorrect format="html"><text>Your answer is partially correct.</text></prtpartiallycorrect>
+    <prtincorrect format="html"><text>Incorrect answer.</text></prtincorrect>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>numerical</type>
+      <tans>z_med</tans>
+      <boxsize>12</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>numerical</type>
+      <tans>z_iqr</tans>
+      <boxsize>12</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>numerical</type>
+      <tans>a_med</tans>
+      <boxsize>12</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>numerical</type>
+      <tans>a_iqr</tans>
+      <boxsize>12</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables><text></text></feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct value</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>z_med</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-correct</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-wrong</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[<p>Average the 10th and 11th ordered times.</p>]]></text></falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables><text></text></feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct value</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>z_iqr</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-correct</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-wrong</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[<p>\(Q_3-Q_1\).</p>]]></text></falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables><text></text></feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct value</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans3</sans>
+        <tans>a_med</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-correct</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-wrong</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[<p>Average the 10th and 11th ordered times.</p>]]></text></falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables><text></text></feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct value</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans4</sans>
+        <tans>a_iqr</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-correct</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-wrong</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[<p>\(Q_3-Q_1\).</p>]]></text></falsefeedback>
+      </node>
+    </prt>
+    <qtest>
+      <testcase>1</testcase>
+      <description>All correct</description>
+      <testinput><name>ans1</name><value>z_med</value></testinput>
+      <testinput><name>ans2</name><value>z_iqr</value></testinput>
+      <testinput><name>ans3</name><value>a_med</value></testinput>
+      <testinput><name>ans4</name><value>a_iqr</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-correct</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

@@ -1,0 +1,1313 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  Chapter 1 — Review of percentages and ratios
+  Converted from *General Mathematics VCE Units 1&2*, 2nd edition (Jones, Lipson,
+  Main, Tulloch, Humberstone, Karakoussis & Staggard; Cambridge University Press,
+  2023), pages 1–33.
+
+  Conversion notes:
+  * Every worked Example becomes a PreTeXt <example>; the print edition's
+    two-column Explanation/Solution layout is rendered as a numbered method with
+    the display mathematics alongside each step.
+  * Every "Now try this" task becomes a randomised STACK question, embedded with
+    <stack source="..."/>. The printed Hints survive as the question's general
+    feedback, so a student still meets them after attempting.
+  * Every numbered exercise becomes one randomised STACK question; the printed
+    parts a, b, c … that drill the same skill are covered by the randomisation,
+    so re-attempting a question walks a student through that spread.
+  * The chapter contains no graphs or charts in the original — the printed figures
+    are decorative photographs. The four <interactive> figures here are therefore
+    additions rather than conversions: each visualises a concept that the print
+    edition can only state in words.
+-->
+
+<chapter xml:id="ch-percentages-ratios" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Review of percentages and ratios</title>
+
+  <introduction>
+    <p>
+      This chapter revises percentages and ratios. An understanding of these
+      topics will be useful for our study of data and of finance.
+    </p>
+    <paragraphs>
+      <title>Chapter questions</title>
+      <ul>
+        <li><p>What is a percentage?</p></li>
+        <li><p>How do we convert percentages to fractions or decimals?</p></li>
+        <li><p>How do we convert fractions or decimals to percentages?</p></li>
+        <li><p>How do we calculate percentage increase, percentage decrease and percentage change?</p></li>
+        <li><p>What is GST and how do we calculate it?</p></li>
+        <li><p>How do we express ratios in their simplest form?</p></li>
+        <li><p>How do we divide quantities in given ratios?</p></li>
+        <li><p>What is the unitary method?</p></li>
+        <li><p>How do we solve practical problems involving ratios, percentages and the unitary method?</p></li>
+      </ul>
+    </paragraphs>
+  </introduction>
+
+  <!-- ==================================================== 1A ============ -->
+  <section xml:id="sec-percentages">
+    <title>Percentages</title>
+
+    <objectives>
+      <ul>
+        <li><p>To be able to express fractions and decimals as percentages.</p></li>
+        <li><p>To be able to convert percentages to fractions or decimals.</p></li>
+        <li><p>To be able to find a percentage of a quantity.</p></li>
+        <li><p>To be able to compare two quantities.</p></li>
+      </ul>
+    </objectives>
+
+    <subsection xml:id="subsec-converting-forms">
+      <title>Converting between fractions, decimals and percentages</title>
+
+    <p>
+      Per cent is an abbreviation of the Latin words <em>per centum</em>, meaning
+      <q>by the hundred</q>. A <term>percentage</term> is a rate or a proportion
+      expressed as a part of one hundred. The symbol used to indicate percentage
+      is <m>\%</m>. Percentages can be expressed as common fractions or as
+      decimals.
+    </p>
+
+    <p>
+      For example, <m>17\%</m> (17 per cent) means 17 parts out of every 100:
+      <me>17\% = \frac{17}{100} = 0.17</me>
+    </p>
+
+    <assemblage xml:id="asm-conversions">
+      <title>Conversions</title>
+      <p>
+        <ol>
+          <li><p>To convert a fraction or a decimal to a percentage, multiply by 100.</p></li>
+          <li><p>To convert a percentage to a decimal or a fraction, divide by 100.</p></li>
+        </ol>
+      </p>
+    </assemblage>
+
+    <example xml:id="eg-01-fraction-to-percentage">
+      <title>Converting a fraction to a percentage</title>
+      <statement>
+        <p>Express <m>\dfrac{36}{90}</m> as a percentage.</p>
+      </statement>
+      <solution>
+        <p><em>Method 1 (by hand).</em></p>
+        <ol>
+          <li><p>Multiply the fraction <m>\dfrac{36}{90}</m> by 100.</p></li>
+          <li><p>Evaluate and write your answer.</p></li>
+        </ol>
+        <md>
+          <mrow>\frac{36}{90} \times 100 \amp= 40\%</mrow>
+        </md>
+        <p>
+          <em>Method 2 (using CAS).</em> Enter <c>36 ÷ 90</c> on the calculator,
+          press the <m>\%</m> sign and <c>EXE</c> (Casio) or <c>ENTER</c>
+          (TI-Nspire), which returns <m>40</m>.
+        </p>
+        <p>Expressed as a percentage, <m>\dfrac{36}{90}</m> is <m>40\%</m>.</p>
+      </solution>
+    </example>
+
+    <exercise xml:id="nt-01">
+      <title>Now try this 1</title>
+      <introduction>
+        <p>Converting a fraction to a percentage (<xref ref="eg-01-fraction-to-percentage"/>).</p>
+      </introduction>
+      <stack label="nt01-fraction-to-percentage" source="stack/nt01-fraction-to-percentage.xml"/>
+    </exercise>
+
+    <example xml:id="eg-02-decimal-to-percentage">
+      <title>Converting a decimal to a percentage</title>
+      <statement>
+        <p>Express <m>0.75</m> as a percentage.</p>
+      </statement>
+      <solution>
+        <ol>
+          <li><p>Multiply <m>0.75</m> by 100.</p></li>
+          <li><p>Evaluate and write your answer.</p></li>
+        </ol>
+        <me>0.75 \times 100 = 75\%</me>
+      </solution>
+    </example>
+
+    <exercise xml:id="nt-02">
+      <title>Now try this 2</title>
+      <introduction>
+        <p>Converting a decimal to a percentage (<xref ref="eg-02-decimal-to-percentage"/>).</p>
+      </introduction>
+      <stack label="nt02-decimal-to-percentage" source="stack/nt02-decimal-to-percentage.xml"/>
+    </exercise>
+
+    <example xml:id="eg-03-percentage-to-fraction">
+      <title>Converting a percentage to a fraction</title>
+      <statement>
+        <p>Express <m>62\%</m> as a common fraction.</p>
+      </statement>
+      <solution>
+        <ol>
+          <li><p>As <m>62\%</m> means 62 out of 100, this can be written as a fraction <m>\dfrac{62}{100}</m>.</p></li>
+          <li><p>Simplify the fraction by dividing both the numerator and the denominator by 2.</p></li>
+        </ol>
+        <md>
+          <mrow>62\% \amp= \frac{62}{100}</mrow>
+          <mrow>\amp= \frac{62 \div 2}{100 \div 2} = \frac{31}{50}</mrow>
+        </md>
+      </solution>
+    </example>
+
+    <exercise xml:id="nt-03">
+      <title>Now try this 3</title>
+      <introduction>
+        <p>Converting a percentage to a fraction (<xref ref="eg-03-percentage-to-fraction"/>).</p>
+      </introduction>
+      <stack label="nt03-percentage-to-fraction" source="stack/nt03-percentage-to-fraction.xml"/>
+    </exercise>
+
+    <example xml:id="eg-04-percentage-to-decimal">
+      <title>Converting a percentage to a decimal</title>
+      <statement>
+        <p>Express <m>72\%</m> as a decimal.</p>
+      </statement>
+      <solution>
+        <ol>
+          <li><p>Write <m>72\%</m> as a fraction out of 100 and express this as a decimal.</p></li>
+        </ol>
+        <me>\frac{72}{100} = 0.72</me>
+      </solution>
+    </example>
+
+    <exercise xml:id="nt-04">
+      <title>Now try this 4</title>
+      <introduction>
+        <p>Converting a percentage to a decimal (<xref ref="eg-04-percentage-to-decimal"/>).</p>
+      </introduction>
+      <stack label="nt04-percentage-to-decimal" source="stack/nt04-percentage-to-decimal.xml"/>
+    </exercise>
+    </subsection>
+
+    <subsection xml:id="subsec-percentage-of-quantity">
+      <title>Finding a percentage of a quantity</title>
+
+      <p>
+        To find a percentage <em>of</em> a number or a quantity, remember that, in
+        mathematics, <em>of</em> means <em>multiply</em>.
+      </p>
+
+      <figure xml:id="fig-percentage-bar">
+        <caption>
+          <term>A percentage of a quantity.</term> Drag the red handle to change
+          the percentage and use the slider to change the whole amount. The
+          shaded fraction of the bar stays the same when you change the amount,
+          but the value it stands for does not — which is why a percentage on its
+          own tells you nothing until you know what it is a percentage
+          <em>of</em>.
+        </caption>
+        <interactive xml:id="interactive-percentage-bar" platform="jsxgraph"
+                     width="90%" aspect="15:8"
+                     source="figures/percentage-bar.js">
+          <slate xml:id="jsx-percentage-bar" surface="jsxboard" aspect="15:8"/>
+        </interactive>
+      </figure>
+
+      <example xml:id="eg-05-percentage-of-quantity">
+        <title>Finding a percentage of a quantity</title>
+        <statement>
+          <p>Find <m>15\%</m> of <m>\$140</m>.</p>
+        </statement>
+        <solution>
+          <p><em>Method 1.</em></p>
+          <ol>
+            <li><p>Write out the problem and rewrite <m>15\%</m> as a fraction out of 100.</p></li>
+            <li><p>Change <em>of</em> to <em>multiply</em>.</p></li>
+            <li><p>Perform the calculation and write your answer.</p></li>
+          </ol>
+          <md>
+            <mrow>15\% \text{ of } 140 \amp= \frac{15}{100} \text{ of } 140</mrow>
+            <mrow>\amp= \frac{15}{100} \times 140 = 21</mrow>
+          </md>
+          <p><m>15\%</m> of <m>\$140</m> is <m>\$21</m>.</p>
+          <p>
+            <em>Method 2 (using CAS).</em> Enter <c>15%140</c> on the calculator
+            and press <c>EXE</c> (Casio) or <c>ENTER</c> (TI-Nspire), which
+            returns <m>21</m>.
+          </p>
+        </solution>
+      </example>
+
+      <exercise xml:id="nt-05">
+        <title>Now try this 5</title>
+        <introduction>
+          <p>Finding a percentage of a quantity (<xref ref="eg-05-percentage-of-quantity"/>).</p>
+        </introduction>
+        <stack label="nt05-percentage-of-quantity" source="stack/nt05-percentage-of-quantity.xml"/>
+      </exercise>
+    </subsection>
+
+    <subsection xml:id="subsec-comparing-quantities">
+      <title>Comparing two quantities</title>
+
+      <p>
+        One quantity or number may be expressed as a percentage of another
+        quantity or number (both quantities must always be in the same units).
+        Divide the quantity by what you are comparing it with and then multiply by
+        100 to convert it to a percentage.
+      </p>
+
+      <example xml:id="eg-06-quantity-as-percentage">
+        <title>Expressing a quantity as a percentage of another quantity</title>
+        <statement>
+          <p>There are 18 girls in a class of 25 students. What percentage of the class are girls?</p>
+        </statement>
+        <solution>
+          <ol>
+            <li><p>Work out the fraction of girls in the class.</p></li>
+            <li><p>Convert the fraction to a percentage by multiplying by 100.</p></li>
+            <li><p>Evaluate and write your answer.</p></li>
+          </ol>
+          <md>
+            <mrow>\text{Girls} \amp= \frac{18}{25}</mrow>
+            <mrow>\frac{18}{25} \times 100 \amp= 72</mrow>
+          </md>
+          <p><m>72\%</m> of the class are girls.</p>
+        </solution>
+      </example>
+
+      <exercise xml:id="nt-06">
+        <title>Now try this 6</title>
+        <introduction>
+          <p>Expressing a quantity as a percentage of another quantity (<xref ref="eg-06-quantity-as-percentage"/>).</p>
+        </introduction>
+        <stack label="nt06-quantity-as-percentage" source="stack/nt06-quantity-as-percentage.xml"/>
+      </exercise>
+
+      <example xml:id="eg-07-percentage-different-units">
+        <title>Expressing a quantity as a percentage of another quantity with different units</title>
+        <statement>
+          <p>Express 76 mm as a percentage of 40 cm.</p>
+        </statement>
+        <solution>
+          <ol>
+            <li><p>First, convert 40 centimetres to millimetres by multiplying by 10, as there are 10 millimetres in 1 centimetre.</p></li>
+            <li><p>Write 76 millimetres as a fraction of 400 millimetres.</p></li>
+            <li><p>Multiply by 100 to convert to a percentage.</p></li>
+            <li><p>Evaluate and write your answer.</p></li>
+          </ol>
+          <md>
+            <mrow>40 \text{ cm} \amp= 40 \times 10 = 400 \text{ mm}</mrow>
+            <mrow>\frac{76}{400} \times 100 \amp= 19\%</mrow>
+          </md>
+        </solution>
+      </example>
+
+      <exercise xml:id="nt-07">
+        <title>Now try this 7</title>
+        <introduction>
+          <p>Expressing a quantity as a percentage of another quantity with different units (<xref ref="eg-07-percentage-different-units"/>).</p>
+        </introduction>
+        <stack label="nt07-percentage-different-units" source="stack/nt07-percentage-different-units.xml"/>
+      </exercise>
+    </subsection>
+
+    <conclusion>
+    <assemblage xml:id="asm-summary-1a">
+      <title>Section summary</title>
+      <p>
+        <ul>
+          <li><p>To convert a fraction or a decimal to a percentage, multiply by 100.</p></li>
+          <li><p>To convert a percentage to a decimal or a fraction, divide by 100.</p></li>
+          <li><p>To find a percentage of a quantity, write the percentage as a fraction out of 100 and multiply by the quantity.</p></li>
+          <li><p>To compare two quantities, make sure that they have the same units.</p></li>
+        </ul>
+      </p>
+    </assemblage>
+    </conclusion>
+
+    <exercises xml:id="exercises-1a">
+      <title>Exercise 1A</title>
+
+      <exercisegroup xml:id="eg-1a-building">
+        <title>Building understanding</title>
+        <exercise xml:id="ex-1a-01"><stack label="ex1a-01" source="stack/ex1a-01-percentage-as-fraction-over-100.xml"/></exercise>
+        <exercise xml:id="ex-1a-02"><stack label="ex1a-02" source="stack/ex1a-02-percentage-as-fraction-simplified.xml"/></exercise>
+        <exercise xml:id="ex-1a-03"><stack label="ex1a-03" source="stack/ex1a-03-hundredths-to-percentage.xml"/></exercise>
+        <exercise xml:id="ex-1a-04"><stack label="ex1a-04" source="stack/ex1a-04-simple-fraction-to-percentage.xml"/></exercise>
+        <exercise xml:id="ex-1a-05"><stack label="ex1a-05" source="stack/ex1a-05-decimal-to-percentage.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-1a-developing">
+        <title>Developing understanding</title>
+        <exercise xml:id="ex-1a-06"><stack label="ex1a-06" source="stack/ex1a-06-mixed-to-percentage.xml"/></exercise>
+        <exercise xml:id="ex-1a-07"><stack label="ex1a-07" source="stack/ex1a-07-percentage-to-fraction-and-decimal.xml"/></exercise>
+        <exercise xml:id="ex-1a-08"><stack label="ex1a-08" source="stack/ex1a-08-percentage-of-quantity-3sf.xml"/></exercise>
+        <exercise xml:id="ex-1a-09"><stack label="ex1a-09" source="stack/ex1a-09-class-percentage.xml"/></exercise>
+        <exercise xml:id="ex-1a-10"><stack label="ex1a-10" source="stack/ex1a-10-flock-percentage.xml"/></exercise>
+        <exercise xml:id="ex-1a-11"><stack label="ex1a-11" source="stack/ex1a-11-satisfactory-globes.xml"/></exercise>
+        <exercise xml:id="ex-1a-12"><stack label="ex1a-12" source="stack/ex1a-12-points-percentage.xml"/></exercise>
+        <exercise xml:id="ex-1a-13"><stack label="ex1a-13" source="stack/ex1a-13-year-level-percentage.xml"/></exercise>
+        <exercise xml:id="ex-1a-14"><stack label="ex1a-14" source="stack/ex1a-14-cm-as-percentage-of-m.xml"/></exercise>
+        <exercise xml:id="ex-1a-15"><stack label="ex1a-15" source="stack/ex1a-15-population-under-16.xml"/></exercise>
+        <exercise xml:id="ex-1a-16"><stack label="ex1a-16" source="stack/ex1a-16-profit-as-percentage-of-cost.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-1a-testing">
+        <title>Testing understanding</title>
+        <exercise xml:id="ex-1a-17"><stack label="ex1a-17" source="stack/ex1a-17-percent-more-than.xml"/></exercise>
+        <exercise xml:id="ex-1a-18"><stack label="ex1a-18" source="stack/ex1a-18-percent-less-than.xml"/></exercise>
+        <exercise xml:id="ex-1a-19"><stack label="ex1a-19" source="stack/ex1a-19-reverse-percentage.xml"/></exercise>
+      </exercisegroup>
+    </exercises>
+  </section>
+
+  <!-- ==================================================== 1B ============ -->
+  <section xml:id="sec-percentage-increase-decrease">
+    <title>Percentage increase and decrease</title>
+
+    <subsection xml:id="subsec-increase-decrease">
+      <title>Increasing and decreasing a quantity by a percentage</title>
+
+    <p>
+      When increasing or decreasing a quantity by a given percentage, the
+      percentage increase or decrease is always calculated as a percentage of the
+      <em>original</em> quantity.
+    </p>
+
+    <example xml:id="eg-08-increase-new-value">
+      <title>Calculating the new price following a percentage increase</title>
+      <statement>
+        <p>Sally's daily wage of <m>\$175</m> is increased by <m>15\%</m>. Calculate her new daily wage.</p>
+      </statement>
+      <solution>
+        <p><em>Method 1.</em></p>
+        <ol>
+          <li><p>First find <m>15\%</m> of <m>\$175</m> by rewriting <m>15\%</m> as a fraction out of 100 and changing <em>of</em> to <em>multiply</em>.</p></li>
+          <li><p>Perform the calculation.</p></li>
+          <li><p>As <m>\$175</m> is to be increased by <m>15\%</m>, add <m>\$26.25</m> to the original amount of <m>\$175</m>.</p></li>
+        </ol>
+        <md>
+          <mrow>15\% \text{ of } 175 \amp= \frac{15}{100} \times 175 = 26.25</mrow>
+          <mrow>175 + 26.25 \amp= 201.25</mrow>
+        </md>
+        <p><em>Method 2.</em> An increase of <m>15\%</m> means that the new amount will be the original amount (in other words, <m>100\%</m>) plus an extra <m>15\%</m>. Find <m>115\%</m> of 175.</p>
+        <me>\frac{115}{100} \times 175 = 201.25</me>
+        <p>Sally's new daily wage is <m>\$201.25</m>.</p>
+      </solution>
+    </example>
+
+    <exercise xml:id="nt-08">
+      <title>Now try this 8</title>
+      <introduction>
+        <p>Calculating the new price following a percentage increase (<xref ref="eg-08-increase-new-value"/>).</p>
+      </introduction>
+      <stack label="nt08-percentage-increase-newvalue" source="stack/nt08-percentage-increase-newvalue.xml"/>
+    </exercise>
+
+    <example xml:id="eg-09-decrease-new-value">
+      <title>Calculating the new amount following a percentage decrease</title>
+      <statement>
+        <p>A primary school's fun run distance of <m>2.75</m> km is decreased by <m>20\%</m> for students in Years 2 to 4. Find the new distance.</p>
+      </statement>
+      <solution>
+        <p><em>Method 1.</em></p>
+        <ol>
+          <li><p>First find <m>20\%</m> of <m>2.75</m> by writing <m>20\%</m> as a fraction out of 100 and changing <em>of</em> to <em>multiply</em>.</p></li>
+          <li><p>Evaluate and write your answer.</p></li>
+          <li><p>As <m>2.75</m> km is to be decreased by <m>20\%</m>, subtract <m>0.55</m> km from the original <m>2.75</m> km.</p></li>
+        </ol>
+        <md>
+          <mrow>20\% \text{ of } 2.75 \amp= \frac{20}{100} \times 2.75 = 0.55</mrow>
+          <mrow>2.75 - 0.55 \amp= 2.2</mrow>
+        </md>
+        <p><em>Method 2.</em> A decrease of <m>20\%</m> means that the new amount will be the original amount (<m>100\%</m>) minus <m>20\%</m>. Find <m>80\%</m> of <m>2.75</m>.</p>
+        <me>\frac{80}{100} \times 2.75 = 2.2</me>
+        <p>The new distance is <m>2.2</m> km.</p>
+      </solution>
+    </example>
+
+    <exercise xml:id="nt-09">
+      <title>Now try this 9</title>
+      <introduction>
+        <p>Calculating the new amount following a percentage decrease (<xref ref="eg-09-decrease-new-value"/>).</p>
+      </introduction>
+      <stack label="nt09-percentage-decrease-newvalue" source="stack/nt09-percentage-decrease-newvalue.xml"/>
+    </exercise>
+
+    <example xml:id="eg-10-discount">
+      <title>Calculating a new price with a percentage discount</title>
+      <statement>
+        <p>If a shop offers a discount of <m>15\%</m> on items in a sale, what would be the sale price of a pair of jeans originally priced at <m>\$95</m>?</p>
+      </statement>
+      <solution>
+        <p><em>Method 1.</em> Find <m>15\%</m> of 95. As the jeans are discounted by <m>15\%</m>, this is a decrease, so subtract the discount from the original price.</p>
+        <md>
+          <mrow>15\% \text{ of } 95 \amp= \frac{15}{100} \times 95 = 14.25</mrow>
+          <mrow>95 - 14.25 \amp= 80.75</mrow>
+        </md>
+        <p><em>Method 2.</em> A discount of <m>15\%</m> means that the new amount is <m>85\%</m> of 95.</p>
+        <me>\frac{85}{100} \times 95 = 80.75</me>
+        <p>The sale price would be <m>\$80.75</m>.</p>
+      </solution>
+    </example>
+
+    <exercise xml:id="nt-10">
+      <title>Now try this 10</title>
+      <introduction>
+        <p>Calculating a new price with a percentage discount (<xref ref="eg-10-discount"/>).</p>
+      </introduction>
+      <stack label="nt10-discount-sale-price" source="stack/nt10-discount-sale-price.xml"/>
+    </exercise>
+    </subsection>
+
+    <subsection xml:id="subsec-percentage-change">
+      <title>Finding a percentage change</title>
+
+      <p>
+        If we are given the original price and the new price of an item, we can
+        find the percentage change. To find the percentage change, we compare the
+        change (increase or decrease) with the original number.
+      </p>
+
+      <assemblage xml:id="asm-percentage-change">
+        <title>Percentage change</title>
+        <p>
+          <me>\text{Percentage change} = \frac{\text{change}}{\text{original}} \times 100</me>
+          Thus:
+          <md>
+            <mrow>\text{Percentage discount} \amp= \frac{\text{discount}}{\text{original}} \times 100</mrow>
+            <mrow>\text{Percentage increase} \amp= \frac{\text{increase}}{\text{original}} \times 100</mrow>
+          </md>
+        </p>
+      </assemblage>
+
+      <example xml:id="eg-11-percentage-increase">
+        <title>Calculating a percentage increase</title>
+        <statement>
+          <p>
+            A university increased its total size at the beginning of an academic
+            year by 3000 students. If the previous number of students was
+            <m>35\,000</m>, by what percentage, to two decimal places, did the
+            student population increase?
+          </p>
+        </statement>
+        <solution>
+          <ol>
+            <li><p>To find the percentage increase, use the formula and substitute increase as 3000 and original as <m>35\,000</m>.</p></li>
+            <li><p>Evaluate.</p></li>
+            <li><p>Write your answer to two decimal places.</p></li>
+          </ol>
+          <md>
+            <mrow>\text{Percentage increase} \amp= \frac{\text{increase}}{\text{original}} \times 100</mrow>
+            <mrow>\amp= \frac{3000}{35\,000} \times 100 = 8.5714\ldots</mrow>
+          </md>
+          <p>Student population increased by <m>8.57\%</m>.</p>
+        </solution>
+      </example>
+
+      <exercise xml:id="nt-11">
+        <title>Now try this 11</title>
+        <introduction>
+          <p>Calculating a percentage increase (<xref ref="eg-11-percentage-increase"/>).</p>
+        </introduction>
+        <stack label="nt11-percentage-increase-calc" source="stack/nt11-percentage-increase-calc.xml"/>
+      </exercise>
+
+      <example xml:id="eg-12-percentage-discount">
+        <title>Calculating the percentage discount</title>
+        <statement>
+          <p>Calculate the percentage discount obtained when a calculator with a normal price of <m>\$38</m> is sold for <m>\$32</m>, to the nearest whole per cent.</p>
+        </statement>
+        <solution>
+          <ol>
+            <li><p>Find the amount of discount given by subtracting the new price, <m>\$32</m>, from the original price, <m>\$38</m>.</p></li>
+            <li><p>To find the percentage discount, use the formula, substituting discount as 6 and original as 38, and evaluate.</p></li>
+            <li><p>Write your answer to the nearest whole per cent.</p></li>
+          </ol>
+          <md>
+            <mrow>\text{Discount} \amp= \$38 - \$32 = \$6</mrow>
+            <mrow>\text{Percentage discount} \amp= \frac{6}{38} \times 100 = 15.7895\ldots</mrow>
+          </md>
+          <p>The percentage discount is <m>16\%</m>.</p>
+        </solution>
+      </example>
+
+      <exercise xml:id="nt-12">
+        <title>Now try this 12</title>
+        <introduction>
+          <p>Calculating the percentage discount (<xref ref="eg-12-percentage-discount"/>).</p>
+        </introduction>
+        <stack label="nt12-percentage-discount-calc" source="stack/nt12-percentage-discount-calc.xml"/>
+      </exercise>
+    </subsection>
+
+    <conclusion>
+    <assemblage xml:id="asm-summary-1b">
+      <title>Section summary</title>
+      <p>
+        <ul>
+          <li><p>When increasing or decreasing a quantity by a certain percentage, calculate the percentage of the original quantity.</p></li>
+          <li><p>The formula for <m>\%</m> change is: <m>\text{Percentage change} = \dfrac{\text{change}}{\text{original}} \times 100</m>.</p></li>
+        </ul>
+      </p>
+    </assemblage>
+    </conclusion>
+
+    <exercises xml:id="exercises-1b">
+      <title>Exercise 1B</title>
+
+      <exercisegroup xml:id="eg-1b-building">
+        <title>Building understanding</title>
+        <exercise xml:id="ex-1b-01"><stack label="ex1b-01" source="stack/ex1b-01-watch-discount.xml"/></exercise>
+        <exercise xml:id="ex-1b-02"><stack label="ex1b-02" source="stack/ex1b-02-hourly-rate-increase.xml"/></exercise>
+        <exercise xml:id="ex-1b-03"><stack label="ex1b-03" source="stack/ex1b-03-book-decrease.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-1b-developing">
+        <title>Developing understanding</title>
+        <exercise xml:id="ex-1b-04"><stack label="ex1b-04" source="stack/ex1b-04-jewellery-discount.xml"/></exercise>
+        <exercise xml:id="ex-1b-05"><stack label="ex1b-05" source="stack/ex1b-05-saving-and-sale-price.xml"/></exercise>
+        <exercise xml:id="ex-1b-06"><stack label="ex1b-06" source="stack/ex1b-06-employee-discount.xml"/></exercise>
+        <exercise xml:id="ex-1b-07"><stack label="ex1b-07" source="stack/ex1b-07-cash-discount-multiple-items.xml"/></exercise>
+        <exercise xml:id="ex-1b-08"><stack label="ex1b-08" source="stack/ex1b-08-production-increase.xml"/></exercise>
+        <exercise xml:id="ex-1b-09"><stack label="ex1b-09" source="stack/ex1b-09-depreciation.xml"/></exercise>
+        <exercise xml:id="ex-1b-10"><stack label="ex1b-10" source="stack/ex1b-10-tyre-life.xml"/></exercise>
+        <exercise xml:id="ex-1b-11"><stack label="ex1b-11" source="stack/ex1b-11-percentage-discount-table.xml"/></exercise>
+        <exercise xml:id="ex-1b-12"><stack label="ex1b-12" source="stack/ex1b-12-car-discount.xml"/></exercise>
+        <exercise xml:id="ex-1b-13"><stack label="ex1b-13" source="stack/ex1b-13-sports-discount-table.xml"/></exercise>
+        <exercise xml:id="ex-1b-14"><stack label="ex1b-14" source="stack/ex1b-14-find-percentage-increase.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-1b-testing">
+        <title>Testing understanding</title>
+        <exercise xml:id="ex-1b-15"><stack label="ex1b-15" source="stack/ex1b-15-compare-two-changes.xml"/></exercise>
+        <exercise xml:id="ex-1b-16"><stack label="ex1b-16" source="stack/ex1b-16-percentage-taller.xml"/></exercise>
+      </exercisegroup>
+    </exercises>
+  </section>
+
+  <!-- ==================================================== 1C ============ -->
+  <section xml:id="sec-gst">
+    <title>Goods and Services Tax (GST)</title>
+
+    <objectives>
+      <ul>
+        <li><p>To be able to calculate GST.</p></li>
+        <li><p>To be able to find the cost of items that include GST.</p></li>
+        <li><p>To be able to find the cost of items prior to GST being added.</p></li>
+      </ul>
+    </objectives>
+
+    <p>
+      The goods and services tax (GST) is a tax of <m>10\%</m> that is added to
+      the price of most goods and services in Australia. GST is an example of
+      percentage increase.
+    </p>
+
+    <p>
+      To find the GST payable, you find <m>10\%</m> of the original amount. Since
+      <m>10\% = \frac{10}{100} = \frac{1}{10}</m>, finding <m>10\%</m> of the
+      original amount is the same as dividing the original amount by 10. Thus
+      <me>\text{Amount of GST} = \frac{\text{cost without GST}}{10}</me>
+    </p>
+
+    <figure xml:id="fig-gst-tenths">
+      <caption>
+        <term>Why GST has two rules.</term> The upper bar is the pre-GST price cut
+        into ten tenths; the lower bar is those same ten tenths plus one more —
+        the GST. The orange block is one <em>tenth</em> of the upper bar but one
+        <em>eleventh</em> of the lower one. That is the entire reason you divide
+        by 10 when the price excludes GST and by 11 when it includes it.
+      </caption>
+      <interactive xml:id="interactive-gst-tenths" platform="jsxgraph"
+                   width="90%" aspect="3:2"
+                   source="figures/gst-tenths-model.js">
+        <slate xml:id="jsx-gst-tenths-model" surface="jsxboard" aspect="3:2"/>
+      </interactive>
+    </figure>
+
+    <example xml:id="eg-13-gst-from-cost-without">
+      <title>Calculating the amount of GST when the cost without GST is known</title>
+      <statement>
+        <p>If the cost of electricity in one quarter is <m>\$288.50</m>, how much GST will be added?</p>
+      </statement>
+      <solution>
+        <ol>
+          <li><p>Use the rule for finding the amount of GST when cost without GST is known.</p></li>
+          <li><p>Substitute in <m>\$288.50</m> for cost without GST. Or, use a calculator to find <m>10\%</m> of <m>\$288.50</m>.</p></li>
+        </ol>
+        <me>\text{Amount of GST} = \frac{288.50}{10} = 28.85</me>
+        <p>GST is <m>\$28.85</m>.</p>
+      </solution>
+    </example>
+
+    <exercise xml:id="nt-13">
+      <title>Now try this 13</title>
+      <introduction>
+        <p>Calculating the amount of GST when the cost without GST is known (<xref ref="eg-13-gst-from-cost-without"/>).</p>
+      </introduction>
+      <stack label="nt13-gst-from-cost-without" source="stack/nt13-gst-from-cost-without.xml"/>
+    </exercise>
+
+    <example xml:id="eg-14-price-with-gst">
+      <title>Calculating the new price with GST</title>
+      <statement>
+        <p>The bill for the services that a plumber provides is <m>\$650</m>. GST needs to be added. What is the amount of the final bill with GST included?</p>
+      </statement>
+      <solution>
+        <p><em>Method 1.</em> GST is <m>10\%</m>. Find <m>10\%</m> of <m>\$650</m>, then add it to the original amount.</p>
+        <md>
+          <mrow>10\% \text{ of } 650 \amp= \frac{10}{100} \times 650 = 65</mrow>
+          <mrow>650 + 65 \amp= 715</mrow>
+        </md>
+        <p><em>Method 2.</em> An increase of <m>10\%</m> means the new amount is <m>110\%</m> of 650.</p>
+        <me>\frac{110}{100} \times 650 = 715</me>
+        <p>Amount of final bill with GST is <m>\$715</m>.</p>
+      </solution>
+    </example>
+
+    <exercise xml:id="nt-14">
+      <title>Now try this 14</title>
+      <introduction>
+        <p>Calculating the new price with GST (<xref ref="eg-14-price-with-gst"/>).</p>
+      </introduction>
+      <stack label="nt14-price-with-gst" source="stack/nt14-price-with-gst.xml"/>
+    </exercise>
+
+    <p>
+      Another way to evaluate cost prices with GST is to multiply the original
+      amount by <m>1.1</m>, as this is the same as multiplying by
+      <m>\frac{110}{100}</m> (finding <m>110\%</m>). Thus
+      <me>\textbf{cost with GST} = \text{cost without GST} \times 1.1</me>
+      We can then rearrange this equation to find the cost without GST:
+      <me>\textbf{cost without GST} = \frac{\text{cost with GST}}{1.1}</me>
+    </p>
+
+    <assemblage xml:id="asm-gst-summary-rules">
+      <title>Summary</title>
+      <p>
+        To find the cost with GST, multiply the original cost (cost without GST)
+        by <m>1.1</m>. To find the original cost (cost without GST), divide the
+        cost with GST by <m>1.1</m>.
+      </p>
+    </assemblage>
+
+    <example xml:id="eg-15-cost-without-gst">
+      <title>Calculating the original cost (cost without GST)</title>
+      <statement>
+        <p>An electric guitar costs <m>\$2299</m> including GST. What is the price without GST?</p>
+      </statement>
+      <solution>
+        <ol>
+          <li><p>To find the original cost, divide the cost with GST by <m>1.1</m>.</p></li>
+        </ol>
+        <me>2299 \div 1.1 = 2090</me>
+        <p>The price without GST is <m>\$2090</m>.</p>
+      </solution>
+    </example>
+
+    <exercise xml:id="nt-15">
+      <title>Now try this 15</title>
+      <introduction>
+        <p>Calculating the original cost (cost without GST) (<xref ref="eg-15-cost-without-gst"/>).</p>
+      </introduction>
+      <stack label="nt15-cost-without-gst" source="stack/nt15-cost-without-gst.xml"/>
+    </exercise>
+
+    <p>
+      We have seen that we can calculate the amount of GST from the original cost.
+      We can also find the amount of GST when we know the final cost (cost with
+      GST). Remember that the original cost plus <m>10\%</m> of the original cost
+      is the cost with GST, so <m>110\%</m> of the cost without GST is the cost
+      with GST. This can be written as
+      <md>
+        <mrow>\frac{110}{100} \times \text{cost without GST} \amp= \text{cost with GST}</mrow>
+        <mrow>\frac{11}{10} \times \text{cost without GST} \amp= \text{cost with GST}</mrow>
+      </md>
+      Dividing both sides by 11 gives
+      <me>\frac{\text{cost without GST}}{10} = \frac{\text{cost with GST}}{11}</me>
+      But the left-hand side is the amount of GST, so
+      <me>\text{Amount of GST} = \frac{\text{cost with GST}}{11}</me>
+    </p>
+
+    <assemblage xml:id="asm-gst-two-rules">
+      <title>The two GST rules</title>
+      <p>
+        <me>\text{Amount of GST} = \frac{\textbf{cost without GST}}{10}
+            \qquad\text{and}\qquad
+            \text{Amount of GST} = \frac{\textbf{cost with GST}}{11}</me>
+      </p>
+    </assemblage>
+
+    <example xml:id="eg-16-gst-from-cost-with">
+      <title>Calculating the amount of GST when the cost with GST is known</title>
+      <statement>
+        <p>A desktop computer sells for <m>\$935</m>, including GST. What is the amount of GST that has been added?</p>
+      </statement>
+      <solution>
+        <ol>
+          <li><p>Use the rule for finding the amount of GST when cost with GST is known.</p></li>
+          <li><p>Substitute in <m>\$935</m> for cost with GST.</p></li>
+        </ol>
+        <me>\text{Amount of GST} = \frac{935}{11} = 85</me>
+        <p>GST is <m>\$85</m>.</p>
+      </solution>
+    </example>
+
+    <exercise xml:id="nt-16">
+      <title>Now try this 16</title>
+      <introduction>
+        <p>Calculating the amount of GST when the cost with GST is known (<xref ref="eg-16-gst-from-cost-with"/>).</p>
+      </introduction>
+      <stack label="nt16-gst-from-cost-with" source="stack/nt16-gst-from-cost-with.xml"/>
+    </exercise>
+
+    <assemblage xml:id="asm-summary-1c">
+      <title>Section summary</title>
+      <p>
+        <ul>
+          <li><p>GST stands for goods and services tax and is a tax of <m>10\%</m>.</p></li>
+          <li><p>To find the amount of GST when the cost without GST is known, divide by 10.</p></li>
+          <li><p>To find the amount of GST when the cost with GST is known, divide by 11.</p></li>
+          <li><p>To calculate the cost with GST, multiply the original cost by <m>1.1</m>.</p></li>
+          <li><p>To calculate the original cost, divide the cost with GST by <m>1.1</m>.</p></li>
+        </ul>
+      </p>
+    </assemblage>
+
+    <exercises xml:id="exercises-1c">
+      <title>Exercise 1C</title>
+
+      <exercisegroup xml:id="eg-1c-building">
+        <title>Building understanding</title>
+        <exercise xml:id="ex-1c-01"><stack label="ex1c-01" source="stack/ex1c-01-find-ten-percent.xml"/></exercise>
+        <exercise xml:id="ex-1c-02"><stack label="ex1c-02" source="stack/ex1c-02-gst-payable.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-1c-developing">
+        <title>Developing understanding</title>
+        <exercise xml:id="ex-1c-03"><stack label="ex1c-03" source="stack/ex1c-03-price-after-gst.xml"/></exercise>
+        <exercise xml:id="ex-1c-04"><stack label="ex1c-04" source="stack/ex1c-04-computer-without-gst.xml"/></exercise>
+        <exercise xml:id="ex-1c-05"><stack label="ex1c-05" source="stack/ex1c-05-car-gst-included.xml"/></exercise>
+        <exercise xml:id="ex-1c-06"><stack label="ex1c-06" source="stack/ex1c-06-gas-bill-before-and-gst.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-1c-testing">
+        <title>Testing understanding</title>
+        <exercise xml:id="ex-1c-07"><stack label="ex1c-07" source="stack/ex1c-07-car-gst-and-pregst.xml"/></exercise>
+        <exercise xml:id="ex-1c-08"><stack label="ex1c-08" source="stack/ex1c-08-camera-gst.xml"/></exercise>
+        <exercise xml:id="ex-1c-09"><stack label="ex1c-09" source="stack/ex1c-09-compare-gst-inclusive-exclusive.xml"/></exercise>
+      </exercisegroup>
+    </exercises>
+  </section>
+
+  <!-- ==================================================== 1D ============ -->
+  <section xml:id="sec-ratio-proportion">
+    <title>Ratio and proportion</title>
+
+    <subsection xml:id="subsec-expressing-ratios">
+      <title>Expressing quantities as a ratio</title>
+
+    <p>
+      Ratios are used to numerically compare the values of two or more quantities.
+      A <term>ratio</term> can be written as <m>a : b</m> (read as <q><m>a</m> to
+      <m>b</m></q>). It can also be written as a fraction <m>\dfrac{a}{b}</m>. The
+      order of the numbers in a ratio is important: <m>a : b</m> is <em>not</em>
+      the same as <m>b : a</m>.
+    </p>
+
+    <example xml:id="eg-17-quantities-as-ratio">
+      <title>Expressing quantities as a ratio</title>
+      <statement>
+        <p>In a Year 10 class of 26 students, there are 14 girls and 12 boys. Express the number of girls to boys as a ratio.</p>
+      </statement>
+      <solution>
+        <p>
+          As there are 14 girls and 12 boys, the ratio of girls to boys is
+          <m>14 : 12</m>. This could also be written as a fraction
+          <m>\dfrac{14}{12}</m>.
+        </p>
+      </solution>
+    </example>
+
+    <example xml:id="eg-18-more-than-two-ratio">
+      <title>Expressing more than two quantities as a ratio</title>
+      <statement>
+        <p>
+          A survey of the same group of 26 students showed that 10 students walked
+          to school, 11 came by public transport and 5 were driven by their
+          parents. Express as a ratio the number of students who walked to school,
+          to the number who came by public transport, to the number who were driven
+          to school.
+        </p>
+      </statement>
+      <solution>
+        <p>
+          The order of the numbers in a ratio is important. 10 students walked, 11
+          used public transport and 5 were driven, so the ratio is
+          <m>10 : 11 : 5</m>.
+        </p>
+      </solution>
+    </example>
+
+    <exercise xml:id="nt-18">
+      <title>Now try this 18</title>
+      <introduction>
+        <p>
+          Expressing more than two quantities as a ratio
+          (<xref ref="eg-18-more-than-two-ratio"/>). Note that the print edition
+          has no <q>Now try this 17</q>: <xref ref="eg-17-quantities-as-ratio"/>
+          is presented without a follow-up task, and that gap is preserved here.
+        </p>
+      </introduction>
+      <stack label="nt18-ratio-three-quantities" source="stack/nt18-ratio-three-quantities.xml"/>
+    </exercise>
+    </subsection>
+
+    <subsection xml:id="subsec-simplest-form">
+      <title>Expressing ratios in their simplest form</title>
+
+      <p>
+        Ratios can be simplified by dividing through by a common factor or by
+        multiplying each term as required.
+      </p>
+
+      <example xml:id="eg-19-simplifying-ratios">
+        <title>Simplifying ratios</title>
+        <statement>
+          <p>
+            Express each of the following in simplest form:
+            <ol marker="a">
+              <li><p><m>15 : 20</m></p></li>
+              <li><p><m>0.4 : 1.7</m></p></li>
+              <li><p><m>\dfrac{3}{4} : \dfrac{5}{3}</m></p></li>
+            </ol>
+          </p>
+        </statement>
+        <solution>
+          <p><term>a</term> Divide both 15 and 20 by 5.</p>
+          <me>15 : 20 = \frac{15}{5} : \frac{20}{5} = 3 : 4</me>
+          <p><term>b</term> Multiply both <m>0.4</m> and <m>1.7</m> by 10 to give whole numbers.</p>
+          <me>0.4 : 1.7 = 0.4 \times 10 : 1.7 \times 10 = 4 : 17</me>
+          <p><term>c</term> Multiply both fractions by the lowest common multiple of 3 and 4, which is 12, to eliminate fractions.</p>
+          <me>\frac{3}{4} : \frac{5}{3} = \frac{3}{4} \times 12 : \frac{5}{3} \times 12 = 9 : 20</me>
+        </solution>
+      </example>
+
+      <p>
+        In each of the above examples, the ratios are equivalent and the
+        information is unchanged. For example, <m>12 : 8</m> is equivalent to
+        <m>24 : 16</m> (multiply both 12 and 8 by 2), and <m>12 : 8</m> is also
+        equivalent to <m>3 : 2</m> (divide both 12 and 8 by 4).
+      </p>
+
+      <exercise xml:id="nt-19">
+        <title>Now try this 19</title>
+        <introduction>
+          <p>Simplifying ratios (<xref ref="eg-19-simplifying-ratios"/>).</p>
+        </introduction>
+        <stack label="nt19-simplify-ratio" source="stack/nt19-simplify-ratio.xml"/>
+      </exercise>
+
+      <example xml:id="eg-20-ratio-different-units">
+        <title>Simplifying ratios with different units</title>
+        <statement>
+          <p>Express 15 cm to 3 m as a ratio in its simplest form.</p>
+        </statement>
+        <solution>
+          <ol>
+            <li><p>Write down the ratio.</p></li>
+            <li><p>Convert 3 m to cm by multiplying 3 m by 100, so that both parts of the ratio will be in the same units.</p></li>
+            <li><p>Simplify the ratio by dividing both 15 and 300 by 15.</p></li>
+          </ol>
+          <md>
+            <mrow>15 \text{ cm} : 3 \text{ m} \amp= 15 \text{ cm} : 300 \text{ cm}</mrow>
+            <mrow>\amp= \frac{15}{15} : \frac{300}{15} = 1 : 20</mrow>
+          </md>
+        </solution>
+      </example>
+
+      <exercise xml:id="nt-20">
+        <title>Now try this 20</title>
+        <introduction>
+          <p>Simplifying ratios with different units (<xref ref="eg-20-ratio-different-units"/>).</p>
+        </introduction>
+        <stack label="nt20-ratio-different-units" source="stack/nt20-ratio-different-units.xml"/>
+      </exercise>
+
+      <example xml:id="eg-21-missing-value">
+        <title>Finding missing values in a ratio</title>
+        <statement>
+          <p>Find the missing value for the equivalent ratios <m>3 : 7 = \boxed{\phantom{xx}} : 28</m>.</p>
+        </statement>
+        <solution>
+          <ol>
+            <li><p>Let the unknown value be <m>x</m> and write the ratios as fractions.</p></li>
+            <li><p>Solve for <m>x</m> by multiplying both sides of the equation by 28.</p></li>
+          </ol>
+          <md>
+            <mrow>3 : 7 \amp= x : 28</mrow>
+            <mrow>\frac{3}{7} \amp= \frac{x}{28}</mrow>
+            <mrow>\frac{3}{7} \times 28 \amp= \frac{x}{28} \times 28</mrow>
+            <mrow>x \amp= 12</mrow>
+          </md>
+          <p>So <m>3 : 7 = 12 : 28</m>.</p>
+        </solution>
+      </example>
+
+      <exercise xml:id="nt-21">
+        <title>Now try this 21</title>
+        <introduction>
+          <p>Finding missing values in a ratio (<xref ref="eg-21-missing-value"/>).</p>
+        </introduction>
+        <stack label="nt21-missing-value-ratio" source="stack/nt21-missing-value-ratio.xml"/>
+      </exercise>
+    </subsection>
+
+    <conclusion>
+    <assemblage xml:id="asm-summary-1d">
+      <title>Section summary</title>
+      <p>
+        <ul>
+          <li><p>When ratios are written in terms of the smallest possible whole numbers, they are expressed in their simplest form. (The highest common factor of the two numbers is 1.)</p></li>
+          <li><p>The order of the numbers in a ratio is important. <m>3 : 5</m> is not the same as <m>5 : 3</m>.</p></li>
+          <li><p>Both parts of a ratio must be expressed in the same unit of measurement.</p></li>
+        </ul>
+      </p>
+    </assemblage>
+    </conclusion>
+
+    <exercises xml:id="exercises-1d">
+      <title>Exercise 1D</title>
+
+      <exercisegroup xml:id="eg-1d-building">
+        <title>Building understanding</title>
+        <exercise xml:id="ex-1d-01"><stack label="ex1d-01" source="stack/ex1d-01-rolls-ratios.xml"/></exercise>
+        <exercise xml:id="ex-1d-02"><stack label="ex1d-02" source="stack/ex1d-02-simplify-ratio-basic.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-1d-developing">
+        <title>Developing understanding</title>
+        <exercise xml:id="ex-1d-03"><stack label="ex1d-03" source="stack/ex1d-03-part-time-job-ratio.xml"/></exercise>
+        <exercise xml:id="ex-1d-04"><stack label="ex1d-04" source="stack/ex1d-04-life-expectancy-ratio.xml"/></exercise>
+        <exercise xml:id="ex-1d-05"><stack label="ex1d-05" source="stack/ex1d-05-simplify-including-decimals-fractions.xml"/></exercise>
+        <exercise xml:id="ex-1d-06"><stack label="ex1d-06" source="stack/ex1d-06-ratio-same-units.xml"/></exercise>
+        <exercise xml:id="ex-1d-07"><stack label="ex1d-07" source="stack/ex1d-07-missing-value-equivalent-ratios.xml"/></exercise>
+        <exercise xml:id="ex-1d-08"><stack label="ex1d-08" source="stack/ex1d-08-true-false-ratio-statements.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-1d-testing">
+        <title>Testing understanding</title>
+        <exercise xml:id="ex-1d-09"><stack label="ex1d-09" source="stack/ex1d-09-anzac-recipe.xml"/></exercise>
+      </exercisegroup>
+    </exercises>
+  </section>
+
+  <!-- ==================================================== 1E ============ -->
+  <section xml:id="sec-dividing-in-ratios">
+    <title>Dividing quantities in given ratios</title>
+
+    <p>
+      If a quantity is divided in the ratio <m>5 : 3</m>, there are
+      <m>5 + 3 = 8</m> parts in total. After division, one allocation has 5 parts
+      and the other 3. That is, if you divide <m>\$8</m> between two people in the
+      ratio <m>5 : 3</m>, one person gets <m>\$5</m> and the other <m>\$3</m>.
+    </p>
+
+    <figure xml:id="fig-ratio-divider">
+      <caption>
+        <term>Dividing a quantity in a given ratio.</term> The sliders set the
+        ratio <m>a : b : c</m> and the total. The bar is cut into
+        <m>a + b + c</m> equal parts and then grouped into the three shares. Every
+        part is the same size — which is why you find one part first, then
+        multiply by each term of the ratio. Set <m>c = 0</m> for a two-term ratio.
+      </caption>
+      <interactive xml:id="interactive-ratio-divider" platform="jsxgraph"
+                   width="90%" aspect="3:2"
+                   source="figures/ratio-divider.js">
+        <slate xml:id="jsx-ratio-divider" surface="jsxboard" aspect="3:2"/>
+      </interactive>
+    </figure>
+
+    <example xml:id="eg-22-dividing-in-ratios">
+      <title>Dividing quantities in given ratios</title>
+      <statement>
+        <p>
+          Calculate the number of students in each class if 60 students are divided
+          into classes in the following ratios:
+          <ol marker="a">
+            <li><p><m>1 : 3</m></p></li>
+            <li><p><m>1 : 5</m></p></li>
+            <li><p><m>1 : 2 : 7</m></p></li>
+          </ol>
+        </p>
+      </statement>
+      <solution>
+        <p>
+          <term>a</term> Add up the total number of parts: a <m>1 : 3</m> ratio
+          means there is 1 part for every 3 parts, so the total number of parts is
+          <m>1 + 3 = 4</m>. Divide the number of students (60) by the number of
+          parts (4) to give the number of students in one group.
+        </p>
+        <md>
+          <mrow>60 \div 4 \amp= 15</mrow>
+          <mrow>1 \times 15 = 15 \amp\quad\text{and}\quad 3 \times 15 = 45</mrow>
+        </md>
+        <p>Check: <m>15 + 45 = 60</m>. The two groups will have 15 and 45 students.</p>
+
+        <p><term>b</term> The total number of parts is <m>1 + 5 = 6</m>.</p>
+        <md>
+          <mrow>60 \div 6 \amp= 10</mrow>
+          <mrow>1 \times 10 = 10 \amp\quad\text{and}\quad 5 \times 10 = 50</mrow>
+        </md>
+        <p>Check: <m>10 + 50 = 60</m>. The two groups will have 10 and 50 students.</p>
+
+        <p><term>c</term> The total number of parts is <m>1 + 2 + 7 = 10</m>.</p>
+        <md>
+          <mrow>60 \div 10 \amp= 6</mrow>
+          <mrow>1 \times 6 = 6, \quad 2 \times 6 \amp= 12, \quad 7 \times 6 = 42</mrow>
+        </md>
+        <p>Check: <m>6 + 12 + 42 = 60</m>. The three groups will have 6, 12 and 42 students.</p>
+      </solution>
+    </example>
+
+    <exercise xml:id="nt-22">
+      <title>Now try this 22</title>
+      <introduction>
+        <p>Dividing quantities in given ratios (<xref ref="eg-22-dividing-in-ratios"/>).</p>
+      </introduction>
+      <stack label="nt22-divide-in-ratio" source="stack/nt22-divide-in-ratio.xml"/>
+    </exercise>
+
+    <assemblage xml:id="asm-summary-1e">
+      <title>Section summary</title>
+      <p>
+        To divide a quantity in a given ratio <m>a : b</m>, divide the quantity by
+        the sum of <m>a</m> and <m>b</m>. This gives the allocation of one part.
+        Multiply this one-part value by <m>a</m> and then by <m>b</m> to give the
+        required allocations.
+      </p>
+    </assemblage>
+
+    <exercises xml:id="exercises-1e">
+      <title>Exercise 1E</title>
+
+      <exercisegroup xml:id="eg-1e-building">
+        <title>Building understanding</title>
+        <exercise xml:id="ex-1e-01"><stack label="ex1e-01" source="stack/ex1e-01-divide-96.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-1e-developing">
+        <title>Developing understanding</title>
+        <exercise xml:id="ex-1e-02"><stack label="ex1e-02" source="stack/ex1e-02-rope-lengths.xml"/></exercise>
+        <exercise xml:id="ex-1e-03"><stack label="ex1e-03" source="stack/ex1e-03-share-money-three-ways.xml"/></exercise>
+        <exercise xml:id="ex-1e-04"><stack label="ex1e-04" source="stack/ex1e-04-fruit-basket.xml"/></exercise>
+        <exercise xml:id="ex-1e-05"><stack label="ex1e-05" source="stack/ex1e-05-cordial-mix.xml"/></exercise>
+        <exercise xml:id="ex-1e-06"><stack label="ex1e-06" source="stack/ex1e-06-map-scale.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-1e-testing">
+        <title>Testing understanding</title>
+        <exercise xml:id="ex-1e-07"><stack label="ex1e-07" source="stack/ex1e-07-lottery-winnings.xml"/></exercise>
+      </exercisegroup>
+    </exercises>
+  </section>
+
+  <!-- ==================================================== 1F ============ -->
+  <section xml:id="sec-unitary-method">
+    <title>Unitary method</title>
+
+    <p>
+      Ratios can be used to calculate unit prices, i.e. the price of one item.
+      This method is known as the <term>unitary method</term> and can be used to
+      solve a range of ratio problems.
+    </p>
+
+    <figure xml:id="fig-unitary-line">
+      <caption>
+        <term>The unitary method on a double number line.</term> The upper line
+        counts items and the lower line counts dollars. The <q>one item</q> mark
+        is the hinge: you divide down to one, then multiply back up to whatever
+        number you need. Drag the red marker to choose a quantity, and use the
+        sliders to change the known purchase.
+      </caption>
+      <interactive xml:id="interactive-unitary-line" platform="jsxgraph"
+                   width="90%" aspect="3:2"
+                   source="figures/unitary-double-number-line.js">
+        <slate xml:id="jsx-unitary-double-number-line" surface="jsxboard" aspect="3:2"/>
+      </interactive>
+    </figure>
+
+    <example xml:id="eg-23-unitary-method">
+      <title>Using the unitary method</title>
+      <statement>
+        <p>If 24 golf balls cost <m>\$86.40</m>, how much do 7 golf balls cost?</p>
+      </statement>
+      <solution>
+        <ol>
+          <li><p>Find the cost of one golf ball by dividing <m>\$86.40</m> (the total cost) by 24 (the number of golf balls).</p></li>
+          <li><p>Multiply the cost of one golf ball (<m>\$3.60</m>) by 7.</p></li>
+        </ol>
+        <md>
+          <mrow>\$86.40 \div 24 \amp= \$3.60</mrow>
+          <mrow>\$3.60 \times 7 \amp= \$25.20</mrow>
+        </md>
+        <p>7 golf balls cost <m>\$25.20</m>.</p>
+      </solution>
+    </example>
+
+    <exercise xml:id="nt-23">
+      <title>Now try this 23</title>
+      <introduction>
+        <p>Using the unitary method (<xref ref="eg-23-unitary-method"/>).</p>
+      </introduction>
+      <stack label="nt23-unitary-method" source="stack/nt23-unitary-method.xml"/>
+    </exercise>
+
+    <assemblage xml:id="asm-summary-1f">
+      <title>Section summary</title>
+      <p>
+        The unitary method first identifies the total number of parts involved,
+        then determines the allocation to one part by division and then finds the
+        allocation to a greater number of parts by multiplication.
+      </p>
+      <p>
+        For example: if 15 items cost <m>\$45</m>, then one item costs
+        <m>\$45 \div 15 = \$3</m>, and 3 items cost <m>\$9</m>.
+      </p>
+    </assemblage>
+
+    <exercises xml:id="exercises-1f">
+      <title>Exercise 1F</title>
+
+      <exercisegroup xml:id="eg-1f-building">
+        <title>Building understanding</title>
+        <exercise xml:id="ex-1f-01"><stack label="ex1f-01" source="stack/ex1f-01-mangos-and-oranges.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-1f-developing">
+        <title>Developing understanding</title>
+        <exercise xml:id="ex-1f-02"><stack label="ex1f-02" source="stack/ex1f-02-unitary-method-general.xml"/></exercise>
+        <exercise xml:id="ex-1f-03"><stack label="ex1f-03" source="stack/ex1f-03-paint-mixture.xml"/></exercise>
+        <exercise xml:id="ex-1f-04"><stack label="ex1f-04" source="stack/ex1f-04-train-distance.xml"/></exercise>
+        <exercise xml:id="ex-1f-05"><stack label="ex1f-05" source="stack/ex1f-05-icecream-better-buy.xml"/></exercise>
+        <exercise xml:id="ex-1f-06"><stack label="ex1f-06" source="stack/ex1f-06-milk-best-buy.xml"/></exercise>
+        <exercise xml:id="ex-1f-07"><stack label="ex1f-07" source="stack/ex1f-07-eggs-for-cakes.xml"/></exercise>
+        <exercise xml:id="ex-1f-08"><stack label="ex1f-08" source="stack/ex1f-08-petrol-consumption.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-1f-testing">
+        <title>Testing understanding</title>
+        <exercise xml:id="ex-1f-09"><stack label="ex1f-09" source="stack/ex1f-09-reverse-percentage-unitary.xml"/></exercise>
+        <exercise xml:id="ex-1f-10"><stack label="ex1f-10" source="stack/ex1f-10-currency-conversion.xml"/></exercise>
+      </exercisegroup>
+    </exercises>
+  </section>
+
+  <!-- ================================================= REVIEW =========== -->
+  <section xml:id="sec-ch1-review">
+    <title>Review of Chapter 1</title>
+
+    <subsection xml:id="subsec-key-ideas">
+      <title>Key ideas and chapter summary</title>
+
+      <p>
+        <dl>
+          <li>
+            <title>Percentages</title>
+            <p>
+              To convert a fraction or a decimal to a percentage, multiply by 100.
+              To convert a percentage to a decimal or a fraction, divide by 100.
+              <me>\text{Percentage change} = \frac{\text{change}}{\text{original quantity or price}} \times 100</me>
+            </p>
+          </li>
+          <li>
+            <title>GST</title>
+            <p>
+              GST stands for goods and services tax and is a tax of <m>10\%</m>.
+              To find the amount of GST when the cost without GST is known, divide
+              by 10. To find the amount of GST when the cost with GST is known,
+              divide by 11. To calculate the cost with GST, multiply the original
+              cost by <m>1.1</m>. To calculate the original cost, divide the cost
+              with GST by <m>1.1</m>.
+            </p>
+          </li>
+          <li>
+            <title>Ratios</title>
+            <p>
+              Order of figures in a ratio is important. <m>4 : 3</m> is not the
+              same as <m>3 : 4</m>. Ratios can be simplified, e.g.
+              <m>6 : 2 = 3 : 1</m>.
+            </p>
+          </li>
+          <li>
+            <title>Unitary method</title>
+            <p>
+              The unitary method first identifies the total number of parts
+              involved, then determines the allocation to one part by division and
+              then finds the allocation to a greater number of parts by
+              multiplication.
+            </p>
+          </li>
+        </dl>
+      </p>
+    </subsection>
+
+    <subsection xml:id="subsec-skills-checklist">
+      <title>Skills checklist</title>
+
+      <p>
+        Use this checklist to check your skills against the learning intentions of
+        each section. Each item names the section it comes from and gives a sample
+        question of the kind you should be able to answer.
+      </p>
+
+      <p>
+        <ol>
+          <li><p><em>(1A)</em> I can convert fractions to percentages. <em>e.g.</em> What is <m>\frac{3}{4}</m> as a percentage?</p></li>
+          <li><p><em>(1A)</em> I can convert decimals to percentages. <em>e.g.</em> What is <m>0.67</m> as a percentage?</p></li>
+          <li><p><em>(1A)</em> I can convert percentages to fractions. <em>e.g.</em> What is <m>40\%</m> as a fraction?</p></li>
+          <li><p><em>(1A)</em> I can convert percentages to decimals. <em>e.g.</em> What is <m>85\%</m> as a decimal?</p></li>
+          <li><p><em>(1A)</em> I can find a percentage of a quantity. <em>e.g.</em> What is <m>30\%</m> of <m>\$50</m>?</p></li>
+          <li><p><em>(1B)</em> I can increase or decrease a value by a percentage. <em>e.g.</em> Decrease <m>\$150</m> by <m>20\%</m>.</p></li>
+          <li><p><em>(1B)</em> I can find percentage increase or decrease. <em>e.g.</em> A kg of bananas rose in value from <m>\$4.50</m> to <m>\$7.00</m>. What was the <m>\%</m> increase?</p></li>
+          <li><p><em>(1C)</em> I can calculate GST. <em>e.g.</em> Find the amount of GST that will be added to the price of a new car costing <m>\$60\,000</m>.</p></li>
+          <li><p><em>(1C)</em> I can find the original cost when I know the final cost with GST added. <em>e.g.</em> The price of a dishwasher with GST added is <m>\$1098</m>. Find the original price.</p></li>
+          <li><p><em>(1C)</em> I can find the GST added to an item when the cost with GST is known. <em>e.g.</em> A laptop costs <m>\$1595</m> including GST. How much is the GST?</p></li>
+          <li><p><em>(1D)</em> I can express quantities as a ratio. <em>e.g.</em> In a class there are ten students who are 16 years old and twenty students who are 17 years old. Express the ratio of the number of 16-year-olds to 17-year-olds.</p></li>
+          <li><p><em>(1D)</em> I can express a ratio in simplest form. <em>e.g.</em> Express <m>64 : 96</m> in simplest form.</p></li>
+          <li><p><em>(1E)</em> I can divide a quantity in a given ratio. <em>e.g.</em> Divide 1024 in the ratio <m>1 : 3 : 12</m>.</p></li>
+          <li><p><em>(1F)</em> I can use the unitary method to solve problems. <em>e.g.</em> If 50 items cost <m>\$2500</m>, how much do 10 items cost?</p></li>
+        </ol>
+      </p>
+    </subsection>
+
+    <exercises xml:id="exercises-review-mc">
+      <title>Multiple-choice questions</title>
+      <exercise xml:id="ex-rev-mc-01"><stack label="rev-mc-01" source="stack/rev-mc-01-percentage-to-fraction.xml"/></exercise>
+      <exercise xml:id="ex-rev-mc-02"><stack label="rev-mc-02" source="stack/rev-mc-02-percentage-of-amount.xml"/></exercise>
+      <exercise xml:id="ex-rev-mc-03"><stack label="rev-mc-03" source="stack/rev-mc-03-mark-up.xml"/></exercise>
+      <exercise xml:id="ex-rev-mc-04"><stack label="rev-mc-04" source="stack/rev-mc-04-price-with-gst.xml"/></exercise>
+      <exercise xml:id="ex-rev-mc-05"><stack label="rev-mc-05" source="stack/rev-mc-05-part-to-whole-ratio.xml"/></exercise>
+      <exercise xml:id="ex-rev-mc-06"><stack label="rev-mc-06" source="stack/rev-mc-06-smallest-share.xml"/></exercise>
+      <exercise xml:id="ex-rev-mc-07"><stack label="rev-mc-07" source="stack/rev-mc-07-ratio-different-units.xml"/></exercise>
+    </exercises>
+
+    <exercises xml:id="exercises-review-sa">
+      <title>Short-answer questions</title>
+      <exercise xml:id="ex-rev-sa-01"><stack label="rev-sa-01" source="stack/rev-sa-01-percentage-to-decimal.xml"/></exercise>
+      <exercise xml:id="ex-rev-sa-02"><stack label="rev-sa-02" source="stack/rev-sa-02-percentage-to-fraction.xml"/></exercise>
+      <exercise xml:id="ex-rev-sa-03"><stack label="rev-sa-03" source="stack/rev-sa-03-evaluate-percentage.xml"/></exercise>
+      <exercise xml:id="ex-rev-sa-04"><stack label="rev-sa-04" source="stack/rev-sa-04-tv-discount.xml"/></exercise>
+      <exercise xml:id="ex-rev-sa-05"><stack label="rev-sa-05" source="stack/rev-sa-05-wage-increase.xml"/></exercise>
+      <exercise xml:id="ex-rev-sa-06"><stack label="rev-sa-06" source="stack/rev-sa-06-pay-rise-percentage.xml"/></exercise>
+      <exercise xml:id="ex-rev-sa-07"><stack label="rev-sa-07" source="stack/rev-sa-07-jacket-discount.xml"/></exercise>
+      <exercise xml:id="ex-rev-sa-08"><stack label="rev-sa-08" source="stack/rev-sa-08-gst-to-add.xml"/></exercise>
+      <exercise xml:id="ex-rev-sa-09"><stack label="rev-sa-09" source="stack/rev-sa-09-gst-inside-price.xml"/></exercise>
+      <exercise xml:id="ex-rev-sa-10"><stack label="rev-sa-10" source="stack/rev-sa-10-true-false-ratios.xml"/></exercise>
+      <exercise xml:id="ex-rev-sa-11"><stack label="rev-sa-11" source="stack/rev-sa-11-share-in-ratio.xml"/></exercise>
+      <exercise xml:id="ex-rev-sa-12"><stack label="rev-sa-12" source="stack/rev-sa-12-pizza-dough.xml"/></exercise>
+      <exercise xml:id="ex-rev-sa-13"><stack label="rev-sa-13" source="stack/rev-sa-13-map-scale-metres.xml"/></exercise>
+      <exercise xml:id="ex-rev-sa-14"><stack label="rev-sa-14" source="stack/rev-sa-14-mincemeat-cost.xml"/></exercise>
+      <exercise xml:id="ex-rev-sa-15"><stack label="rev-sa-15" source="stack/rev-sa-15-truck-fuel.xml"/></exercise>
+    </exercises>
+  </section>
+
+</chapter>

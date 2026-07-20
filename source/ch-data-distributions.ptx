@@ -1,0 +1,2375 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  Chapter 2 — Investigating and comparing data distributions
+  Converted from *General Mathematics VCE Units 1&2*, 2nd edition, pages 34–131.
+
+  STATUS: complete. All nine sections (2A–2I) and the chapter Review are
+  converted; the chapter ends at 2I in the print edition (there is no 2J–2L).
+
+  Conversion notes specific to this chapter:
+  * Unlike Chapter 1, this chapter is full of real charts, so requirement 3
+    genuinely applies. Every printed chart becomes an interactive JSXGraph
+    figure built on `figures/statplots.js`, a small library of the eight display
+    types the chapter uses (bar chart, histogram, dot plot, stem plot, boxplot,
+    parallel boxplots, back-to-back stem plot, normal curve). Thirty-odd figures
+    built from one tested library beats thirty hand-written ones.
+  * The print edition's "How to ... using the TI-Nspire / ClassPad" panels are
+    step-by-step calculator screenshots. They are kept as prose instructions,
+    since the interactive figures now carry the visual work those screenshots
+    were doing.
+-->
+
+<chapter xml:id="ch-data-distributions" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Investigating and comparing data distributions</title>
+
+  <introduction>
+    <p>
+      In this information age, we increasingly have to interpret data. This data
+      may be presented in charts, diagrams or graphs, or it may simply be lists
+      of words or numbers. There may be a lot of relevant information embodied in
+      the data, but the story it has to tell will not always be immediately
+      obvious. Various statistical procedures are available which will help us
+      extract the relevant information from data sets. In this chapter, we will
+      look at some of the techniques that help us to answer real-world questions
+      when the data are collected from a <term>single variable</term>.
+    </p>
+    <paragraphs>
+      <title>Chapter questions</title>
+      <ul>
+        <li><p>What are categorical and numerical data?</p></li>
+        <li><p>What is a bar chart and when is it used?</p></li>
+        <li><p>What is a histogram and when is it used?</p></li>
+        <li><p>What are dot and stem plots and when are they used?</p></li>
+        <li><p>What are the mean, median, range, interquartile range and standard deviation?</p></li>
+        <li><p>What is the five-number summary?</p></li>
+        <li><p>What is an outlier?</p></li>
+        <li><p>How do we construct and interpret boxplots?</p></li>
+        <li><p>How do we use stem plots and boxplots to compare two or more groups?</p></li>
+      </ul>
+    </paragraphs>
+  </introduction>
+
+  <!-- ==================================================== 2A ============ -->
+  <section xml:id="sec-classifying-categorical">
+    <title>Classifying and displaying categorical data</title>
+
+    <objectives>
+      <ul>
+        <li><p>To be able to classify data as categorical or numerical.</p></li>
+        <li><p>To be able to further classify categorical data as nominal or ordinal.</p></li>
+        <li><p>To be able to further classify numerical data as discrete or continuous.</p></li>
+        <li><p>To be able to construct frequency and percentage frequency tables for categorical data.</p></li>
+        <li><p>To be able to construct bar charts and percentage bar charts from frequency tables.</p></li>
+        <li><p>To be able to interpret and describe frequency tables and bar charts.</p></li>
+      </ul>
+    </objectives>
+
+    <subsection xml:id="subsec-types-of-data">
+      <title>Categorical and numerical data</title>
+
+      <p>
+        Consider the following situation. In completing a survey, students are
+        asked to indicate their gender by circling <q>F</q> for female or
+        <q>M</q> for male; to indicate their preferred coffee cup size as
+        <q>small</q>, <q>medium</q> or <q>large</q>; to write down the number of
+        brothers they have; and to measure and write down their hand span in
+        centimetres.
+      </p>
+
+      <table xml:id="tab-survey-four-students">
+        <title>Information collected from four students</title>
+        <tabular halign="center" top="medium" left="medium">
+          <row bottom="medium" header="yes">
+            <cell>Gender</cell><cell>Coffee size</cell>
+            <cell>Number of brothers</cell><cell>Hand span (in cm)</cell>
+          </row>
+          <row><cell>M</cell><cell>Large</cell><cell>0</cell><cell>23.6</cell></row>
+          <row><cell>F</cell><cell>Small</cell><cell>2</cell><cell>19.6</cell></row>
+          <row><cell>F</cell><cell>Small</cell><cell>1</cell><cell>20.2</cell></row>
+          <row bottom="medium"><cell>M</cell><cell>Large</cell><cell>1</cell><cell>24.0</cell></row>
+        </tabular>
+      </table>
+
+      <p>
+        Since the answers to each of the questions in the survey will vary from
+        student to student, each question defines a different <term>variable</term>,
+        namely <em>gender</em>, <em>coffee size</em>, <em>number of brothers</em>
+        and <em>hand span</em>. The values we collect for each of these variables
+        are called <term>data</term>. The variables in the table, and hence the
+        data collected from that variable, fall into two broad types:
+        <term>categorical</term> or <term>numerical</term>.
+      </p>
+
+      <p>
+        <term>Categorical data</term> arise when the data values can be used to
+        place the person into one of several groups or categories. The properties
+        of the data generated by the first two questions differ slightly.
+        <ul>
+          <li>
+            <p>
+              The question asking students to use an <q>M</q> or <q>F</q> to
+              indicate their gender will prompt a response of either M or F. This
+              identifies the respondent but tells us no more. We call this
+              <term>nominal data</term>, because the values of the variable are
+              simply names.
+            </p>
+          </li>
+          <li>
+            <p>
+              The question with responses <q>small</q>, <q>medium</q> and
+              <q>large</q> tells us two things. Firstly, it names the coffee size,
+              but secondly, it enables us to order the students according to their
+              preferred coffee sizes. We call this <term>ordinal data</term>,
+              because it allows us to both name and order their responses.
+            </p>
+          </li>
+        </ul>
+      </p>
+
+      <p>
+        <term>Numerical data</term> arise when the values have arithmetic
+        operations, such as adding and averaging, that make sense.
+        <ul>
+          <li>
+            <p>
+              The number of brothers a student has will prompt whole-number
+              responses like <m>0, 1, 2, \ldots</m>. Because the data can only
+              take particular numerical values, it is called
+              <term>discrete data</term>. Discrete data arise in situations where
+              counting is involved.
+            </p>
+          </li>
+          <li>
+            <p>
+              A student who wrote 24.1 cm for hand span could have an actual hand
+              span of anywhere between 23.05 and 24.04 cm, depending on the
+              accuracy of the measurement and how the student rounded their
+              answer. This is called <term>continuous data</term>, because the
+              variable being measured can take any numerical value within a
+              specified range. Continuous data are often generated when
+              measurement is involved.
+            </p>
+          </li>
+        </ul>
+      </p>
+
+      <p>
+        A quite different distinction is sometimes made between numerical data
+        which is <term>interval</term> and numerical data which is
+        <term>ratio</term>. An interval scale requires only that the differences
+        between successive steps on the scale are equal; temperature in degrees
+        Celsius is an example. There are two limitations to an interval scale.
+        Zero on the scale does not mean absence of the quantity being measured
+        (<m>0^\circ</m>C does not mean complete absence of heat), and we cannot
+        make simple ratio statements such as <q>a day of <m>40^\circ</m>C is twice
+        as hot as a day of <m>20^\circ</m>C</q>. A ratio scale has all the
+        properties of an interval scale but also has a true zero, so statements
+        such as <q>half as many</q> can be made. For statistical purposes it is
+        generally not necessary to distinguish between interval and ratio scales,
+        as both give numbers on which we can perform the same statistical
+        analyses.
+      </p>
+
+      <example xml:id="eg2-01-categorical-numerical">
+        <title>Categorical and numerical variables</title>
+        <statement>
+          <p>
+            Classify the following variables as categorical or numerical.
+            <ol marker="a">
+              <li><p>Students choose their favourite pet from <q>dog</q>, <q>cat</q>, <q>bird</q> or <q>other</q>.</p></li>
+              <li><p>The time, in seconds, taken to solve a puzzle is recorded.</p></li>
+            </ol>
+          </p>
+        </statement>
+        <solution>
+          <p><term>a</term> <em>Categorical</em>, as the values of the variable are categories of pet.</p>
+          <p><term>b</term> <em>Numerical</em>, as the data takes values which represent the amount of time taken.</p>
+        </solution>
+      </example>
+
+      <example xml:id="eg2-02-nominal-ordinal">
+        <title>Nominal and ordinal variables</title>
+        <statement>
+          <p>
+            Classify the following variables as nominal or ordinal.
+            <ol marker="a">
+              <li><p>A group of people record their level of happiness as <q>very happy</q>, <q>happy</q>, <q>not too happy</q> or <q>very unhappy</q>.</p></li>
+              <li><p>Students select their favourite country to visit.</p></li>
+            </ol>
+          </p>
+        </statement>
+        <solution>
+          <p><term>a</term> <em>Ordinal</em>, as the data takes values which represent the person's level of happiness, and there is an order to the categories.</p>
+          <p><term>b</term> <em>Nominal</em>, as the data takes values which are names of countries.</p>
+        </solution>
+      </example>
+
+      <example xml:id="eg2-03-discrete-continuous">
+        <title>Discrete and continuous variables</title>
+        <statement>
+          <p>
+            Classify the following numerical variables as discrete or continuous.
+            <ol marker="a">
+              <li><p>The number of children in the family is recorded for all the students in a school.</p></li>
+              <li><p>The birth weight of babies, measured in grams, is recorded at a hospital.</p></li>
+            </ol>
+          </p>
+        </statement>
+        <solution>
+          <p><term>a</term> <em>Discrete</em>, as the number of children will only take whole number values.</p>
+          <p><term>b</term> <em>Continuous</em>, as the data can take any value, limited only by the accuracy to which the weight can be measured.</p>
+        </solution>
+      </example>
+
+      <example xml:id="eg2-04-classifying-variables">
+        <title>Classifying variables</title>
+        <statement>
+          <p>
+            Classify the following variables as nominal, ordinal, discrete or continuous.
+            <ol marker="a">
+              <li><p>The number of students in each of 10 classes is counted.</p></li>
+              <li><p>The time taken for 20 mice to each complete a maze is recorded in seconds.</p></li>
+              <li><p>Diners at a restaurant were asked to rate how they felt about their meal: 1 = Very satisfied, 2 = Satisfied, 3 = Indifferent, 4 = Dissatisfied, 5 = Very dissatisfied.</p></li>
+              <li><p>Students choose a colour from a list: 1 = Blue, 2 = Green, 3 = Red, 4 = Yellow.</p></li>
+              <li><p>Students' heights were classified as <q>less than 160 cm</q>, <q>160 cm - 180 cm</q> or <q>more than 180 cm</q>.</p></li>
+            </ol>
+          </p>
+        </statement>
+        <solution>
+          <p><term>a</term> <em>Discrete</em>, as the number of students will only take whole number values.</p>
+          <p><term>b</term> <em>Continuous</em>, as the data can take any value, limited only by the accuracy to which the time can be measured.</p>
+          <p><term>c</term> <em>Ordinal</em>, as the numbers in this data do not represent quantities, they represent each diner's level of approval of the meal.</p>
+          <p><term>d</term> <em>Nominal</em>, as the numbers do not represent quantities, they represent colours.</p>
+          <p><term>e</term> <em>Ordinal</em>, as each student's height is recorded into 3 categories which can be ordered.</p>
+        </solution>
+      </example>
+    </subsection>
+
+    <subsection xml:id="subsec-frequency-table">
+      <title>The frequency table</title>
+
+      <p>
+        To make sense of data, we first need to organise it into a more
+        manageable form. For categorical data, frequency tables and bar charts are
+        used for this purpose.
+      </p>
+
+      <assemblage xml:id="asm2-frequency">
+        <title>Frequency</title>
+        <p>
+          A <term>frequency table</term> is a listing of the values a variable
+          takes in a data set, along with how often (frequently) each value
+          occurs. Frequency can be recorded as:
+          <ul>
+            <li><p><term>frequency</term>: the number of times a value occurs</p></li>
+            <li>
+              <p>
+                <term>percentage frequency</term>: the percentage of times a value occurs, where
+                <me>\text{percentage frequency} = \frac{\text{count}}{\text{total}} \times 100</me>
+              </p>
+            </li>
+            <li><p><term>frequency distribution</term>: a listing of the values a variable takes, along with how frequently each of these values occurs.</p></li>
+          </ul>
+        </p>
+      </assemblage>
+
+      <p>
+        Note that it is quite common for percentages to add to <m>99.9\%</m> or
+        <m>100.1\%</m>. This is due to the rounding of each of the individual
+        percentages in the table and is not a concern.
+      </p>
+
+      <example xml:id="eg2-05-frequency-table">
+        <title>Constructing a frequency table for categorical data</title>
+        <statement>
+          <p>Thirty children chose a sandwich, a salad or a pie for lunch, as follows:</p>
+          <p>
+            sandwich, salad, salad, pie, sandwich, sandwich, salad, salad, pie,
+            pie, pie, salad, pie, sandwich, salad, pie, salad, pie, sandwich,
+            sandwich, pie, salad, salad, pie, pie, pie, salad, pie, sandwich, pie
+          </p>
+          <p>Construct a table for the data showing both frequency and percentage frequency.</p>
+        </statement>
+        <solution>
+          <ol>
+            <li><p>Set up a table. The variable <em>Lunch choice</em> has three categories: <q>sandwich</q>, <q>salad</q> and <q>pie</q>.</p></li>
+            <li><p>Count the number of children choosing each and record in the <q>Number</q> column.</p></li>
+            <li><p>Add the frequencies to find the total number.</p></li>
+            <li><p>Convert the frequencies into percentages and record in the <q>%</q> column. For example, percentage frequency for pies equals <m>\frac{13}{30} \times 100 = 43.3\%</m>.</p></li>
+            <li><p>Total the percentages and record. Note that the percentages add up to <m>99.9\%</m>, not <m>100\%</m>, because of rounding.</p></li>
+          </ol>
+          <table xml:id="tab-lunch-choice">
+            <title>Lunch choice</title>
+            <tabular halign="center" top="medium" left="medium">
+              <row bottom="medium" header="yes">
+                <cell>Lunch choice</cell><cell>Number</cell><cell>%</cell>
+              </row>
+              <row><cell>Sandwich</cell><cell>7</cell><cell>23.3</cell></row>
+              <row><cell>Salad</cell><cell>10</cell><cell>33.3</cell></row>
+              <row><cell>Pie</cell><cell>13</cell><cell>43.3</cell></row>
+              <row bottom="medium"><cell>Total</cell><cell>30</cell><cell>99.9</cell></row>
+            </tabular>
+          </table>
+        </solution>
+      </example>
+
+      <exercise xml:id="nt2-05">
+        <title>Now try this 5</title>
+        <introduction>
+          <p>Constructing a frequency table for categorical data (<xref ref="eg2-05-frequency-table"/>).</p>
+        </introduction>
+        <stack label="nt2-05" source="stack/nt2-05-frequency-table-categorical.xml"/>
+      </exercise>
+    </subsection>
+
+    <subsection xml:id="subsec-bar-charts">
+      <title>Bar charts</title>
+
+      <p>
+        When there are a lot of data, a frequency table can be used to summarise
+        the information, but we generally find that a graphical display is also
+        useful. When the data are categorical, the appropriate display is a
+        <term>bar chart</term>.
+      </p>
+
+      <assemblage xml:id="asm2-bar-charts">
+        <title>Bar charts</title>
+        <p>
+          In a bar chart:
+          <ul>
+            <li><p>frequency or percentage frequency is shown on the vertical axis</p></li>
+            <li><p>the variable being displayed is plotted on the horizontal axis</p></li>
+            <li><p>the height of the bar (column) gives the frequency (or percentage)</p></li>
+            <li><p>the bars are drawn with gaps to indicate that each value is a separate category</p></li>
+            <li><p>there is one bar for each category.</p></li>
+          </ul>
+        </p>
+      </assemblage>
+
+      <example xml:id="eg2-06-bar-charts">
+        <title>Constructing bar and percentage bar charts from a frequency table</title>
+        <statement>
+          <p>
+            Use the frequency table for <em>Lunch choice</em> from
+            <xref ref="eg2-05-frequency-table"/> to construct
+            <ol marker="a">
+              <li><p>a bar chart</p></li>
+              <li><p>a percentage bar chart.</p></li>
+            </ol>
+          </p>
+        </statement>
+        <solution>
+          <p>
+            <term>a</term> Label the horizontal axis with the variable name,
+            <em>Lunch choice</em>, and mark the scale off into three equal
+            intervals. Label the vertical axis <q>Frequency</q>, allowing for the
+            maximum frequency of 13 — up to 15 would be appropriate — and mark the
+            scale in intervals of 5. For each interval, draw in a bar whose height
+            equals the frequency. Make the width of each bar less than the width of
+            the category intervals, to show that the categories are quite separate.
+          </p>
+
+          <figure xml:id="fig-eg06-bar-chart">
+            <caption>
+              Bar chart of <em>Lunch choice</em>. The bars are separated by gaps
+              because the categories are distinct: unlike a histogram, there is no
+              natural scale between them.
+            </caption>
+            <interactive xml:id="interactive-eg06-bar" platform="jsxgraph"
+                         width="80%" aspect="4:3"
+                         source="figures/statplots.js figures/eg06-lunch-bar-chart.js">
+              <slate xml:id="jsx-eg06-lunch-bar-chart" surface="jsxboard" aspect="4:3"/>
+            </interactive>
+          </figure>
+
+          <p>
+            <term>b</term> To construct a percentage bar chart, follow the same
+            procedure but label the vertical axis <q>Percentage</q>, allowing for a
+            maximum percentage frequency up to <m>45\%</m>, and mark the vertical
+            scale in intervals of 5. The height of each bar is equal to the
+            percentage frequency.
+          </p>
+
+          <figure xml:id="fig-eg06-percentage-bar-chart">
+            <caption>
+              Percentage bar chart of the same data. The bars have the same
+              relative heights as the frequency chart — only the scale has changed.
+            </caption>
+            <interactive xml:id="interactive-eg06-pct-bar" platform="jsxgraph"
+                         width="80%" aspect="4:3"
+                         source="figures/statplots.js figures/eg06-lunch-percentage-bar-chart.js">
+              <slate xml:id="jsx-eg06-lunch-percentage-bar-chart" surface="jsxboard" aspect="4:3"/>
+            </interactive>
+          </figure>
+
+          <p>
+            <em>Note.</em> For nominal variables it is common but not necessary to
+            list categories in decreasing order by frequency. This makes later
+            interpretation easier.
+          </p>
+        </solution>
+      </example>
+
+      <exercise xml:id="nt2-06">
+        <title>Now try this 6</title>
+        <introduction>
+          <p>Constructing bar and percentage bar charts from a frequency table (<xref ref="eg2-06-bar-charts"/>).</p>
+        </introduction>
+        <stack label="nt2-06" source="stack/nt2-06-bar-chart-from-table.xml"/>
+      </exercise>
+    </subsection>
+
+    <subsection xml:id="subsec-mode">
+      <title>The mode or modal category</title>
+
+      <p>
+        One of the features of a data set that is quickly revealed with a bar
+        chart is the <term>mode</term> or <term>modal category</term>. This is the
+        most frequently occurring category. In a bar chart, this is given by the
+        category with the tallest bar. For the bar chart in
+        <xref ref="eg2-06-bar-charts"/>, the modal category is clearly <q>pie</q>.
+        That is, the most frequent or popular lunch choice was a pie.
+      </p>
+
+      <p>
+        The mode is most useful when a single value or category in the frequency
+        table occurs more often (frequently) than the others. Modes are of
+        particular importance in popularity polls, answering questions like
+        <q>Which is the most frequently watched TV station between the hours of
+        6 p.m. and 8 p.m.?</q> or <q>When is a supermarket in peak demand?</q>
+      </p>
+    </subsection>
+
+    <conclusion>
+      <assemblage xml:id="asm2-summary-2a">
+        <title>Section summary</title>
+        <p>
+          <ul>
+            <li>
+              <p>
+                Data can be classified as <term>categorical</term> (nominal or
+                ordinal), or <term>numerical</term> (discrete or continuous).
+                <ul>
+                  <li><p><term>Nominal</term> data takes values which are simply the <em>names</em> of categories.</p></li>
+                  <li><p><term>Ordinal</term> data takes values which both <em>name</em> and <em>order</em> categories.</p></li>
+                  <li><p><term>Discrete</term> data can only take particular numerical values, often whole numbers.</p></li>
+                  <li><p><term>Continuous</term> data can take any numerical value within a specified range.</p></li>
+                </ul>
+              </p>
+            </li>
+            <li><p><term>Categorical</term> data can be summarised in a <term>frequency table</term> or a <term>percentage frequency table</term>.</p></li>
+            <li><p>A frequency table can be displayed in a <term>bar chart</term>.</p></li>
+            <li><p>A percentage frequency table can be displayed in a <term>percentage bar chart</term>.</p></li>
+            <li><p>The value of a categorical variable with the highest frequency is called the <term>mode</term>.</p></li>
+          </ul>
+        </p>
+      </assemblage>
+    </conclusion>
+
+    <exercises xml:id="exercises-2a">
+      <title>Exercise 2A</title>
+
+      <exercisegroup xml:id="eg-2a-building">
+        <title>Building understanding</title>
+        <exercise xml:id="ex-2a-01"><stack label="ex2a-01" source="stack/ex2a-01-categorical-or-numerical.xml"/></exercise>
+        <exercise xml:id="ex-2a-02"><stack label="ex2a-02" source="stack/ex2a-02-nominal-or-ordinal.xml"/></exercise>
+        <exercise xml:id="ex-2a-03"><stack label="ex2a-03" source="stack/ex2a-03-discrete-or-continuous.xml"/></exercise>
+        <exercise xml:id="ex-2a-04"><stack label="ex2a-04" source="stack/ex2a-04-classify-four-ways.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-2a-developing">
+        <title>Developing understanding</title>
+        <exercise xml:id="ex-2a-05"><stack label="ex2a-05" source="stack/ex2a-05-gender-frequency-table.xml"/></exercise>
+        <exercise xml:id="ex-2a-06"><stack label="ex2a-06" source="stack/ex2a-06-shoe-size-frequency-table.xml"/></exercise>
+        <exercise xml:id="ex-2a-07"><stack label="ex2a-07" source="stack/ex2a-07-fast-food-table.xml"/></exercise>
+        <exercise xml:id="ex-2a-08"><stack label="ex2a-08" source="stack/ex2a-08-capital-punishment-table.xml"/></exercise>
+        <exercise xml:id="ex-2a-09"><stack label="ex2a-09" source="stack/ex2a-09-book-types-table.xml"/></exercise>
+        <exercise xml:id="ex-2a-10"><stack label="ex2a-10" source="stack/ex2a-10-age-groups-table.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-2a-testing">
+        <title>Testing understanding</title>
+        <exercise xml:id="ex-2a-11"><stack label="ex2a-11" source="stack/ex2a-11-activity-bar-chart.xml"/></exercise>
+        <exercise xml:id="ex-2a-12"><stack label="ex2a-12" source="stack/ex2a-12-income-bar-chart.xml"/></exercise>
+      </exercisegroup>
+    </exercises>
+  </section>
+
+  <!-- ==================================================== 2B ============ -->
+  <section xml:id="sec-interpreting-bar-charts">
+    <title>Interpreting and describing frequency tables and bar charts</title>
+
+    <objectives>
+      <ul>
+        <li><p>To be able to explain the features of a categorical variable by interpreting frequency tables and bar charts.</p></li>
+        <li><p>To be able to write a report which communicates your findings.</p></li>
+      </ul>
+    </objectives>
+
+    <introduction>
+      <p>
+        As part of this topic, you will be expected to complete a statistical
+        investigation. Under these circumstances, constructing a frequency table
+        or a bar chart is not an end in itself. It is merely a means to an end.
+        The end is being able to understand something about the variables you are
+        investigating that you didn't know before.
+      </p>
+      <p>
+        To complete the investigation, you will need to communicate this finding
+        to others. To do this, you will need to know how to describe and interpret
+        any patterns you observe in the context of your data investigation in a
+        written report that is both systematic and concise. The purpose of this
+        section is to help you develop such skills.
+      </p>
+
+      <assemblage xml:id="asm2-describing-guidelines">
+        <title>Some guidelines for describing the distribution of a categorical variable and communicating your findings</title>
+        <p>
+          <ul>
+            <li><p>Briefly summarise the context in which the data were collected, including the number of people (or things) involved in the study.</p></li>
+            <li><p>If there is a clear modal category, make sure that it is mentioned.</p></li>
+            <li><p>Include relevant counts or percentages in the report.</p></li>
+            <li><p>If there are a lot of categories (more than 3), it is not necessary to mention every category.</p></li>
+            <li><p>Either counts or percentages can be used to describe the distribution.</p></li>
+          </ul>
+        </p>
+      </assemblage>
+
+      <p>These guidelines are illustrated in the following examples.</p>
+    </introduction>
+
+    <example xml:id="eg2-07-describe-from-table">
+      <title>Describing the distribution of a categorical variable from a frequency table</title>
+      <statement>
+        <p>
+          A group of 30 children were offered a choice of a sandwich, a salad or a
+          pie for lunch, and their responses were collected and summarised in the
+          frequency table below. Use the frequency table to report on the relative
+          popularity of the three lunch choices, quoting appropriate frequencies to
+          support your conclusions.
+        </p>
+        <table xml:id="tab-lunch-choice-2b">
+          <title>Lunch choice</title>
+          <tabular halign="center" top="medium" left="medium">
+            <row bottom="medium" header="yes"><cell>Lunch choice</cell><cell>Frequency</cell></row>
+            <row><cell>Sandwich</cell><cell>7</cell></row>
+            <row><cell>Salad</cell><cell>10</cell></row>
+            <row><cell>Pie</cell><cell>13</cell></row>
+            <row bottom="medium"><cell>Total</cell><cell>30</cell></row>
+          </tabular>
+        </table>
+      </statement>
+      <solution>
+        <p><em>Report.</em></p>
+        <blockquote>
+          <p>
+            A group of 30 children were offered a choice of a sandwich, a salad or
+            a pie for lunch. The most popular lunch choice was a pie, chosen by 13
+            of the children. Ten children chose a salad. The least popular option
+            was a sandwich, chosen by only 7 of the children.
+          </p>
+        </blockquote>
+      </solution>
+    </example>
+
+    <exercise xml:id="nt2-07">
+      <title>Now try this 7</title>
+      <introduction>
+        <p>Describing the distribution of a categorical variable from a frequency table (<xref ref="eg2-07-describe-from-table"/>).</p>
+      </introduction>
+      <stack label="nt2-07" source="stack/nt2-07-describe-from-table.xml"/>
+    </exercise>
+
+    <example xml:id="eg2-08-describe-from-chart">
+      <title>Describing the distribution of a categorical variable from a frequency table and bar chart</title>
+      <statement>
+        <p>
+          A sample of 200 people were asked to comment on the statement
+          <q>Astrology has scientific truth</q> by selecting one of the options
+          <q>definitely true</q>, <q>probably true</q>, <q>probably not true</q>,
+          <q>definitely not true</q> or <q>don't know</q>. The data are summarised
+          in the following frequency table and bar chart (in a definite order
+          because the data are ordinal). Write a report using the frequency table
+          and bar chart.
+        </p>
+        <table xml:id="tab-astrology">
+          <title>Astrology has scientific truth</title>
+          <tabular halign="center" top="medium" left="medium">
+            <row bottom="medium" header="yes"><cell>Response</cell><cell>Number</cell><cell>%</cell></row>
+            <row><cell>Definitely true</cell><cell>9</cell><cell>4.5</cell></row>
+            <row><cell>Probably true</cell><cell>54</cell><cell>27.0</cell></row>
+            <row><cell>Probably not true</cell><cell>75</cell><cell>37.5</cell></row>
+            <row><cell>Definitely not true</cell><cell>51</cell><cell>25.5</cell></row>
+            <row><cell>Don't know</cell><cell>11</cell><cell>5.5</cell></row>
+            <row bottom="medium"><cell>Total</cell><cell>200</cell><cell>100.0</cell></row>
+          </tabular>
+        </table>
+
+        <figure xml:id="fig-eg08-astrology">
+          <caption>
+            Percentage bar chart for <em>Astrology has scientific truth</em>.
+            Because the variable is ordinal, the categories stay in their natural
+            order rather than being sorted by frequency — that ordering is what
+            lets you see the responses shading from agreement to disagreement.
+          </caption>
+          <interactive xml:id="interactive-eg08-astrology" platform="jsxgraph"
+                       width="90%" aspect="4:3"
+                       source="figures/statplots.js figures/eg08-astrology-bar-chart.js">
+            <slate xml:id="jsx-eg08-astrology-bar-chart" surface="jsxboard" aspect="4:3"/>
+          </interactive>
+        </figure>
+      </statement>
+      <solution>
+        <p><em>Report.</em></p>
+        <blockquote>
+          <p>
+            A sample of two hundred people were asked to respond to the statement
+            <q>Astrology has scientific truth</q>.
+          </p>
+          <p>
+            The majority of respondents did not agree, with <m>37.5\%</m>
+            responding that they believed that this statement was probably not
+            true, and another <m>25.5\%</m> declaring that the statement was
+            definitely not true. Over one quarter (<m>27\%</m>) of the respondents
+            thought that the statement was probably true, while only <m>4.5\%</m>
+            thought that the statement was definitely true.
+          </p>
+        </blockquote>
+      </solution>
+    </example>
+
+    <exercise xml:id="nt2-08">
+      <title>Now try this 8</title>
+      <introduction>
+        <p>Describing the distribution of a categorical variable from a frequency table and bar chart (<xref ref="eg2-08-describe-from-chart"/>).</p>
+      </introduction>
+      <stack label="nt2-08" source="stack/nt2-08-describe-from-chart.xml"/>
+    </exercise>
+
+    <conclusion>
+      <assemblage xml:id="asm2-summary-2b">
+        <title>Section summary</title>
+        <p>
+          <ul>
+            <li><p>Examination of frequency tables and bar charts can help us to understand the distribution of a categorical variable.</p></li>
+            <li><p>Important features such as the values of the variable with the highest and lowest frequencies should be included in a written report.</p></li>
+            <li><p>Be sure to always include the total number of data values.</p></li>
+          </ul>
+        </p>
+      </assemblage>
+    </conclusion>
+
+    <exercises xml:id="exercises-2b">
+      <title>Exercise 2B</title>
+
+      <exercisegroup xml:id="eg-2b-building">
+        <title>Building understanding</title>
+        <exercise xml:id="ex-2b-01"><stack label="ex2b-01" source="stack/ex2b-01-fast-food-report.xml"/></exercise>
+        <exercise xml:id="ex-2b-02"><stack label="ex2b-02" source="stack/ex2b-02-capital-punishment-report.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-2b-developing">
+        <title>Developing understanding</title>
+        <exercise xml:id="ex-2b-03"><stack label="ex2b-03" source="stack/ex2b-03-leisure-activity-report.xml"/></exercise>
+        <exercise xml:id="ex-2b-04"><stack label="ex2b-04" source="stack/ex2b-04-salary-importance-report.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-2b-testing">
+        <title>Testing understanding</title>
+        <exercise xml:id="ex-2b-05"><stack label="ex2b-05" source="stack/ex2b-05-climate-survey.xml"/></exercise>
+      </exercisegroup>
+    </exercises>
+  </section>
+
+
+  <!-- ==================================================== 2C ============ -->
+  <section xml:id="sec-displaying-numerical">
+    <title>Displaying and describing numerical data</title>
+
+    <objectives>
+      <ul>
+        <li><p>To be able to construct frequency tables for discrete numerical data.</p></li>
+        <li><p>To be able to construct frequency tables for grouped numerical data (discrete and continuous).</p></li>
+        <li><p>To be able to construct a histogram from frequency tables for numerical data.</p></li>
+        <li><p>To be able to construct a histogram from numerical data, and to explore how the choice of column width and starting point changes what it shows.</p></li>
+      </ul>
+    </objectives>
+
+    <subsection xml:id="subsec-discrete-data">
+      <title>Discrete data</title>
+
+      <p>
+        Frequency tables can also be used to organise numerical data. For a
+        discrete variable which only takes a small number of values, the process
+        is the same as that for categorical data.
+      </p>
+
+      <example xml:id="eg2-09-discrete-frequency-table">
+        <title>Constructing a frequency table for discrete numerical data, taking a small number of values</title>
+        <statement>
+          <p>The number of brothers and sisters (siblings) reported by each of the 30 students in Year 11 are as follows:</p>
+          <p>2, 3, 4, 0, 3, 2, 3, 0, 4, 1, 0, 0, 1, 2, 3, 0, 2, 1, 1, 4, 5, 3, 2, 5, 6, 1, 1, 1, 0, 2</p>
+          <p>Construct a table for these data showing both frequency and percentage frequency.</p>
+        </statement>
+        <solution>
+          <ol>
+            <li><p>Find the maximum and the minimum values in the data set. Here the minimum is 0 and the maximum is 6.</p></li>
+            <li><p>Construct a table including all the values between the minimum and the maximum.</p></li>
+            <li><p>Count the number of 0s, 1s, 2s, etc. in the data set. For example, there are seven 1s.</p></li>
+            <li><p>Add the frequencies to find the total.</p></li>
+            <li><p>Convert the frequencies to percentages. For example, the percentage of 1s equals <m>\frac{7}{30} \times 100 = 23.3\%</m>.</p></li>
+          </ol>
+          <table xml:id="tab-siblings">
+            <title>Number of siblings</title>
+            <tabular halign="center" top="medium" left="medium">
+              <row bottom="medium" header="yes"><cell>Number of siblings</cell><cell>Number</cell><cell>%</cell></row>
+              <row><cell>0</cell><cell>6</cell><cell>20.0</cell></row>
+              <row><cell>1</cell><cell>7</cell><cell>23.3</cell></row>
+              <row><cell>2</cell><cell>6</cell><cell>20.0</cell></row>
+              <row><cell>3</cell><cell>5</cell><cell>16.7</cell></row>
+              <row><cell>4</cell><cell>3</cell><cell>10.0</cell></row>
+              <row><cell>5</cell><cell>2</cell><cell>6.7</cell></row>
+              <row><cell>6</cell><cell>1</cell><cell>3.3</cell></row>
+              <row bottom="medium"><cell>Total</cell><cell>30</cell><cell>100.0</cell></row>
+            </tabular>
+          </table>
+        </solution>
+      </example>
+
+      <exercise xml:id="nt2-09">
+        <title>Now try this 9</title>
+        <introduction>
+          <p>Constructing a frequency table for discrete numerical data (<xref ref="eg2-09-discrete-frequency-table"/>).</p>
+        </introduction>
+        <stack label="nt2-09" source="stack/nt2-09-discrete-frequency-table.xml"/>
+      </exercise>
+    </subsection>
+
+    <subsection xml:id="subsec-grouping-data">
+      <title>Grouping data</title>
+
+      <p>
+        Some discrete variables can only take on a limited range of values, for
+        example the variable <em>number of children in a family</em>. For these
+        variables, it makes sense to list each of these values individually when
+        forming a frequency distribution.
+      </p>
+      <p>
+        In other cases, when the variable can take on a large range of values
+        (e.g. age from 0 to 100 years) or when the variable is continuous (e.g.
+        response times measured in seconds to two decimal places), we
+        <term>group the data</term> into a small number of convenient intervals.
+      </p>
+
+      <assemblage xml:id="asm2-grouping">
+        <title>Choosing grouping intervals</title>
+        <p>
+          These grouping intervals should be chosen according to the following principles:
+          <ul>
+            <li><p>Every data value should be in an interval.</p></li>
+            <li><p>The intervals should not overlap.</p></li>
+            <li><p>There should be no gaps between the intervals.</p></li>
+          </ul>
+          The choice of intervals can vary, but there are some guidelines:
+          <ul>
+            <li><p>A division which results in about 5 to 15 groups is preferred.</p></li>
+            <li><p>Choose an interval width that is easy for the reader to interpret, such as 10 units, 100 units or 1000 units.</p></li>
+            <li><p>By convention, the beginning of the interval is given the appropriate exact value, rather than the end. As a result, intervals of 0&#8211;49, 50&#8211;99, 100&#8211;149 would be preferred over the intervals 1&#8211;50, 51&#8211;100, 101&#8211;150 etc.</p></li>
+          </ul>
+        </p>
+      </assemblage>
+
+      <example xml:id="eg2-10-grouped-discrete">
+        <title>Constructing a grouped frequency table for a discrete numerical variable</title>
+        <statement>
+          <p>A group of 20 people were asked to record how many cups of coffee they drank in a particular week, with the following results:</p>
+          <p>2, 0, 9, 10, 23, 25, 0, 0, 34, 32, 5, 0, 17, 14, 3, 6, 0, 33, 23, 0</p>
+          <p>Construct a grouped frequency table of these data showing both frequency (count) and percentage frequency.</p>
+        </statement>
+        <solution>
+          <p>
+            The minimum number of cups drunk is 0 and the maximum is 34.
+            Intervals beginning at 0 and ending at 34 ensure that all the data
+            are included. An interval width of 5 gives 7 intervals. Note that the
+            endpoints are within the interval, so the interval 0&#8211;4 includes
+            5 values: 0, 1, 2, 3 and 4.
+          </p>
+          <table xml:id="tab-coffee">
+            <title>Cups of coffee</title>
+            <tabular halign="center" top="medium" left="medium">
+              <row bottom="medium" header="yes"><cell>Cups of coffee</cell><cell>Number</cell><cell>%</cell></row>
+              <row><cell>0&#8211;4</cell><cell>8</cell><cell>40</cell></row>
+              <row><cell>5&#8211;9</cell><cell>3</cell><cell>15</cell></row>
+              <row><cell>10&#8211;14</cell><cell>2</cell><cell>10</cell></row>
+              <row><cell>15&#8211;19</cell><cell>1</cell><cell>5</cell></row>
+              <row><cell>20&#8211;24</cell><cell>2</cell><cell>10</cell></row>
+              <row><cell>25&#8211;29</cell><cell>1</cell><cell>5</cell></row>
+              <row><cell>30&#8211;34</cell><cell>3</cell><cell>15</cell></row>
+              <row bottom="medium"><cell>Total</cell><cell>20</cell><cell>100</cell></row>
+            </tabular>
+          </table>
+        </solution>
+      </example>
+
+      <exercise xml:id="nt2-10">
+        <title>Now try this 10</title>
+        <introduction>
+          <p>Constructing a grouped frequency table for a discrete numerical variable (<xref ref="eg2-10-grouped-discrete"/>).</p>
+        </introduction>
+        <stack label="nt2-10" source="stack/nt2-10-grouped-frequency-table.xml"/>
+      </exercise>
+
+      <example xml:id="eg2-11-grouped-continuous">
+        <title>Constructing a frequency table for a continuous numerical variable</title>
+        <statement>
+          <p>The heights of the 41 players in a basketball club, in centimetres, range from 170.5 cm to 203.7 cm. Construct a frequency table and a percentage frequency table for these data.</p>
+        </statement>
+        <solution>
+          <p>
+            A minimum value of 170 and a maximum of 204.9 ensure that all the
+            data are included. An interval width of 5 gives 7 intervals from 170
+            to 204.9, which is within the guideline of 5&#8211;15 intervals. All
+            values from 170 to 174.9 fall in the first interval, the second
+            includes values from 175 to 179.9, and so on.
+          </p>
+          <table xml:id="tab-heights">
+            <title>Height (cm)</title>
+            <tabular halign="center" top="medium" left="medium">
+              <row bottom="medium" header="yes"><cell>Height</cell><cell>Number</cell><cell>%</cell></row>
+              <row><cell>170&#8211;174.9</cell><cell>4</cell><cell>9.8</cell></row>
+              <row><cell>175&#8211;179.9</cell><cell>5</cell><cell>12.2</cell></row>
+              <row><cell>180&#8211;184.9</cell><cell>13</cell><cell>31.7</cell></row>
+              <row><cell>185&#8211;189.9</cell><cell>9</cell><cell>22.0</cell></row>
+              <row><cell>190&#8211;194.9</cell><cell>7</cell><cell>17.1</cell></row>
+              <row><cell>195&#8211;199.9</cell><cell>1</cell><cell>2.4</cell></row>
+              <row><cell>200&#8211;204.9</cell><cell>2</cell><cell>4.9</cell></row>
+              <row bottom="medium"><cell>Total</cell><cell>41</cell><cell>100.1</cell></row>
+            </tabular>
+          </table>
+          <p>
+            The interval that has the highest frequency is called the
+            <term>modal interval</term>. Here the modal interval is
+            180.0&#8211;184.9, as 13 players (<m>31.7\%</m>) have heights that
+            fall into this interval.
+          </p>
+        </solution>
+      </example>
+    </subsection>
+
+    <subsection xml:id="subsec-histograms">
+      <title>Histograms</title>
+
+      <p>
+        As with categorical data, we would like to construct a visual display of
+        a frequency table for numerical data. The graphical display of a frequency
+        table for a numerical variable is called a <term>histogram</term>. A
+        histogram looks similar to a bar chart, but because the data is numerical
+        there is a natural order to the plot and the bar widths depend on the data
+        values.
+      </p>
+
+      <assemblage xml:id="asm2-histograms">
+        <title>Histograms</title>
+        <p>
+          In a histogram:
+          <ul>
+            <li><p>frequency (number or percentage) is shown on the vertical axis</p></li>
+            <li><p>the values of the variable being displayed are plotted on the horizontal axis</p></li>
+            <li><p>each column corresponds to a data value, or a data interval if the data is grouped; alternatively, for ungrouped discrete data, the actual data value is located at the middle of the column</p></li>
+            <li><p>the height of the column gives the frequency (number or percentage).</p></li>
+          </ul>
+        </p>
+      </assemblage>
+
+      <example xml:id="eg2-12-discrete-histogram">
+        <title>Constructing a histogram for ungrouped discrete data</title>
+        <statement>
+          <p>Construct a histogram for the <em>Number of siblings</em> data in <xref ref="tab-siblings"/>.</p>
+        </statement>
+        <solution>
+          <ol>
+            <li><p>Label the horizontal axis with the variable name <em>Number of siblings</em>. Mark in the scale in units that include all possible values.</p></li>
+            <li><p>Label the vertical axis <q>Frequency</q>, allowing for the maximum frequency of 7 &#8212; up to 8 would be appropriate.</p></li>
+            <li><p>For each value of the variable, draw in a column. The data is discrete, so make the width of each column 1, starting and ending halfway between data values. For example, the column representing 2 siblings starts at 1.5 and ends at 2.5.</p></li>
+          </ol>
+          <figure xml:id="fig-eg12-siblings">
+            <caption>
+              Histogram of <em>Number of siblings</em>. Because the data is
+              discrete and ungrouped, each column is centred on its data value.
+            </caption>
+            <interactive xml:id="interactive-eg12-siblings" platform="jsxgraph"
+                         width="85%" aspect="4:3"
+                         source="figures/statplots.js figures/eg12-siblings-histogram.js">
+              <slate xml:id="jsx-eg12-siblings-histogram" surface="jsxboard" aspect="4:3"/>
+            </interactive>
+          </figure>
+        </solution>
+      </example>
+
+      <exercise xml:id="nt2-12">
+        <title>Now try this 12</title>
+        <introduction>
+          <p>Constructing a histogram for ungrouped discrete data (<xref ref="eg2-12-discrete-histogram"/>).</p>
+        </introduction>
+        <stack label="nt2-12" source="stack/nt2-12-discrete-histogram.xml"/>
+      </exercise>
+
+      <example xml:id="eg2-13-continuous-histogram">
+        <title>Constructing a histogram for continuous data</title>
+        <statement>
+          <p>Construct a histogram for the <em>Height</em> data in <xref ref="tab-heights"/>.</p>
+        </statement>
+        <solution>
+          <ol>
+            <li><p>Label the horizontal axis with the variable name <em>Height (cm)</em>. Mark in the scale using the beginning of each interval as the scale points; that is, 170, 175, <m>\ldots</m></p></li>
+            <li><p>Label the vertical axis <q>Frequency</q>, allowing for the maximum frequency of 13 &#8212; up to 15 would be appropriate.</p></li>
+            <li><p>For each interval, draw in a column. Each column starts at the beginning of the interval and finishes at the beginning of the next, so the columns touch.</p></li>
+          </ol>
+          <figure xml:id="fig-eg13-heights">
+            <caption>
+              Histogram of player <em>Height</em>. The data is continuous and
+              grouped, so unlike a bar chart the columns touch &#8212; there is no
+              gap in the underlying scale.
+            </caption>
+            <interactive xml:id="interactive-eg13-heights" platform="jsxgraph"
+                         width="85%" aspect="4:3"
+                         source="figures/statplots.js figures/eg13-heights-histogram.js">
+              <slate xml:id="jsx-eg13-heights-histogram" surface="jsxboard" aspect="4:3"/>
+            </interactive>
+          </figure>
+        </solution>
+      </example>
+
+      <exercise xml:id="nt2-13">
+        <title>Now try this 13</title>
+        <introduction>
+          <p>Constructing a histogram for continuous data (<xref ref="eg2-13-continuous-histogram"/>).</p>
+        </introduction>
+        <stack label="nt2-13" source="stack/nt2-13-continuous-histogram.xml"/>
+      </exercise>
+    </subsection>
+
+    <subsection xml:id="subsec-exploring-histograms">
+      <title>Choosing the column width and starting point</title>
+
+      <p>
+        It is relatively quick to construct a histogram from a frequency table.
+        However, if you only have the data (as you mostly do), it is a slow
+        process, because you have to construct the frequency table first. In the
+        print edition this is where a CAS calculator takes over; here you can
+        explore the same choices directly.
+      </p>
+
+      <p>
+        The two choices that matter are the <term>column width</term> and the
+        <term>starting point</term>. They are not properties of the data &#8212;
+        they are decisions you make, and different decisions produce different
+        pictures of the same 27 marks. Drag both sliders below and watch what
+        happens.
+      </p>
+
+      <figure xml:id="fig-explore-marks">
+        <caption>
+          <term>The same data, many histograms.</term> Drag <em>column width</em>
+          and <em>starting point</em> for these 27 marks. Narrow columns show
+          detail but look ragged; wide columns look smooth but hide structure.
+          Notice that the modal interval can change when you move the starting
+          point without changing the width at all &#8212; the mode of a grouped
+          display is partly an artefact of where you chose to put the boundaries.
+        </caption>
+        <interactive xml:id="interactive-explore-marks" platform="jsxgraph"
+                     width="95%" aspect="3:2"
+                     source="figures/statplots.js figures/statplots-interactive.js figures/explore-marks-histogram.js">
+          <slate xml:id="jsx-explore-marks-histogram" surface="jsxboard" aspect="3:2"/>
+        </interactive>
+      </figure>
+
+      <p>
+        Two guidelines follow from playing with this. Aim for something in the
+        range of 5 to 15 columns: fewer than 5 and the shape is lost, more than 15
+        and the picture becomes noise. And choose round numbers for the width and
+        the starting point, so that a reader can tell at a glance which values
+        fall in which column.
+      </p>
+    </subsection>
+
+    <conclusion>
+      <assemblage xml:id="asm2-summary-2c">
+        <title>Section summary</title>
+        <p>
+          <ul>
+            <li><p>Numerical data (both discrete and continuous) can be summarised in frequency tables (counts or percentages).</p></li>
+            <li><p>When the data is <term>discrete, but can take many values</term>, the data should be <term>grouped</term> to form the frequency table.</p></li>
+            <li><p>When the data is <term>continuous</term>, the data should be <term>grouped</term> to form the frequency table.</p></li>
+            <li><p>A <term>histogram</term> is a display of a frequency table of numerical data.</p></li>
+            <li><p>The <term>column width</term> and <term>starting point</term> are choices, not properties of the data. Different choices give different histograms of the same data, so they should be stated whenever a histogram is reported.</p></li>
+          </ul>
+        </p>
+      </assemblage>
+    </conclusion>
+
+    <exercises xml:id="exercises-2c">
+      <title>Exercise 2C</title>
+
+      <exercisegroup xml:id="eg-2c-building">
+        <title>Building understanding</title>
+        <exercise xml:id="ex-2c-01"><stack label="ex2c-01" source="stack/ex2c-01-homework-days-table.xml"/></exercise>
+        <exercise xml:id="ex-2c-02"><stack label="ex2c-02" source="stack/ex2c-02-womens-heights-grouped.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-2c-developing">
+        <title>Developing understanding</title>
+        <exercise xml:id="ex-2c-03"><stack label="ex2c-03" source="stack/ex2c-03-magazines-table.xml"/></exercise>
+        <exercise xml:id="ex-2c-04"><stack label="ex2c-04" source="stack/ex2c-04-money-carried-grouped.xml"/></exercise>
+        <exercise xml:id="ex-2c-05"><stack label="ex2c-05" source="stack/ex2c-05-line-length-table.xml"/></exercise>
+        <exercise xml:id="ex-2c-06"><stack label="ex2c-06" source="stack/ex2c-06-children-in-family-histogram.xml"/></exercise>
+        <exercise xml:id="ex-2c-07"><stack label="ex2c-07" source="stack/ex2c-07-quiz-marks-histogram.xml"/></exercise>
+
+        <exercise xml:id="ex-2c-08">
+          <title>Textbook prices</title>
+          <introduction>
+            <p>
+              A student purchased 21 new textbooks from a schoolbook supplier.
+              The explorer below starts at a column width of 10 and a starting
+              point of 10, as the printed question specifies. Use it to answer
+              the questions, then vary the settings to see how the answers depend
+              on them.
+            </p>
+            <figure xml:id="fig-ex2c-08">
+              <caption>
+                Textbook prices. Drag <em>column width</em> and
+                <em>starting point</em>.
+              </caption>
+              <interactive xml:id="interactive-ex2c-08" platform="jsxgraph"
+                           width="95%" aspect="3:2"
+                           source="figures/statplots.js figures/statplots-interactive.js figures/ex2c-08-textbook-prices.js">
+                <slate xml:id="jsx-ex2c-08-textbook-prices" surface="jsxboard" aspect="3:2"/>
+              </interactive>
+            </figure>
+          </introduction>
+          <stack label="ex2c-08" source="stack/ex2c-08-textbook-prices.xml"/>
+        </exercise>
+
+        <exercise xml:id="ex-2c-09">
+          <title>Maximum temperatures</title>
+          <introduction>
+            <p>
+              The maximum temperatures for several capital cities around the world
+              on a particular day. The printed question asks for a column width of
+              2 starting at 0, and then for the histogram to be redrawn with a
+              column width of 5. Drag between those two settings.
+            </p>
+            <figure xml:id="fig-ex2c-09">
+              <caption>
+                Maximum temperatures. Compare the picture at width 2 with the
+                picture at width 5.
+              </caption>
+              <interactive xml:id="interactive-ex2c-09" platform="jsxgraph"
+                           width="95%" aspect="3:2"
+                           source="figures/statplots.js figures/statplots-interactive.js figures/ex2c-09-max-temperatures.js">
+                <slate xml:id="jsx-ex2c-09-max-temperatures" surface="jsxboard" aspect="3:2"/>
+              </interactive>
+            </figure>
+          </introduction>
+          <stack label="ex2c-09" source="stack/ex2c-09-max-temperatures.xml"/>
+        </exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-2c-testing">
+        <title>Testing understanding</title>
+        <exercise xml:id="ex-2c-10"><stack label="ex2c-10" source="stack/ex2c-10-mistakes-table.xml"/></exercise>
+        <exercise xml:id="ex-2c-11"><stack label="ex2c-11" source="stack/ex2c-11-waiting-times.xml"/></exercise>
+      </exercisegroup>
+    </exercises>
+  </section>
+
+
+  <!-- ==================================================== 2D ============ -->
+  <section xml:id="sec-distributions-dot-stem">
+    <title>Characteristics of distributions, dot plots and stem plots</title>
+
+    <objectives>
+      <ul>
+        <li><p>To be able to identify the key characteristics of a data distribution.</p></li>
+        <li><p>To be able to construct a dot plot and a stem plot for numerical data.</p></li>
+      </ul>
+    </objectives>
+
+    <subsection xml:id="subsec-shape-centre-spread">
+      <title>Shape, centre and spread</title>
+
+      <p>
+        A distribution of numerical data is described by three characteristics:
+        its <term>shape</term>, its <term>centre</term> (or location) and its
+        <term>spread</term>.
+      </p>
+
+      <p>
+        A distribution is <term>symmetric</term> when its two halves are close to
+        mirror images of each other about the middle; in practice approximate
+        symmetry is all we ask for. When one tail of the display is clearly
+        longer than the other, the distribution is <term>skewed</term>:
+        <term>positively skewed</term> when the long, thin tail stretches toward
+        the larger values, and <term>negatively skewed</term> when it stretches
+        toward the smaller values.
+      </p>
+
+      <sidebyside widths="32% 32% 32%">
+        <figure xml:id="fig-shape-symmetric">
+          <caption>Approximately symmetric.</caption>
+          <interactive xml:id="interactive-shape-symmetric" platform="jsxgraph"
+                       width="100%" aspect="4:3"
+                       source="figures/statplots.js figures/shape-symmetric.js">
+            <slate xml:id="jsx-shape-symmetric" surface="jsxboard" aspect="4:3"/>
+          </interactive>
+        </figure>
+        <figure xml:id="fig-shape-posskew">
+          <caption>Positively skewed: the tail points right.</caption>
+          <interactive xml:id="interactive-shape-posskew" platform="jsxgraph"
+                       width="100%" aspect="4:3"
+                       source="figures/statplots.js figures/shape-posskew.js">
+            <slate xml:id="jsx-shape-posskew" surface="jsxboard" aspect="4:3"/>
+          </interactive>
+        </figure>
+        <figure xml:id="fig-shape-negskew">
+          <caption>Negatively skewed: the tail points left.</caption>
+          <interactive xml:id="interactive-shape-negskew" platform="jsxgraph"
+                       width="100%" aspect="4:3"
+                       source="figures/statplots.js figures/shape-negskew.js">
+            <slate xml:id="jsx-shape-negskew" surface="jsxboard" aspect="4:3"/>
+          </interactive>
+        </figure>
+      </sidebyside>
+
+      <p>
+        Two distributions drawn on the same scale differ in <term>centre</term>
+        when the values of one are generally larger than the values of the other
+        <mdash/> the whole display sits further along the scale. They differ in
+        <term>spread</term> when the values of one are more variable, so its
+        display extends over a wider stretch of the scale. Knowing whether a
+        distribution is skewed or symmetric matters because, as the next sections
+        show, it decides which summary statistics describe the data fairly.
+      </p>
+    </subsection>
+
+    <subsection xml:id="subsec-dot-plots">
+      <title>Dot plots</title>
+
+      <p>
+        The simplest display of numerical data is the <term>dot plot</term>: a
+        number line with one dot per data value, and repeated values stacked on
+        top of one another. Dot plots suit fairly small data sets in which the
+        data takes a limited number of values.
+      </p>
+
+      <example xml:id="eg2-14-dotplot">
+        <title>Constructing a dot plot</title>
+        <statement>
+          <p>The number of hours worked by each of 10 students in their part-time
+          jobs is: 6, 9, 5, 8, 6, 4, 6, 7, 6, 5. Construct a dot plot of these
+          data.</p>
+        </statement>
+        <solution>
+          <ol>
+            <li><p>Draw a number line scaled to include all the data values (here 4 through 9) and label it with the variable name.</p></li>
+            <li><p>Plot one dot above the line for each data value, stacking repeats vertically with even spacing.</p></li>
+          </ol>
+          <figure xml:id="fig-eg14-dotplot">
+            <caption>Dot plot of hours worked. The tallest stack, at 6, is the
+            mode.</caption>
+            <interactive xml:id="interactive-eg14-dotplot" platform="jsxgraph"
+                         width="80%" aspect="2:1"
+                         source="figures/statplots.js figures/eg14-hours-dotplot.js">
+              <slate xml:id="jsx-eg14-hours-dotplot" surface="jsxboard" aspect="2:1"/>
+            </interactive>
+          </figure>
+          <p>
+            Shape can be read from a dot plot just as from a histogram, provided
+            there are enough values: a longer trail of dots in one direction
+            signals skew in that direction.
+          </p>
+        </solution>
+      </example>
+
+      <exercise xml:id="nt2-14">
+        <title>Now try this 14</title>
+        <introduction>
+          <p>Constructing a dot plot (<xref ref="eg2-14-dotplot"/>).</p>
+        </introduction>
+        <stack label="nt2-14" source="stack/nt2-14-pages-dotplot.xml"/>
+      </exercise>
+    </subsection>
+
+    <subsection xml:id="subsec-stem-plots">
+      <title>Stem plots</title>
+
+      <p>
+        The <term>stem plot</term> (or stem-and-leaf plot) displays small to
+        medium data sets using the digits of the data itself. Each value is split
+        into a <term>stem</term> (the leading digit or digits) and a
+        <term>leaf</term> (the final digit): 45 splits into stem 4 and leaf 5.
+        Stems are listed vertically in increasing order; each value's leaf is
+        written beside its stem, and ordering the leaves gives the
+        <em>ordered</em> stem plot. Because the stem/leaf split is a convention,
+        every stem plot needs a <term>key</term> (such as 1 | 5 = 15 marks) so a
+        reader can reconstruct the values.
+      </p>
+
+      <example xml:id="eg2-15-stemplot">
+        <title>Constructing a stem plot</title>
+        <statement>
+          <p>A group of 25 students obtained the following marks on a test: 15, 2,
+          24, 30, 25, 19, 24, 33, 18, 60, 42, 37, 28, 28, 17, 19, 52, 55, 27, 5,
+          7, 19, 45, 19, 25. Display the data as an ordered stem plot and comment
+          on the shape of the distribution.</p>
+        </statement>
+        <solution>
+          <ol>
+            <li><p>The values run from single digits to the sixties, so the stems are 0 through 6. List them vertically, smallest at the top, with a dividing line.</p></li>
+            <li><p>Work through the data, writing each value's leaf beside its stem (15 puts a 5 beside stem 1, 2 puts a 2 beside stem 0, and so on) to give the unordered plot.</p></li>
+            <li><p>Order the leaves on each stem, name the variable at the top, and add the key.</p></li>
+          </ol>
+          <figure xml:id="fig-eg15-stemplot">
+            <caption>The ordered stem plot of the marks.</caption>
+            <interactive xml:id="interactive-eg15-stemplot" platform="jsxgraph"
+                         width="70%" aspect="4:3"
+                         source="figures/statplots.js figures/eg15-marks-stemplot.js">
+              <slate xml:id="jsx-eg15-marks-stemplot" surface="jsxboard" aspect="4:3"/>
+            </interactive>
+          </figure>
+          <p>
+            The rows of leaves are longest on the small stems and trail away
+            toward the large marks, so the distribution is positively skewed.
+          </p>
+        </solution>
+      </example>
+
+      <exercise xml:id="nt2-15">
+        <title>Now try this 15</title>
+        <introduction>
+          <p>Constructing a stem plot (<xref ref="eg2-15-stemplot"/>).</p>
+        </introduction>
+        <stack label="nt2-15" source="stack/nt2-15-pumpkins-stemplot.xml"/>
+      </exercise>
+
+      <p>
+        With three displays now available for numerical data, the working rule of
+        thumb is: a <em>dot plot</em> for small data sets of discrete values
+        (roughly <m>n \lt 30</m>); a <em>stem plot</em> for small to medium sets
+        (roughly <m>n \lt 50</m>), constructed by hand; and a <em>histogram</em>,
+        built with technology, once the data set is large (roughly
+        <m>n \gt 30</m>). All three expose the same characteristics: shape,
+        centre and spread.
+      </p>
+    </subsection>
+
+    <conclusion>
+      <assemblage xml:id="asm2-summary-2d">
+        <title>Section summary</title>
+        <p>
+          <ul>
+            <li><p>Numerical distributions are characterised by <term>shape</term> (symmetric, positively skewed or negatively skewed), <term>centre</term> and <term>spread</term>.</p></li>
+            <li><p>A <term>dot plot</term> stacks a dot per value above a number line; it suits small data sets.</p></li>
+            <li><p>A <term>stem plot</term> splits each value into a stem and a leaf, and always carries a key; it suits small to medium data sets.</p></li>
+            <li><p>Shape, centre and spread can be read from a histogram, a dot plot or a stem plot alike.</p></li>
+          </ul>
+        </p>
+      </assemblage>
+    </conclusion>
+
+    <exercises xml:id="exercises-2d">
+      <title>Exercise 2D</title>
+
+      <exercisegroup xml:id="eg-2d-building">
+        <title>Building understanding</title>
+        <exercise xml:id="ex-2d-01"><stack label="ex2d-01" source="stack/ex2d-01-histogram-shape.xml"/></exercise>
+        <exercise xml:id="ex-2d-02"><stack label="ex2d-02" source="stack/ex2d-02-centre-spread.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-2d-developing">
+        <title>Developing understanding</title>
+        <exercise xml:id="ex-2d-03"><stack label="ex2d-03" source="stack/ex2d-03-children-dotplot.xml"/></exercise>
+        <exercise xml:id="ex-2d-04"><stack label="ex2d-04" source="stack/ex2d-04-supermarket-dotplot.xml"/></exercise>
+        <exercise xml:id="ex-2d-05"><stack label="ex2d-05" source="stack/ex2d-05-dotplot-shape.xml"/></exercise>
+        <exercise xml:id="ex-2d-06"><stack label="ex2d-06" source="stack/ex2d-06-football-ages.xml"/></exercise>
+        <exercise xml:id="ex-2d-07"><stack label="ex2d-07" source="stack/ex2d-07-cafe-queue.xml"/></exercise>
+        <exercise xml:id="ex-2d-08"><stack label="ex2d-08" source="stack/ex2d-08-english-marks-stem.xml"/></exercise>
+        <exercise xml:id="ex-2d-09"><stack label="ex2d-09" source="stack/ex2d-09-stem-shape.xml"/></exercise>
+        <exercise xml:id="ex-2d-10"><stack label="ex2d-10" source="stack/ex2d-10-meeting-ages-stem.xml"/></exercise>
+        <exercise xml:id="ex-2d-11"><stack label="ex2d-11" source="stack/ex2d-11-battery-stem.xml"/></exercise>
+        <exercise xml:id="ex-2d-12"><stack label="ex2d-12" source="stack/ex2d-12-homework-stem.xml"/></exercise>
+        <exercise xml:id="ex-2d-13"><stack label="ex2d-13" source="stack/ex2d-13-shoe-prices-shape.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-2d-testing">
+        <title>Testing understanding</title>
+        <exercise xml:id="ex-2d-14"><stack label="ex2d-14" source="stack/ex2d-14-temps-compare.xml"/></exercise>
+        <exercise xml:id="ex-2d-15"><stack label="ex2d-15" source="stack/ex2d-15-body-fat-shift.xml"/></exercise>
+        <exercise xml:id="ex-2d-16"><stack label="ex2d-16" source="stack/ex2d-16-predict-shape.xml"/></exercise>
+      </exercisegroup>
+    </exercises>
+  </section>
+
+  <!-- ==================================================== 2E ============ -->
+  <section xml:id="sec-measures-of-centre">
+    <title>Measures of centre</title>
+
+    <objectives>
+      <ul>
+        <li><p>To be able to understand the mean and the median as measures of centre.</p></li>
+        <li><p>To be able to decide whether the median or the mean is the appropriate measure of centre for a particular distribution.</p></li>
+      </ul>
+    </objectives>
+
+    <subsection xml:id="subsec-the-mean">
+      <title>The mean</title>
+
+      <p>
+        A <term>summary statistic</term> is a single number computed from a data
+        set to capture one of its important features. Any such compression loses
+        information, but a well-chosen statistic reveals more than it hides. The
+        most familiar measure of centre is the <term>mean</term> <mdash/> the
+        everyday <q>average</q>:
+        <me>\text{mean} = \frac{\text{sum of data values}}{\text{total number of data values}}</me>
+      </p>
+
+      <p>
+        Statistical formulas quickly become unwieldy in words, so a compact
+        notation is used: <m>\sum</m> (capital sigma) for <q>the sum of</q>,
+        <m>x</m> for a data value, <m>\bar{x}</m> (<q>x bar</q>) for the mean,
+        and <m>n</m> for the number of data values. In this notation
+        <me>\bar{x} = \frac{\sum x}{n}</me>
+        For example, for the data 1, 5, 2, 4:
+        <m>\bar{x} = \frac{1+5+2+4}{4} = \frac{12}{4} = 3</m>.
+      </p>
+
+      <example xml:id="eg2-16-mean">
+        <title>Calculating the mean</title>
+        <statement>
+          <p>Eighteen AFL clubs had won the following numbers of premierships to
+          the end of 2021: 16, 16, 15, 13, 13, 13, 11, 9, 5, 4, 4, 2, 2, 1, 1, 0,
+          0, 0. Find the mean number of premierships won, to one decimal
+          place.</p>
+        </statement>
+        <solution>
+          <ol>
+            <li><p>Write down the formula and the value of <m>n</m>: here <m>n = 18</m>.</p></li>
+            <li><p>Substitute and evaluate.</p></li>
+          </ol>
+          <md>
+            <mrow>\bar{x} \amp= \frac{\sum x}{n} = \frac{16+16+15+\cdots+1+0+0+0}{18}</mrow>
+            <mrow>\amp= \frac{125}{18} = 6.9</mrow>
+          </md>
+        </solution>
+      </example>
+    </subsection>
+
+    <subsection xml:id="subsec-the-median">
+      <title>The median</title>
+
+      <p>
+        The second measure of centre is the middle value of the ordered data, the
+        <term>median</term> <m>M</m>. Half the data lies at or below the median
+        and half at or above it. To locate it:
+      </p>
+
+      <assemblage xml:id="asm2-median-rule">
+        <title>Determining the median</title>
+        <p>
+          <ul>
+            <li><p>Arrange all the observations in ascending order.</p></li>
+            <li><p>If <m>n</m> is odd, the median is the <m>\left(\frac{n+1}{2}\right)</m>th observation from the end of the list.</p></li>
+            <li><p>If <m>n</m> is even, the median is the average of the <m>\frac{n}{2}</m>th and the <m>\left(\frac{n}{2}+1\right)</m>th observations.</p></li>
+          </ul>
+        </p>
+      </assemblage>
+
+      <p>
+        For the premiership data above, <m>n = 18</m> is even, so the median is
+        the average of the 9th and 10th ordered values, <m>\frac{5+4}{2} = 4.5</m>:
+        half the clubs have won 5 or more premierships and half have won 4 or
+        fewer.
+      </p>
+
+      <example xml:id="eg2-17-median-odd">
+        <title>Determining the median when <m>n</m> is odd</title>
+        <statement>
+          <p>An ordered stem plot displays the ages of 23 people. Find the median
+          age.</p>
+        </statement>
+        <solution>
+          <p>
+            The data is already ordered, so only the middle position is needed.
+            With <m>n = 23</m>, the median is at position
+            <m>\frac{23+1}{2} = 12</m>. Counting twelve leaves in from the start
+            of the plot gives a median age of 41 years. As a check, eleven values
+            lie on each side of the 12th.
+          </p>
+          <figure xml:id="fig-eg17-stemplot">
+            <caption>The ordered stem plot for this example; the 12th leaf is the
+            median.</caption>
+            <interactive xml:id="interactive-eg17-stemplot" platform="jsxgraph"
+                         width="70%" aspect="4:3"
+                         source="figures/statplots.js figures/eg17-ages-stemplot.js">
+              <slate xml:id="jsx-eg17-ages-stemplot" surface="jsxboard" aspect="4:3"/>
+            </interactive>
+          </figure>
+        </solution>
+      </example>
+
+      <example xml:id="eg2-18-median-even">
+        <title>Determining the median when <m>n</m> is even</title>
+        <statement>
+          <p>An ordered stem plot displays the ages of 18 people. Find the median
+          age.</p>
+        </statement>
+        <solution>
+          <p>
+            With <m>n = 18</m>, the median is the average of the values in the
+            9th and 10th positions <mdash/> here 34 and 39 <mdash/> so
+            <m>M = \frac{34+39}{2} = 36.5</m> years.
+          </p>
+          <figure xml:id="fig-eg18-stemplot">
+            <caption>The ordered stem plot for this example; the median averages
+            the 9th and 10th leaves.</caption>
+            <interactive xml:id="interactive-eg18-stemplot" platform="jsxgraph"
+                         width="70%" aspect="4:3"
+                         source="figures/statplots.js figures/eg18-ages-stemplot.js">
+              <slate xml:id="jsx-eg18-ages-stemplot" surface="jsxboard" aspect="4:3"/>
+            </interactive>
+          </figure>
+        </solution>
+      </example>
+
+      <exercise xml:id="nt2-18">
+        <title>Now try this 18</title>
+        <introduction>
+          <p>
+            Determining the median from a dot plot
+            (<xref ref="eg2-17-median-odd"/> and
+            <xref ref="eg2-18-median-even"/>). Note that the print edition
+            attaches no <q>Now try this</q> to Examples 16 or 17; the tasks
+            numbered 16 and 17 do not exist, and that gap is preserved here.
+          </p>
+        </introduction>
+        <stack label="nt2-18" source="stack/nt2-18-median-dotplots.xml"/>
+      </exercise>
+    </subsection>
+
+    <subsection xml:id="subsec-mean-vs-median">
+      <title>Comparing the mean and the median</title>
+
+      <p>
+        For the premiership data the mean is <m>6.9</m> but the median is only
+        <m>4.5</m>. The difference is no accident: that distribution is
+        positively skewed, and the mean is dragged toward the tail. Whenever a
+        distribution is skewed or contains extreme values, the mean chases the
+        tail while the median stays put at the middle of the list <mdash/> so the
+        <em>median</em> is the preferred measure of centre for skewed data or
+        data with outliers. When the distribution is symmetric and free of
+        outliers the two measures agree closely, and the mean is generally used
+        because it is familiar and easy to compute.
+      </p>
+
+      <figure xml:id="fig-mean-median-drag">
+        <caption>
+          <term>The mean chases the tail; the median does not.</term> Nine data
+          values sit on the line as draggable points. The red triangle marks the
+          mean <mdash/> the balance point of the data <mdash/> and the green bar
+          marks the median. Drag the largest value far to the right: the mean
+          follows it, the median barely moves. This is the entire argument for
+          preferring the median on skewed data, in one gesture.
+        </caption>
+        <interactive xml:id="interactive-mean-median-drag" platform="jsxgraph"
+                     width="95%" aspect="5:2"
+                     source="figures/mean-median-drag.js">
+          <slate xml:id="jsx-mean-median-drag" surface="jsxboard" aspect="5:2"/>
+        </interactive>
+      </figure>
+    </subsection>
+
+    <conclusion>
+      <assemblage xml:id="asm2-summary-2e">
+        <title>Section summary</title>
+        <p>
+          <ul>
+            <li><p>The <term>mean</term> is <m>\bar{x} = \dfrac{\sum x}{n}</m>.</p></li>
+            <li><p>The <term>median</term> is the middle of the ordered data: the <m>\left(\frac{n+1}{2}\right)</m>th value when <m>n</m> is odd, or the average of the two middle values when <m>n</m> is even.</p></li>
+            <li><p>When the distribution is skewed or has outliers, the median is the preferred measure of centre.</p></li>
+          </ul>
+        </p>
+      </assemblage>
+    </conclusion>
+
+    <exercises xml:id="exercises-2e">
+      <title>Exercise 2E</title>
+
+      <exercisegroup xml:id="eg-2e-building">
+        <title>Building understanding</title>
+        <exercise xml:id="ex-2e-01"><stack label="ex2e-01" source="stack/ex2e-01-sum-mean.xml"/></exercise>
+        <exercise xml:id="ex-2e-02"><stack label="ex2e-02" source="stack/ex2e-02-order-median.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-2e-developing">
+        <title>Developing understanding</title>
+        <exercise xml:id="ex-2e-03"><stack label="ex2e-03" source="stack/ex2e-03-mean-mental.xml"/></exercise>
+        <exercise xml:id="ex-2e-04"><stack label="ex2e-04" source="stack/ex2e-04-median-ordered.xml"/></exercise>
+        <exercise xml:id="ex-2e-05"><stack label="ex2e-05" source="stack/ex2e-05-median-stems.xml"/></exercise>
+        <exercise xml:id="ex-2e-06"><stack label="ex2e-06" source="stack/ex2e-06-suburb-areas.xml"/></exercise>
+        <exercise xml:id="ex-2e-07"><stack label="ex2e-07" source="stack/ex2e-07-mean-stems.xml"/></exercise>
+        <exercise xml:id="ex-2e-08"><stack label="ex2e-08" source="stack/ex2e-08-apartment-prices.xml"/></exercise>
+        <exercise xml:id="ex-2e-09"><stack label="ex2e-09" source="stack/ex2e-09-dotplot-mean-median.xml"/></exercise>
+        <exercise xml:id="ex-2e-10"><stack label="ex2e-10" source="stack/ex2e-10-added-value.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-2e-testing">
+        <title>Testing understanding</title>
+        <exercise xml:id="ex-2e-11"><stack label="ex2e-11" source="stack/ex2e-11-combined-mean.xml"/></exercise>
+        <exercise xml:id="ex-2e-12"><stack label="ex2e-12" source="stack/ex2e-12-typo-effect.xml"/></exercise>
+        <exercise xml:id="ex-2e-13"><stack label="ex2e-13" source="stack/ex2e-13-histogram-centre.xml"/></exercise>
+        <exercise xml:id="ex-2e-14"><stack label="ex2e-14" source="stack/ex2e-14-histogram-median-interval.xml"/></exercise>
+        <exercise xml:id="ex-2e-15"><stack label="ex2e-15" source="stack/ex2e-15-pct-table-median.xml"/></exercise>
+      </exercisegroup>
+    </exercises>
+  </section>
+
+  <!-- ==================================================== 2F ============ -->
+  <section xml:id="sec-measures-of-spread">
+    <title>Measures of spread</title>
+
+    <objectives>
+      <ul>
+        <li><p>To be able to understand the range, the interquartile range and the standard deviation as measures of spread.</p></li>
+        <li><p>To be able to decide when to use each as a measure of spread for a particular distribution.</p></li>
+      </ul>
+    </objectives>
+
+    <subsection xml:id="subsec-range-iqr">
+      <title>The range and the interquartile range</title>
+
+      <p>
+        A measure of spread reports the <term>variability</term> of a data set:
+        are the values clustered together or widely scattered? The simplest is
+        the <term>range</term>,
+        <me>R = \text{largest data value} - \text{smallest data value}</me>
+      </p>
+
+      <example xml:id="eg2-19-range">
+        <title>Finding the range</title>
+        <statement>
+          <p>A group of students received marks for two tasks. Task A's marks run
+          from a minimum of 2 to a maximum of 94; Task B's from 11 to 91. Find
+          the range of each distribution.</p>
+        </statement>
+        <solution>
+          <md>
+            <mrow>\text{Range for Task A} \amp= 94 - 2 = 92</mrow>
+            <mrow>\text{Range for Task B} \amp= 91 - 11 = 80</mrow>
+          </md>
+        </solution>
+      </example>
+
+      <exercise xml:id="nt2-19">
+        <title>Now try this 19</title>
+        <introduction>
+          <p>Finding the range (<xref ref="eg2-19-range"/>).</p>
+        </introduction>
+        <stack label="nt2-19" source="stack/nt2-19-range-cats.xml"/>
+      </exercise>
+
+      <p>
+        The range can mislead: Task A's larger range comes from just two unusual
+        marks, while its remaining marks are actually <em>more</em> concentrated
+        than Task B's. A measure less affected by extremes is the
+        <term>interquartile range</term>.
+      </p>
+
+      <assemblage xml:id="asm2-iqr-rule">
+        <title>Determining the interquartile range</title>
+        <p>
+          <ul>
+            <li><p>Arrange all observations in ascending order.</p></li>
+            <li><p>Divide the observations into two equal-sized halves; if <m>n</m> is odd, omit the median from both halves.</p></li>
+            <li><p><m>Q_1</m>, the <term>first quartile</term>, is the median of the lower half; <m>Q_3</m>, the <term>third quartile</term>, is the median of the upper half.</p></li>
+            <li><p>Then <m>IQR = Q_3 - Q_1</m>.</p></li>
+          </ul>
+        </p>
+      </assemblage>
+
+      <p>
+        Since 25% of the data lies below <m>Q_1</m> and 25% above <m>Q_3</m>, the
+        IQR is the spread of the middle 50% of the data. Discarding the top and
+        bottom quarters makes the IQR essentially immune to outliers, which is
+        what makes it a reliable measure of spread for any distribution, skewed
+        or symmetric. (Definitions of the quartiles vary slightly between
+        textbooks and software; the small differences they produce are of no
+        practical concern. The median is occasionally written <m>Q_2</m>.)
+      </p>
+
+      <example xml:id="eg2-20-iqr">
+        <title>Finding the interquartile range</title>
+        <statement>
+          <p>Find and compare the IQRs of the Task A and Task B marks from
+          <xref ref="eg2-19-range"/> (30 marks in each group).</p>
+        </statement>
+        <solution>
+          <ol>
+            <li><p>With 30 values, each half holds fifteen, and each quartile is the 8th value of its half.</p></li>
+            <li><p>For Task A this gives <m>Q_1 = 22</m> and <m>Q_3 = 47</m>, so <m>IQR = 47 - 22 = 25</m>.</p></li>
+            <li><p>For Task B, <m>Q_1 = 31</m> and <m>Q_3 = 73</m>, so <m>IQR = 73 - 31 = 42</m>.</p></li>
+          </ol>
+          <p>
+            By the IQR, Task A's marks are considerably <em>less</em> variable
+            than Task B's <mdash/> the opposite of what the ranges suggested,
+            and a truer picture of the two distributions.
+          </p>
+        </solution>
+      </example>
+
+      <exercise xml:id="nt2-20">
+        <title>Now try this 20</title>
+        <introduction>
+          <p>Finding the interquartile range (<xref ref="eg2-20-iqr"/>).</p>
+        </introduction>
+        <stack label="nt2-20" source="stack/nt2-20-iqr-cats.xml"/>
+      </exercise>
+    </subsection>
+
+    <subsection xml:id="subsec-standard-deviation">
+      <title>The standard deviation</title>
+
+      <p>
+        The third measure of spread, the <term>standard deviation</term>
+        <m>s</m>, measures variability around the <em>mean</em>:
+        <me>s = \sqrt{\frac{\sum (x - \bar{x})^2}{n-1}}</me>
+        where <m>n</m> is the number of data values and <m>\bar{x}</m> is the
+        mean. It is, in essence, an average of the squared deviations of the
+        values from their mean. The deviations are squared because they sum to
+        zero as they stand, and the division is by <m>n-1</m> rather than
+        <m>n</m> for technical reasons that do not matter here. In practice a
+        calculator computes <m>s</m>; computing it once by hand is worth doing
+        so the number means something.
+      </p>
+
+      <example xml:id="eg2-21-sd">
+        <title>Calculating the standard deviation</title>
+        <statement>
+          <p>Use the formula to calculate the standard deviation of the data set
+          2, 3, 4.</p>
+        </statement>
+        <solution>
+          <ol>
+            <li><p>Set up a table with columns for <m>x</m>, the deviations <m>(x-\bar{x})</m>, and the squared deviations <m>(x-\bar{x})^2</m>.</p></li>
+            <li><p>The mean is <m>\bar{x} = \frac{2+3+4}{3} = 3</m>; the deviations are <m>-1, 0, 1</m>; the squared deviations sum to 2.</p></li>
+            <li><p>Substitute and evaluate.</p></li>
+          </ol>
+          <me>s = \sqrt{\frac{\sum(x-\bar{x})^2}{n-1}} = \sqrt{\frac{2}{3-1}} = 1</me>
+        </solution>
+      </example>
+
+      <exercise xml:id="nt2-21">
+        <title>Now try this 21</title>
+        <introduction>
+          <p>Calculating the standard deviation (<xref ref="eg2-21-sd"/>).</p>
+        </introduction>
+        <stack label="nt2-21" source="stack/nt2-21-sd-by-hand.xml"/>
+      </exercise>
+    </subsection>
+
+    <conclusion>
+      <assemblage xml:id="asm2-summary-2f">
+        <title>Section summary</title>
+        <p>
+          <ul>
+            <li><p>The <term>range</term> is the difference between the largest and smallest values.</p></li>
+            <li><p>The <term>quartiles</term> divide the ordered data into quarters; the <term>IQR</term> <m>= Q_3 - Q_1</m> is the spread of the middle 50%.</p></li>
+            <li><p>The <term>standard deviation</term> measures variation of the data around the mean.</p></li>
+            <li><p>When the distribution is skewed or has outliers, the IQR is the preferred measure of spread.</p></li>
+          </ul>
+        </p>
+      </assemblage>
+    </conclusion>
+
+    <exercises xml:id="exercises-2f">
+      <title>Exercise 2F</title>
+
+      <exercisegroup xml:id="eg-2f-building">
+        <title>Building understanding</title>
+        <exercise xml:id="ex-2f-01"><stack label="ex2f-01" source="stack/ex2f-01-order-iqr.xml"/></exercise>
+        <exercise xml:id="ex-2f-02"><stack label="ex2f-02" source="stack/ex2f-02-sd-table.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-2f-developing">
+        <title>Developing understanding</title>
+        <exercise xml:id="ex-2f-03"><stack label="ex2f-03" source="stack/ex2f-03-iqr-range-sets.xml"/></exercise>
+        <exercise xml:id="ex-2f-04"><stack label="ex2f-04" source="stack/ex2f-04-iqr-stems.xml"/></exercise>
+        <exercise xml:id="ex-2f-05"><stack label="ex2f-05" source="stack/ex2f-05-dotplot-quartiles.xml"/></exercise>
+        <exercise xml:id="ex-2f-06"><stack label="ex2f-06" source="stack/ex2f-06-cans.xml"/></exercise>
+        <exercise xml:id="ex-2f-07"><stack label="ex2f-07" source="stack/ex2f-07-cholesterol.xml"/></exercise>
+        <exercise xml:id="ex-2f-08"><stack label="ex2f-08" source="stack/ex2f-08-dotplot-spread.xml"/></exercise>
+        <exercise xml:id="ex-2f-09"><stack label="ex2f-09" source="stack/ex2f-09-birth-weights.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-2f-testing">
+        <title>Testing understanding</title>
+        <exercise xml:id="ex-2f-10"><stack label="ex2f-10" source="stack/ex2f-10-error-effect.xml"/></exercise>
+      </exercisegroup>
+    </exercises>
+  </section>
+
+  <!-- ==================================================== 2G ============ -->
+  <section xml:id="sec-68-95-997">
+    <title>Percentages of data lying within multiple standard deviations of the mean</title>
+
+    <objectives>
+      <ul>
+        <li><p>To be able to consider the percentage of data lying within several standard deviations of the mean.</p></li>
+        <li><p>To be able to apply the mean and standard deviation together to understand a data distribution.</p></li>
+        <li><p>To be able to use the 68&#8211;95&#8211;99.7% rule for symmetric, bell-shaped distributions.</p></li>
+      </ul>
+    </objectives>
+
+    <p>
+      The IQR describes the middle 50% of a distribution. The mean and standard
+      deviation can be combined to make similar statements <mdash/> provided the
+      distribution has the right shape. When a data distribution is symmetric and
+      approximately <term>bell-shaped</term>, the percentage of data lying within
+      one, two or three standard deviations of the mean is remarkably predictable,
+      and checking large real data sets (a thousand pulse-rate measurements, for
+      instance) reproduces the same three percentages again and again.
+    </p>
+
+    <assemblage xml:id="asm2-rule">
+      <title>The 68&#8211;95&#8211;99.7% rule</title>
+      <p>
+        For a data distribution that is approximately symmetric and bell-shaped,
+        approximately:
+        <ul>
+          <li><p>68% of the data lies within one standard deviation of the mean;</p></li>
+          <li><p>95% within two standard deviations;</p></li>
+          <li><p>99.7% within three standard deviations.</p></li>
+        </ul>
+        Demonstrating the rule empirically needs a reasonably large data set,
+        preferably 200 values or more.
+      </p>
+    </assemblage>
+
+    <sidebyside widths="32% 32% 32%">
+      <figure xml:id="fig-norm-68">
+        <caption>About 68% of values lie within 1 SD of the mean.</caption>
+        <interactive xml:id="interactive-norm-68" platform="jsxgraph"
+                     width="100%" aspect="4:3"
+                     source="figures/statplots.js figures/norm-68-rule.js">
+          <slate xml:id="jsx-norm-68-rule" surface="jsxboard" aspect="4:3"/>
+        </interactive>
+      </figure>
+      <figure xml:id="fig-norm-95">
+        <caption>About 95% lie within 2 SDs.</caption>
+        <interactive xml:id="interactive-norm-95" platform="jsxgraph"
+                     width="100%" aspect="4:3"
+                     source="figures/statplots.js figures/norm-95-rule.js">
+          <slate xml:id="jsx-norm-95-rule" surface="jsxboard" aspect="4:3"/>
+        </interactive>
+      </figure>
+      <figure xml:id="fig-norm-997">
+        <caption>About 99.7% lie within 3 SDs.</caption>
+        <interactive xml:id="interactive-norm-997" platform="jsxgraph"
+                     width="100%" aspect="4:3"
+                     source="figures/statplots.js figures/norm-997-rule.js">
+          <slate xml:id="jsx-norm-997-rule" surface="jsxboard" aspect="4:3"/>
+        </interactive>
+      </figure>
+    </sidebyside>
+
+    <example xml:id="eg2-22-rule-forward">
+      <title>Percentages within 1, 2 or 3 standard deviations of the mean</title>
+      <statement>
+        <p>Scores on a statewide examination are approximately symmetric and
+        bell-shaped with mean 65 and standard deviation 10. Approximately what
+        percentage of students scored between 55 and 75? Between 45 and 85?
+        Between 35 and 95?</p>
+      </statement>
+      <solution>
+        <p>
+          Measure each bound in standard deviations from the mean. 55 and 75 are
+          one SD either side of 65, so about 68% of students scored there; 45 and
+          85 are two SDs out, so about 95%; 35 and 95 are three SDs out, so about
+          99.7%.
+        </p>
+      </solution>
+    </example>
+
+    <example xml:id="eg2-23-rule-backward">
+      <title>Finding the interval for a given percentage</title>
+      <statement>
+        <p>The diameters of bolts produced by a factory are approximately
+        symmetric and bell-shaped with mean 5 mm and standard deviation 0.01 mm.
+        Between which bounds do approximately 68%, 95% and 99.7% of the bolt
+        diameters lie?</p>
+      </statement>
+      <solution>
+        <p>
+          Run the rule in reverse: 68% corresponds to one SD either side of the
+          mean, giving <m>5 \pm 0.01</m>, i.e. 4.99 mm to 5.01 mm; 95% to two
+          SDs, 4.98 mm to 5.02 mm; and 99.7% to three SDs, 4.97 mm to 5.03 mm.
+        </p>
+      </solution>
+    </example>
+
+    <conclusion>
+      <assemblage xml:id="asm2-summary-2g">
+        <title>Section summary</title>
+        <p>
+          Knowing the mean and standard deviation of a symmetric, bell-shaped
+          distribution lets you predict the percentage of data in specific
+          intervals: about 68% within one SD of the mean, 95% within two, and
+          99.7% within three.
+        </p>
+      </assemblage>
+    </conclusion>
+
+    <exercises xml:id="exercises-2g">
+      <title>Exercise 2G</title>
+
+      <exercisegroup xml:id="eg-2g-building">
+        <title>Building understanding</title>
+        <exercise xml:id="ex-2g-01"><stack label="ex2g-01" source="stack/ex2g-01-intervals.xml"/></exercise>
+        <exercise xml:id="ex-2g-02"><stack label="ex2g-02" source="stack/ex2g-02-intervals-large.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-2g-developing">
+        <title>Developing understanding</title>
+        <exercise xml:id="ex-2g-03"><stack label="ex2g-03" source="stack/ex2g-03-heights.xml"/></exercise>
+        <exercise xml:id="ex-2g-04"><stack label="ex2g-04" source="stack/ex2g-04-iq.xml"/></exercise>
+        <exercise xml:id="ex-2g-05"><stack label="ex2g-05" source="stack/ex2g-05-eggs.xml"/></exercise>
+        <exercise xml:id="ex-2g-06"><stack label="ex2g-06" source="stack/ex2g-06-puzzle.xml"/></exercise>
+        <exercise xml:id="ex-2g-07"><stack label="ex2g-07" source="stack/ex2g-07-bottle.xml"/></exercise>
+        <exercise xml:id="ex-2g-08"><stack label="ex2g-08" source="stack/ex2g-08-salaries.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-2g-testing">
+        <title>Testing understanding</title>
+        <exercise xml:id="ex-2g-09"><stack label="ex2g-09" source="stack/ex2g-09-exercise-hours.xml"/></exercise>
+      </exercisegroup>
+    </exercises>
+  </section>
+
+  <!-- ==================================================== 2H ============ -->
+  <section xml:id="sec-boxplots">
+    <title>Boxplots</title>
+
+    <objectives>
+      <ul>
+        <li><p>To be able to use the boxplot to display the distribution of numerical data.</p></li>
+        <li><p>To be able to apply an exact definition of an <term>outlier</term>.</p></li>
+        <li><p>To be able to construct a simple boxplot and a boxplot with outliers.</p></li>
+        <li><p>To be able to read centre and spread from a boxplot.</p></li>
+      </ul>
+    </objectives>
+
+    <subsection xml:id="subsec-simple-boxplot">
+      <title>The simple boxplot</title>
+
+      <p>
+        The median and quartiles describe the central region of a data set; add
+        the minimum and maximum and the tails are pinned down too. These five
+        numbers <mdash/> Min, <m>Q_1</m>, <m>M</m>, <m>Q_3</m>, Max <mdash/>
+        form the <term>five-number summary</term>, and its picture is the
+        <term>boxplot</term> (box-and-whisker plot): a box from <m>Q_1</m> to
+        <m>Q_3</m> representing the middle 50% of values, a line inside the box
+        at the median, and whiskers running from the ends of the box out to the
+        smallest and largest values.
+      </p>
+
+      <example xml:id="eg2-24-simple-boxplot">
+        <title>Constructing a boxplot from a five-number summary</title>
+        <statement>
+          <p>Monthly rainfall in Melbourne over one year has the five-number
+          summary Min = 48, <m>Q_1</m> = 49.5, <m>M</m> = 57, <m>Q_3</m> = 59,
+          Max = 67 (mm). Construct a boxplot.</p>
+        </statement>
+        <solution>
+          <ol>
+            <li><p>Draw a labelled, scaled number line covering the full range of values.</p></li>
+            <li><p>Draw the box from <m>Q_1 = 49.5</m> to <m>Q_3 = 59</m>.</p></li>
+            <li><p>Mark the median with a line inside the box at 57.</p></li>
+            <li><p>Draw the whiskers out to 48 and 67.</p></li>
+          </ol>
+          <figure xml:id="fig-eg24-boxplot">
+            <caption>Boxplot of the rainfall data.</caption>
+            <interactive xml:id="interactive-eg24-boxplot" platform="jsxgraph"
+                         width="85%" aspect="5:2"
+                         source="figures/statplots.js figures/eg24-rainfall-boxplot.js">
+              <slate xml:id="jsx-eg24-rainfall-boxplot" surface="jsxboard" aspect="5:2"/>
+            </interactive>
+          </figure>
+        </solution>
+      </example>
+
+      <exercise xml:id="nt2-24">
+        <title>Now try this 24</title>
+        <introduction>
+          <p>Constructing a boxplot from a five-number summary
+          (<xref ref="eg2-24-simple-boxplot"/>).</p>
+        </introduction>
+        <stack label="nt2-24" source="stack/nt2-24-boxplot-from-summary.xml"/>
+      </exercise>
+    </subsection>
+
+    <subsection xml:id="subsec-boxplot-outliers">
+      <title>Boxplots with outliers</title>
+
+      <p>
+        A boxplot with one extremely long whisker is ambiguous: the distribution
+        might simply be very skewed, or the whisker might be concealing one or
+        two values far from all the rest. Resolving this needs an exact
+        definition:
+      </p>
+
+      <assemblage xml:id="asm2-outlier-def">
+        <title>Outliers and fences</title>
+        <p>
+          An <term>outlier</term> is any data value more than
+          <m>1.5 \times IQR</m> below the first quartile or above the third
+          quartile. Equivalently, outliers are values falling outside the
+          <term>fences</term>:
+          <me>\text{lower fence} = Q_1 - 1.5\times IQR \qquad
+              \text{upper fence} = Q_3 + 1.5\times IQR</me>
+          A value lying exactly on a fence is not an outlier. On the boxplot,
+          each outlier is plotted as its own point, and the whiskers stop at the
+          most extreme data values that are <em>not</em> outliers <mdash/> never
+          at the fences themselves, which are not drawn.
+        </p>
+      </assemblage>
+
+      <example xml:id="eg2-25-boxplot-outliers">
+        <title>Constructing a boxplot showing outliers</title>
+        <statement>
+          <p>The hours that each of 33 students spent on a school project ranged
+          from 2 up to 264. Construct a boxplot that can be used to identify
+          possible outliers.</p>
+        </statement>
+        <solution>
+          <ol>
+            <li><p>From the ordered list: Min = 2, Max = 264, and the median is the 17th value, 71.</p></li>
+            <li><p>With 33 values, <m>Q_1</m> is halfway between the 8th and 9th values, giving 25.5, and <m>Q_3</m> halfway between the 25th and 26th, giving 109.5.</p></li>
+            <li><p><m>IQR = 109.5 - 25.5 = 84</m>.</p></li>
+            <li><p>Fences: <m>25.5 - 1.5\times 84 = -100.5</m> and <m>109.5 + 1.5\times 84 = 235.5</m>.</p></li>
+            <li><p>Only 264 lies outside the fences, so it is the one possible outlier; the largest value inside the fence is 226, where the upper whisker ends.</p></li>
+          </ol>
+          <figure xml:id="fig-eg25-boxplot">
+            <caption>The whisker stops at 226; the outlier at 264 is plotted
+            separately.</caption>
+            <interactive xml:id="interactive-eg25-boxplot" platform="jsxgraph"
+                         width="85%" aspect="5:2"
+                         source="figures/statplots.js figures/eg25-project-boxplot.js">
+              <slate xml:id="jsx-eg25-project-boxplot" surface="jsxboard" aspect="5:2"/>
+            </interactive>
+          </figure>
+        </solution>
+      </example>
+
+      <exercise xml:id="nt2-25">
+        <title>Now try this 25</title>
+        <introduction>
+          <p>Constructing a boxplot showing outliers
+          (<xref ref="eg2-25-boxplot-outliers"/>).</p>
+        </introduction>
+        <stack label="nt2-25" source="stack/nt2-25-employment-boxplot.xml"/>
+      </exercise>
+
+      <figure xml:id="fig-explore-boxplot">
+        <caption>
+          <term>Why 1.5?</term> The same project-hours data, with the fence
+          multiplier on a slider. At the conventional 1.5, the value 264 is an
+          outlier. Drag the multiplier down and watch more values get labelled
+          outliers <mdash/> and the whiskers retreat; drag it up and 264 rejoins
+          the whisker. The label <q>outlier</q> is a convention applied to the
+          data, not a property of it. (This explorer replaces the print
+          edition's calculator instructions for boxplots.)
+        </caption>
+        <interactive xml:id="interactive-explore-boxplot" platform="jsxgraph"
+                     width="95%" aspect="2:1"
+                     source="figures/statplots.js figures/statplots-interactive.js figures/explore-project-boxplot.js">
+          <slate xml:id="jsx-explore-project-boxplot" surface="jsxboard" aspect="2:1"/>
+        </interactive>
+      </figure>
+
+      <example xml:id="eg2-26-boxplot-pct">
+        <title>Estimating percentages from a boxplot</title>
+        <statement>
+          <p>A boxplot has <m>Q_1 = 60</m>, <m>M = 65</m>, <m>Q_3 = 80</m>,
+          whiskers from 50 to 90, and an outlier at 120. Estimate the percentage
+          of values that are: less than 60; less than 65; more than 80; between
+          60 and 80; between 60 and 120.</p>
+        </statement>
+        <solution>
+          <p>
+            Each section of a boxplot holds about a quarter of the data. Less
+            than 60 (<m>= Q_1</m>): 25%. Less than 65 (the median): 50%. More
+            than 80 (<m>= Q_3</m>): 25%. Between 60 and 80 (the box): 50%.
+            Between 60 and 120 (everything above <m>Q_1</m>): 75%.
+          </p>
+          <figure xml:id="fig-eg26-boxplot">
+            <caption>Boxplot for <xref ref="eg2-26-boxplot-pct"/>.</caption>
+            <interactive xml:id="interactive-eg26-boxplot" platform="jsxgraph"
+                         width="85%" aspect="5:2"
+                         source="figures/statplots.js figures/eg26-read-boxplot.js">
+              <slate xml:id="jsx-eg26-read-boxplot" surface="jsxboard" aspect="5:2"/>
+            </interactive>
+          </figure>
+        </solution>
+      </example>
+
+      <exercise xml:id="nt2-26">
+        <title>Now try this 26</title>
+        <introduction>
+          <p>Estimating percentages from a boxplot
+          (<xref ref="eg2-26-boxplot-pct"/>).</p>
+        </introduction>
+        <stack label="nt2-26" source="stack/nt2-26-boxplot-percentages.xml"/>
+      </exercise>
+    </subsection>
+
+    <conclusion>
+      <assemblage xml:id="asm2-summary-2h">
+        <title>Section summary</title>
+        <p>
+          <ul>
+            <li><p>A <term>simple boxplot</term> pictures the five-number summary: Min, <m>Q_1</m>, <m>M</m>, <m>Q_3</m>, Max.</p></li>
+            <li><p>Each of its four sections <mdash/> whisker, half-box, half-box, whisker <mdash/> covers about 25% of the data.</p></li>
+            <li><p>The <term>fences</term> are <m>Q_1 - 1.5\times IQR</m> and <m>Q_3 + 1.5\times IQR</m>; values beyond them are <term>outliers</term> and are plotted separately, with the whiskers ending at the most extreme non-outlier values.</p></li>
+          </ul>
+        </p>
+      </assemblage>
+    </conclusion>
+
+    <exercises xml:id="exercises-2h">
+      <title>Exercise 2H</title>
+
+      <exercisegroup xml:id="eg-2h-building">
+        <title>Building understanding</title>
+        <exercise xml:id="ex-2h-01"><stack label="ex2h-01" source="stack/ex2h-01-simple-boxplot.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-2h-developing">
+        <title>Developing understanding</title>
+        <exercise xml:id="ex-2h-02"><stack label="ex2h-02" source="stack/ex2h-02-training-summary.xml"/></exercise>
+        <exercise xml:id="ex-2h-03"><stack label="ex2h-03" source="stack/ex2h-03-fences.xml"/></exercise>
+        <exercise xml:id="ex-2h-04"><stack label="ex2h-04" source="stack/ex2h-04-fences-outliers.xml"/></exercise>
+        <exercise xml:id="ex-2h-05"><stack label="ex2h-05" source="stack/ex2h-05-pocket-money.xml"/></exercise>
+        <exercise xml:id="ex-2h-06"><stack label="ex2h-06" source="stack/ex2h-06-boxplot-pct.xml"/></exercise>
+        <exercise xml:id="ex-2h-07"><stack label="ex2h-07" source="stack/ex2h-07-exam-pct.xml"/></exercise>
+        <exercise xml:id="ex-2h-08">
+          <title>Years of employment</title>
+          <introduction>
+            <p>The boxplot explorer above will draw this plot for you once you
+            have the numbers it rests on.</p>
+          </introduction>
+          <stack label="ex2h-08" source="stack/ex2h-08-employment-years.xml"/>
+        </exercise>
+        <exercise xml:id="ex-2h-09"><stack label="ex2h-09" source="stack/ex2h-09-shoelace.xml"/></exercise>
+        <exercise xml:id="ex-2h-10"><stack label="ex2h-10" source="stack/ex2h-10-library-books.xml"/></exercise>
+        <exercise xml:id="ex-2h-11"><stack label="ex2h-11" source="stack/ex2h-11-house-prices.xml"/></exercise>
+        <exercise xml:id="ex-2h-12"><stack label="ex2h-12" source="stack/ex2h-12-puzzle-times.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-2h-testing">
+        <title>Testing understanding</title>
+        <exercise xml:id="ex-2h-13"><stack label="ex2h-13" source="stack/ex2h-13-weekly-income.xml"/></exercise>
+        <exercise xml:id="ex-2h-14"><stack label="ex2h-14" source="stack/ex2h-14-internet-users.xml"/></exercise>
+      </exercisegroup>
+    </exercises>
+  </section>
+
+  <!-- ==================================================== 2I ============ -->
+  <section xml:id="sec-comparing-groups">
+    <title>Comparing the distribution of a numerical variable across groups</title>
+
+    <objectives>
+      <ul>
+        <li><p>To be able to use back-to-back stem plots to compare the distributions of two numerical variables.</p></li>
+        <li><p>To be able to use parallel boxplots to compare distributions across two or more groups.</p></li>
+        <li><p>To be able to write a report communicating these comparisons.</p></li>
+      </ul>
+    </objectives>
+
+    <introduction>
+
+
+    <p>
+      It often makes sense to compare distributions of the <em>same</em>
+      numerical variable measured on different groups: maximum daily temperatures
+      in two cities, or test scores with and without a revision class. Each such
+      comparison really involves two variables <mdash/> the numerical one being
+      measured, and a categorical one naming the group (city, revision class:
+      yes/no). The outcome of the investigation is a brief written report
+      comparing the groups, and its starting point is a display built for
+      comparison: the <term>back-to-back stem plot</term> for two small groups,
+      or <term>parallel boxplots</term> for larger data sets or more than two
+      groups.
+    </p>
+    </introduction>
+
+    <subsection xml:id="subsec-back-to-back">
+      <title>Back-to-back stem plots</title>
+
+      <p>
+        A back-to-back stem plot has a single stem with two sets of leaves: one
+        group's leaves grow to the right, the other's to the left (read outward
+        from the stem). Each side gets its own key.
+      </p>
+
+      <example xml:id="eg2-27-b2b">
+        <title>Comparing distributions using a back-to-back stem plot</title>
+        <statement>
+          <p>The back-to-back stem plot below displays male life expectancy (in
+          years) in several countries, in 1970 and in 2010. Here <em>male life
+          expectancy</em> is the numerical variable and <em>year</em> is the
+          categorical one. The summary statistics are: 1970, <m>M = 67</m> years,
+          <m>IQR = 12.5</m>; 2010, <m>M = 76</m> years, <m>IQR = 8</m>. Use the
+          plot and statistics to compare the two distributions in terms of centre
+          and spread, and draw a conclusion.</p>
+        </statement>
+        <solution>
+          <figure xml:id="fig-eg27-b2b">
+            <caption>Male life expectancy, 1970 (left leaves) and 2010 (right
+            leaves).</caption>
+            <interactive xml:id="interactive-eg27-b2b" platform="jsxgraph"
+                         width="80%" aspect="4:3"
+                         source="figures/statplots.js figures/eg27-life-expectancy-b2b.js">
+              <slate xml:id="jsx-eg27-life-expectancy-b2b" surface="jsxboard" aspect="4:3"/>
+            </interactive>
+          </figure>
+          <ol>
+            <li><p><em>Centre:</em> compare the medians in a sentence <mdash/> the 2010 median (76 years) is higher than the 1970 median (67 years).</p></li>
+            <li><p><em>Spread:</em> compare the IQRs <mdash/> the 2010 spread (IQR = 8) is lower than the 1970 spread (IQR = 12.5).</p></li>
+            <li><p><em>Conclusion:</em> across these countries, male life expectancy rose over the forty years, while the variability between countries fell.</p></li>
+          </ol>
+        </solution>
+      </example>
+
+      <exercise xml:id="nt2-27">
+        <title>Now try this 27</title>
+        <introduction>
+          <p>Comparing distributions using back-to-back stem plots
+          (<xref ref="eg2-27-b2b"/>).</p>
+          <figure xml:id="fig-nt27-b2b">
+            <caption>Hours per week spent relaxing: males (left) and females
+            (right).</caption>
+            <interactive xml:id="interactive-nt27-b2b" platform="jsxgraph"
+                         width="80%" aspect="4:3"
+                         source="figures/statplots.js figures/nt27-relaxing-b2b.js">
+              <slate xml:id="jsx-nt27-relaxing-b2b" surface="jsxboard" aspect="4:3"/>
+            </interactive>
+          </figure>
+        </introduction>
+        <stack label="nt2-27" source="stack/nt2-27-relaxing-compare.xml"/>
+      </exercise>
+    </subsection>
+
+    <subsection xml:id="subsec-parallel-boxplots">
+      <title>Parallel boxplots</title>
+
+      <p>
+        Drawing one boxplot per group on a single axis puts every group's centre
+        and spread on the same scale, and works for any number of groups. A
+        report built from parallel boxplots should address centre (the medians),
+        spread (the IQRs) and any outliers, and end with a general conclusion
+        <mdash/> always <em>comparing</em> (<q>higher than</q>,
+        <q>more variable than</q>) rather than merely listing values.
+      </p>
+
+      <example xml:id="eg2-28-parallel">
+        <title>Comparing two groups using parallel boxplots</title>
+        <statement>
+          <p>The parallel boxplots below display resting pulse rates
+          (beats/minute) for a group of female and a group of male students.
+          Write a report comparing the distributions in terms of centre, spread
+          and outliers.</p>
+        </statement>
+        <solution>
+          <figure xml:id="fig-eg28-parallel">
+            <caption>Resting pulse rates by sex.</caption>
+            <interactive xml:id="interactive-eg28-parallel" platform="jsxgraph"
+                         width="90%" aspect="2:1"
+                         source="figures/statplots.js figures/eg28-pulse-parallel.js">
+              <slate xml:id="jsx-eg28-pulse-parallel" surface="jsxboard" aspect="2:1"/>
+            </interactive>
+          </figure>
+          <ol>
+            <li><p><em>Centre:</em> the female median (72 beats/minute) is higher than the male median (65 beats/minute).</p></li>
+            <li><p><em>Spread:</em> the female IQR (15) is higher than the male IQR (10).</p></li>
+            <li><p><em>Outliers:</em> the female group has none; the males at 40 and 120 beats/minute are outliers.</p></li>
+            <li><p><em>Conclusion:</em> female pulse rates in this sample ran higher, and were more variable, than male pulse rates.</p></li>
+          </ol>
+        </solution>
+      </example>
+
+      <exercise xml:id="nt2-28">
+        <title>Now try this 28</title>
+        <introduction>
+          <p>Comparing two groups using parallel boxplots
+          (<xref ref="eg2-28-parallel"/>).</p>
+          <figure xml:id="fig-nt28-parallel">
+            <caption>Time spent in an exam, by sex.</caption>
+            <interactive xml:id="interactive-nt28-parallel" platform="jsxgraph"
+                         width="90%" aspect="2:1"
+                         source="figures/statplots.js figures/nt28-exam-time-parallel.js">
+              <slate xml:id="jsx-nt28-exam-time-parallel" surface="jsxboard" aspect="2:1"/>
+            </interactive>
+          </figure>
+        </introduction>
+        <stack label="nt2-28" source="stack/nt2-28-exam-time-compare.xml"/>
+      </exercise>
+    </subsection>
+
+    <conclusion>
+      <assemblage xml:id="asm2-summary-2i">
+        <title>Section summary</title>
+        <p>
+          <ul>
+            <li><p>Comparing a numerical variable across groups is investigating the association between a numerical and a categorical variable.</p></li>
+            <li><p>Two small groups: a <term>back-to-back stem plot</term>. Larger data sets or more than two groups: <term>parallel boxplots</term>.</p></li>
+            <li><p>Reports compare <term>centre</term> (medians) and <term>spread</term> (IQRs), mention any <term>outliers</term>, and end with a conclusion in context.</p></li>
+          </ul>
+        </p>
+      </assemblage>
+    </conclusion>
+
+    <exercises xml:id="exercises-2i">
+      <title>Exercise 2I</title>
+
+      <exercisegroup xml:id="eg-2i-building">
+        <title>Building understanding</title>
+        <exercise xml:id="ex-2i-01"><stack label="ex2i-01" source="stack/ex2i-01-two-tests.xml"/></exercise>
+        <exercise xml:id="ex-2i-02"><stack label="ex2i-02" source="stack/ex2i-02-foot-length.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-2i-developing">
+        <title>Developing understanding</title>
+        <exercise xml:id="ex-2i-03"><stack label="ex2i-03" source="stack/ex2i-03-hospital-ages.xml"/></exercise>
+        <exercise xml:id="ex-2i-04"><stack label="ex2i-04" source="stack/ex2i-04-class-marks.xml"/></exercise>
+        <exercise xml:id="ex-2i-05"><stack label="ex2i-05" source="stack/ex2i-05-tourists.xml"/></exercise>
+        <exercise xml:id="ex-2i-06"><stack label="ex2i-06" source="stack/ex2i-06-homework-parallel.xml"/></exercise>
+        <exercise xml:id="ex-2i-07"><stack label="ex2i-07" source="stack/ex2i-07-smoking-parallel.xml"/></exercise>
+        <exercise xml:id="ex-2i-08"><stack label="ex2i-08" source="stack/ex2i-08-situps-parallel.xml"/></exercise>
+        <exercise xml:id="ex-2i-09"><stack label="ex2i-09" source="stack/ex2i-09-alcohol.xml"/></exercise>
+      </exercisegroup>
+
+      <exercisegroup xml:id="eg-2i-testing">
+        <title>Testing understanding</title>
+        <exercise xml:id="ex-2i-10"><stack label="ex2i-10" source="stack/ex2i-10-prestige.xml"/></exercise>
+      </exercisegroup>
+    </exercises>
+  </section>
+
+  <!-- ================================================= REVIEW =========== -->
+  <section xml:id="sec-ch2-review">
+    <title>Review of Chapter 2</title>
+
+    <subsection xml:id="subsec-ch2-key-ideas">
+      <title>Key ideas and chapter summary</title>
+
+      <p>
+        <dl>
+          <li>
+            <title>Types of data</title>
+            <p>Data is <term>categorical</term> (nominal: unordered names; ordinal: ordered categories) or <term>numerical</term> (discrete: particular values, usually counts; continuous: any value in a range, usually measurements).</p>
+          </li>
+          <li>
+            <title>Displays</title>
+            <p>A <term>frequency table</term> lists values with their counts or percentages. A <term>bar chart</term> displays a categorical variable; a <term>histogram</term> displays a numerical one (medium to large data sets); <term>stem plots</term> and <term>dot plots</term> suit small to medium numerical data sets. The <term>mode</term> (or modal category/interval) is the most frequent value.</p>
+          </li>
+          <li>
+            <title>Describing distributions</title>
+            <p>Describe a numerical distribution by <term>shape</term> (symmetric, positively or negatively skewed), <term>centre</term> and <term>spread</term>.</p>
+          </li>
+          <li>
+            <title>Summary statistics</title>
+            <p>Centre: the <term>mean</term> <m>\bar{x} = \sum x / n</m> and the <term>median</term> <m>M</m> (midpoint of the ordered data). Spread: the <term>range</term>, the <term>IQR</term> <m>= Q_3 - Q_1</m> (spread of the middle 50%), and the <term>standard deviation</term> <m>s = \sqrt{\sum(x-\bar{x})^2/(n-1)}</m> (spread about the mean). For skewed data or data with outliers, prefer the median and IQR.</p>
+          </li>
+          <li>
+            <title>The 68&#8211;95&#8211;99.7% rule</title>
+            <p>In a symmetric bell-shaped distribution, about 68% of data lies within one SD of the mean, 95% within two, and 99.7% within three.</p>
+          </li>
+          <li>
+            <title>Boxplots and outliers</title>
+            <p>The <term>five-number summary</term> (Min, <m>Q_1</m>, <m>M</m>, <m>Q_3</m>, Max) is pictured by a <term>boxplot</term>. Values beyond the <term>fences</term> <m>Q_1 - 1.5\times IQR</m> and <m>Q_3 + 1.5\times IQR</m> are <term>outliers</term>, plotted separately.</p>
+          </li>
+          <li>
+            <title>Comparing groups</title>
+            <p>Compare a numerical variable across groups with a <term>back-to-back stem plot</term> (two small groups) or <term>parallel boxplots</term>, reporting centre, spread and outliers.</p>
+          </li>
+        </dl>
+      </p>
+    </subsection>
+
+    <subsection xml:id="subsec-ch2-skills">
+      <title>Skills checklist</title>
+
+      <p>
+        Check each skill against the section it comes from:
+      </p>
+      <p>
+        <ol>
+          <li><p><em>(2A)</em> I can classify data as nominal, ordinal, discrete or continuous.</p></li>
+          <li><p><em>(2A)</em> I can construct frequency and percentage frequency tables.</p></li>
+          <li><p><em>(2A)</em> I can identify and interpret the mode.</p></li>
+          <li><p><em>(2A)</em> I can construct a bar chart from a frequency table.</p></li>
+          <li><p><em>(2B)</em> I can interpret and describe frequency tables and bar charts.</p></li>
+          <li><p><em>(2C)</em> I can construct a histogram from raw data, choosing a column width and starting point.</p></li>
+          <li><p><em>(2D)</em> I can recognise symmetric, positively skewed and negatively skewed distributions.</p></li>
+          <li><p><em>(2D)</em> I can construct a dot plot and a stem plot from raw data.</p></li>
+          <li><p><em>(2E)</em> I can determine the mean and median, and choose the appropriate one.</p></li>
+          <li><p><em>(2F)</em> I can determine quartiles, the IQR and the standard deviation.</p></li>
+          <li><p><em>(2G)</em> I can apply the 68&#8211;95&#8211;99.7% rule.</p></li>
+          <li><p><em>(2H)</em> I can produce a five-number summary and boxplot, and identify outliers using fences.</p></li>
+          <li><p><em>(2I)</em> I can compare distributions across groups with back-to-back stem plots or parallel boxplots, and report the comparison.</p></li>
+        </ol>
+      </p>
+    </subsection>
+
+    <exercises xml:id="exercises-ch2-review-mc">
+      <title>Multiple-choice questions</title>
+      <exercise xml:id="ex-rev2-mc-01"><stack label="rev2-mc-01" source="stack/rev2-mc-01-data-type.xml"/></exercise>
+      <exercise xml:id="ex-rev2-mc-02"><stack label="rev2-mc-02" source="stack/rev2-mc-02-barchart-variable.xml"/></exercise>
+      <exercise xml:id="ex-rev2-mc-03"><stack label="rev2-mc-03" source="stack/rev2-mc-03-histogram-variable.xml"/></exercise>
+      <exercise xml:id="ex-rev2-mc-04"><stack label="rev2-mc-04" source="stack/rev2-mc-04-sunlight-growth.xml"/></exercise>
+      <exercise xml:id="ex-rev2-mc-0508"><stack label="rev2-mc-0508" source="stack/rev2-mc-05to08-hours-histogram.xml"/></exercise>
+      <exercise xml:id="ex-rev2-mc-0911"><stack label="rev2-mc-0911" source="stack/rev2-mc-09to11-meetings.xml"/></exercise>
+      <exercise xml:id="ex-rev2-mc-12"><stack label="rev2-mc-12" source="stack/rev2-mc-12-heights-mean-sd.xml"/></exercise>
+      <exercise xml:id="ex-rev2-mc-1314"><stack label="rev2-mc-1314" source="stack/rev2-mc-13to14-dotplot.xml"/></exercise>
+      <exercise xml:id="ex-rev2-mc-1518"><stack label="rev2-mc-1518" source="stack/rev2-mc-15to18-boxplot-years.xml"/></exercise>
+      <exercise xml:id="ex-rev2-mc-1920"><stack label="rev2-mc-1920" source="stack/rev2-mc-19to20-normal.xml"/></exercise>
+      <exercise xml:id="ex-rev2-mc-2123"><stack label="rev2-mc-2123" source="stack/rev2-mc-21to23-companies.xml"/></exercise>
+    </exercises>
+
+    <exercises xml:id="exercises-ch2-review-sa">
+      <title>Short-answer questions</title>
+      <exercise xml:id="ex-rev2-sa-01"><stack label="rev2-sa-01" source="stack/rev2-sa-01-classify.xml"/></exercise>
+      <exercise xml:id="ex-rev2-sa-02"><stack label="rev2-sa-02" source="stack/rev2-sa-02-barchart.xml"/></exercise>
+      <exercise xml:id="ex-rev2-sa-03"><stack label="rev2-sa-03" source="stack/rev2-sa-03-cigarettes.xml"/></exercise>
+      <exercise xml:id="ex-rev2-sa-04"><stack label="rev2-sa-04" source="stack/rev2-sa-04-test-times.xml"/></exercise>
+      <exercise xml:id="ex-rev2-sa-05"><stack label="rev2-sa-05" source="stack/rev2-sa-05-phone-bills.xml"/></exercise>
+      <exercise xml:id="ex-rev2-sa-06"><stack label="rev2-sa-06" source="stack/rev2-sa-06-sms-boxplot.xml"/></exercise>
+      <exercise xml:id="ex-rev2-sa-07"><stack label="rev2-sa-07" source="stack/rev2-sa-07-absences.xml"/></exercise>
+    </exercises>
+
+    <exercises xml:id="exercises-ch2-review-wr">
+      <title>Written-response questions</title>
+      <introduction>
+        <p>
+          Each written-response item ends with a report to be written in prose;
+          the questions below mark the numerical spine of that report, and the
+          report itself is a classroom task.
+        </p>
+      </introduction>
+      <exercise xml:id="ex-rev2-wr-01"><stack label="rev2-wr-01" source="stack/rev2-wr-01-health-table.xml"/></exercise>
+      <exercise xml:id="ex-rev2-wr-02"><stack label="rev2-wr-02" source="stack/rev2-wr-02-divorce.xml"/></exercise>
+      <exercise xml:id="ex-rev2-wr-03"><stack label="rev2-wr-03" source="stack/rev2-wr-03-journey-report.xml"/></exercise>
+    </exercises>
+  </section>
+
+</chapter>

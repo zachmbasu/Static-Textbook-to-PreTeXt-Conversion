@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<publication>
+  <source>
+    <!-- Holds the STACK question XML and the JSXGraph figures referenced by
+         <stack source="stack/..."/> and <interactive source="figures/..."/>. -->
+    <directories external="external" generated="generated"/>
+  </source>
+  <html>
+    <!-- Exercises are STACK questions, so no static answers are emitted. -->
+    <knowl exercise-inline="yes" example="yes"/>
+    <!-- Warm palette chosen to sit close to the print edition's orange/salmon
+         section styling. PreTeXt 2.36 exposes theming only through these
+         attributes; see README for the limits of this. -->
+    <css colors="blue_red"/>
+    <platform host="runestone" hosting="no"/>
+  </html>
+</publication>

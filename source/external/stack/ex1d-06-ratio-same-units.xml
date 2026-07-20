@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name><text>Exercise 1D Q6 - Ratios after converting to the same units</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Express \( {@small@} \) {@u1@} to \( {@big@} \) {@u2@} as a ratio in
+simplest form, after making sure that each quantity is expressed in the same units.</p>
+<div><p>[[input:ans1]] : [[input:ans2]]</p></div>
+<div><p>[[validation:ans1]] [[validation:ans2]] [[feedback:prt1]]</p></div>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>Convert the larger unit into the smaller one:</p>
+\[ {@big@}\ \text{ {@u2@} } = {@big@} \times {@f@} = {@biginsmall@}\ \text{ {@u1@} } \]
+\[ {@small@} : {@biginsmall@} = {@t1@} : {@t2@} \]
+<p>Both parts of a ratio must be in the same unit before you simplify &mdash; and the
+units then cancel, so the ratio itself has no units.</p>]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion><text>2025010100</text></stackversion>
+    <!--
+      The unit pair is randomised across the measures used in the printed parts (L, $ and cents, cm and m, kg and g), so the conversion factor changes between attempts. A 'never converted' diagnostic is the key branch.
+    -->
+    <questionvariables><text><![CDATA[setup : rand(4);
+facts : [100,100,100,1000];
+unames : [["cm","m"],["c","\$"],["cm","m"],["g","kg"]];
+f : facts[setup+1];
+u1 : unames[setup+1][1];
+u2 : unames[setup+1][2];
+t1 : 1+rand(20);
+t2 : 1+rand(9);
+g0 : gcd(t1,t2);
+t1 : t1/g0;  t2 : t2/g0;
+k : 1+rand(5);
+small : t1*k;             /* in the small unit */
+biginsmall : t2*k;
+big : biginsmall/f;       /* in the large unit */]]></text></questionvariables>
+    <specificfeedback format="html"><text><![CDATA[]]></text></specificfeedback>
+    <questionnote format="moodle_auto_format"><text>\( {@small@}{@u1@}:{@big@}{@u2@} = {@t1@}:{@t2@} \)</text></questionnote>
+    <questiondescription format="moodle_auto_format"><text></text></questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html"><text>Correct answer, well done.</text></prtcorrect>
+    <prtpartiallycorrect format="html"><text>Your answer is partially correct.</text></prtpartiallycorrect>
+    <prtincorrect format="html"><text>Incorrect answer.</text></prtincorrect>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>numerical</type>
+      <tans>t1</tans>
+      <boxsize>6</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>numerical</type>
+      <tans>t2</tans>
+      <boxsize>6</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables><text>equiv_ok : is(equal(ans1*t2, ans2*t1));
+swapped_ok : is([ans1,ans2] = [t2,t1]);
+nounit_ok : is(equal(ans1*big, ans2*small));</text></feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Simplest form, correct order</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>[ans1,ans2]</sans>
+        <tans>[t1,t2]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-correct</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-0-F</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[]]></text></falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>never converted the units</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>nounit_ok</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-nounitconv</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[<p>You compared the two quantities without converting them to a common unit. Multiply the {@u2@} figure by \({@f@}\) first.</p>]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[]]></text></falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Equivalent but not in simplest form</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>equiv_ok</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-notsimplest</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[<p>That ratio is <em>equivalent</em>, but not in simplest form. Divide both terms by their highest common factor.</p>]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[]]></text></falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>Correct terms, wrong order</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>swapped_ok</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-order</trueanswernote>
+        <truefeedback format="html"><text><![CDATA[<p>Right numbers, wrong order. \(a:b\) is not the same as \(b:a\) &mdash; follow the order named in the question.</p>]]></text></truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-wrong</falseanswernote>
+        <falsefeedback format="html"><text><![CDATA[<p>Not correct. Put both quantities in the same units if needed, then divide each term by their highest common factor.</p>]]></text></falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1001</deployedseed>
+    <deployedseed>2002</deployedseed>
+    <deployedseed>3003</deployedseed>
+    <deployedseed>4004</deployedseed>
+    <deployedseed>5005</deployedseed>
+    <deployedseed>6006</deployedseed>
+    <deployedseed>7007</deployedseed>
+    <deployedseed>8008</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Simplest form</description>
+      <testinput><name>ans1</name><value>t1</value></testinput>
+      <testinput><name>ans2</name><value>t2</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>No unit conversion</description>
+      <testinput><name>ans1</name><value>small</value></testinput>
+      <testinput><name>ans2</name><value>big</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-nounitconv</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Converted but unsimplified</description>
+      <testinput><name>ans1</name><value>small</value></testinput>
+      <testinput><name>ans2</name><value>biginsmall</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-notsimplest</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>Reversed order</description>
+      <testinput><name>ans1</name><value>t2</value></testinput>
+      <testinput><name>ans2</name><value>t1</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-order</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>5</testcase>
+      <description>Wrong ratio</description>
+      <testinput><name>ans1</name><value>ev(t1+3,simp)</value></testinput>
+      <testinput><name>ans2</name><value>ev(t2+7,simp)</value></testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-wrong</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>
